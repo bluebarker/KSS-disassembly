@@ -130,7 +130,8 @@ skip $9D-$98
 
 ; === $7E009D ===
 ; 1 byte
-; This value is used as an offset to load values from $ECB177,X (sfx index) and $ECB21C,X (bank index) 
+; This value is used as an offset to load values from $ECB177,X (sfx index) and $ECB21C,X (bank index)
+; Only read for a subset of SFX 
 SFX_ID: skip 1
 
 ; Unidentified
@@ -1507,9 +1508,10 @@ skip 2
 skip 2
 
 ; === $00623C ===
-; Undocumented table
+; 2 Bytes
+; Table that tracks if an object slot is in use (FFFF means it's free)
 ; Part of the object variable pointer table at $008D6F
-Obj_Table623C: skip !Max_Obj_Count*2
+Obj_SlotInUse: skip !Max_Obj_Count*2
 ; 62B6  ?
 skip 2
 ; 62B8  ?
@@ -1657,8 +1659,14 @@ Obj_YAcceleration: skip !Max_Obj_Count*2
 Obj_VAR0: skip !Max_Obj_Count*2
 ; == $006DD0 ==
 ; Used exclusively for determining facing direction of all objects.
-; 0xC0 = facing left 
+; 0x00 = facing up
+; 0x20 = facing up and right
 ; 0x40 = facing right
+; 0x60 = facing down and right
+; 0x80 = facing down
+; 0xA0 = facing down and left
+; 0xC0 = facing left 
+; 0xE0 = facing up and left
 Obj_VAR1: skip !Max_Obj_Count*2
 ; == $006E4A ==
 ; Animation timers/frames?
