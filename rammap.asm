@@ -982,15 +982,15 @@ skip 6
 ; 2 bytes
 ; Currently active subgame.
 ; Valid subgames:
-!SUBGAME_SPRINGBREEZE   = 00
-!SUBGAME_DYNABLADE      = 01
-!SUBGAME_GOURMETRACE    = 02
-!SUBGAME_GCO            = 03
-!SUBGAME_ROMK           = 04
-!SUBGAME_MWW            = 05
-!SUBGAME_ARENA          = 06
-!SUBGAME_SOUNDTEST      = 07
-!SUBGAME_MEGATONSAMURAI = 08
+!SubGame_SpringBreeze   = #$00
+!SubGame_DynaBlade      = #$01
+!SubGame_GourmetRace    = #$02
+!SubGame_GCO            = #$03
+!SubGame_RoMK           = #$04
+!SubGame_MWW            = #$05
+!SubGame_Arena          = #$06
+!SubGame_SoundTest      = #$07
+!SubGame_MegatonSamurai = #$08
 Current_SubGame: skip 2
 
 ; === $0032EC ===
@@ -1516,7 +1516,7 @@ skip 2
 ; === $00623C ===
 ; 2 Bytes
 ; Can be understood as the object's category
-; Offset to object's default script in AS_Script_Pointers (after twice multiplying by 2)
+; Index for the object's default script in AS_Script_Pointers
 ; Also determines if an object slot is in use (FFFF means it's free)
 ; Part of the object variable pointer table at $008D6F
 Obj_SlotInUse: skip !Max_Obj_Count*2
@@ -1999,6 +1999,9 @@ skip $7A04-$7755
 ; === $007838 ===
 ; object script action timer?? controls ninja enemy in gco wind room. Managed near code $D32E1F
 
+; 78AE: 2b i frames for reactor. probably a part of the aforementioned object tables (table starts at $7896)
+; Reactor code: $D4BF90
+
 ; === $007A04 ===
 ; 1 byte
 ; Number of enemies to be defeated before the chance of rolling a random food drop
@@ -2023,12 +2026,6 @@ HUD_BossHP: skip 2
 ; Max HP for the Boss HP Meter. This is shared between all bosses, including minibosses.
 HUD_BossMaxHP: skip 2
 
-; 78AE: 2b i frames for reactor. probably a part of the aforementioned object tables (table starts at $7896)
-; Reactor code: $D4BF90
-
-; 7a19: 2b boss hp
-; 7a1b: 2b boss max hp
-; 7a1d: 2b current boss hp
 ; 7a1f: 2b boss hp meter
 ; 7a23: 1 byte, MetaKnight cutscene portrait (only used in RoMK). Next byte is frame copy
 ; 7a28: 1b controls the HUD visibility and layering

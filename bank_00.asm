@@ -8092,7 +8092,7 @@ DATA_00B84D:
 	dl CODE_FL_00A2AC
 	dl CODE_FL_00A2C9
 
-AS_Script_Pointers:				; Pointer table for all AS scripts in the game, though most are just ASM. 4th byte is a flag that is the same usage as RAM address.W Obj_ScriptBank.
+AS_Script_Pointers:				; Pointer table for all AS scripts in the game, though most are just ASM. 4th byte is a flag that is the same usage as RAM address Obj_ScriptBank.
 	; It could be nice to develop a macro or other process to auto-populate this list when building ActionScripts instead of it being static in the code. Something to consider.
 	dl AS_Script_0000 : db $02	; 00
 	dl DATA8_028000 : db $04	; 01
@@ -8423,7 +8423,7 @@ CODE_FL_00BD0E:
 	JSR CheckSoftReset			;$00BD16	|
 	JSL $03ECEB					;$00BD19	|
 	LDA Current_SubGame			;$00BD1D	|
-	CMP #$00!SUBGAME_DYNABLADE	;$00BD20	|
+	CMP.W !SubGame_DynaBlade	;$00BD20	|
 	BEQ CODE_FL_00BD29			;$00BD23	|
 	JSL $048184					;$00BD25	|
 CODE_FL_00BD29:					;			|
@@ -8556,9 +8556,9 @@ CODE_FL_00BE18:					;			|
 	JMP CODE_FL_00BDE3			;$00BE4A	|
 
 CODE_FL_00BE4D:
-	LDA #$00!SUBGAME_DYNABLADE			;$00BE4D	|
+	LDA.W !SubGame_DynaBlade	;$00BE4D	|
 	STA CurrentGameState		;$00BE50	|
-	LDA SaveFile_Number		;$00BE53	|
+	LDA SaveFile_Number			;$00BE53	|
 	AND #$00FF					;$00BE56	|
 	TAX							;$00BE59	|
 	LDA.l SaveIndices,X			;$00BE5A	|
@@ -8646,11 +8646,11 @@ CODE_FL_00BEFC:
 	AND #$0040					;$00BF0B	|
 	BEQ CODE_FL_00BEDD			;$00BF0E	|
 	LDA Current_SubGame			;$00BF10	|
-	CMP #$00!SUBGAME_ARENA				;$00BF13	|
+	CMP.W !SubGame_Arena		;$00BF13	|
 	BEQ CODE_FL_00BEDA			;$00BF16	|
 CODE_FL_00BF18:					;			|
 	LDA Current_SubGame			;$00BF18	|
-	CMP #$00!SUBGAME_GCO					;$00BF1B	|
+	CMP.W !SubGame_GCO			;$00BF1B	|
 	BEQ CODE_FL_00BF26			;$00BF1E	|
 	JSL CODE_FL_00CC7B			;$00BF20	|
 	BRA CODE_FL_00BF2A			;$00BF24	|
@@ -8679,7 +8679,7 @@ CODE_FL_00BF45:
 
 CODE_FL_00BF54:
 	LDX Current_SubGame			;$00BF54	|
-	CPX #$00!SUBGAME_GOURMETRACE			;$00BF57	|
+	CPX.W !SubGame_GourmetRace	;$00BF57	|
 	BNE CODE_FL_00BF63			;$00BF5A	|PlaySFX
 	LDA $7B2D					;$00BF5C	|
 	BEQ CODE_FL_00BF71			;$00BF5F	|
@@ -8700,7 +8700,7 @@ CODE_FL_00BF75:
 	STA CurrentGameState		;$00BF78	|
 	JSL $03A04A					;$00BF7B	|
 	LDA Current_SubGame			;$00BF7F	|
-	CMP #$00!SUBGAME_ROMK				;$00BF82	|
+	CMP.W !SubGame_RoMK			;$00BF82	|
 	BNE CODE_FL_00BFAD			;$00BF85	|
 	LDA #$001E					;$00BF87	|
 CODE_FL_00BF8A:					;			|
@@ -8828,7 +8828,7 @@ CODE_FL_00C095:
 	JSL CODE_FL_00D87F			;$00C095	|
 	%LoadLongToAX(DATA8_018479, 1)
 	JSL LoadDMATable			;$00C09F	|
-	LDA #$00!SUBGAME_DYNABLADE			;$00C0A3	|
+	LDA.W !SubGame_DynaBlade	;$00C0A3	|
 	STA Current_SubGame			;$00C0A6	|
 	JMP CODE_FL_00BFC8			;$00C0A9	|
 
@@ -8949,7 +8949,7 @@ CODE_FL_00C1B9:					;			|
 	RTL							;$00C1C9	|
 
 CODE_FL_00C1CA:
-	LDA #$00!SUBGAME_DYNABLADE	;$00C1CA	|
+	LDA.W !SubGame_DynaBlade	;$00C1CA	|
 	STA Current_SubGame			;$00C1CD	|
 	JSL SetupStatusBar_L		;$00C1D0	|
 	JML HandleStatusBar_L		;$00C1D4	|
@@ -8974,7 +8974,7 @@ CODE_FL_00C1DC:					;			|
 	JSL CODE_FL_00CBF4			;$00C207	|
 	STZ ReloadRoom				;$00C20B	|
 	LDA Current_SubGame			;$00C20E	|
-	CMP #$00!SUBGAME_ROMK		;$00C211	|
+	CMP.W !SubGame_RoMK			;$00C211	|
 	BNE CODE_FL_00C219			;$00C214	|
 	STZ $73A4					;$00C216	|
 CODE_FL_00C219:					;			|
@@ -8998,9 +8998,9 @@ CODE_FL_00C219:					;			|
 	BNE CODE_FL_00C26B			;$00C248	|
 	INC ReloadMapOnUnpause		;$00C24A	|
 	LDA Current_SubGame			;$00C24D	|
-	CMP #$00!SUBGAME_GOURMETRACE	;$00C250	|
+	CMP.W !SubGame_GourmetRace	;$00C250	|
 	BEQ CODE_FL_00C264			;$00C253	|
-	CMP #$00!SUBGAME_ROMK		;$00C255	|
+	CMP.W !SubGame_RoMK			;$00C255	|
 	BNE CODE_FL_00C25D			;$00C258	|
 	STZ $32F4					;$00C25A	|
 CODE_FL_00C25D:					;			|
@@ -9052,7 +9052,7 @@ CODE_FL_00C2A8:
 CODE_FL_00C2B2:					;-----------| Normal level, submode 0
 	JSL CODE_FL_00D87F			;$00C2B2	|
 	LDA Current_SubGame			;$00C2B6	|
-	CMP #$00!SUBGAME_ROMK		;$00C2B9	|
+	CMP.W !SubGame_RoMK			;$00C2B9	|
 	BEQ CODE_FL_00C2C1			;$00C2BC	|
 	JMP CODE_FL_00C365			;$00C2BE	|
 
@@ -9255,9 +9255,9 @@ CODE_FL_00C496:					;			|
 
 CODE_FL_00C49A:					;-----------| Normal level, submode 4
 	LDA Current_SubGame			;$00C49A	|
-	CMP #$00!SUBGAME_GCO		;$00C49D	|
+	CMP.W !SubGame_GCO			;$00C49D	|
 	BEQ CODE_FL_00C4C6			;$00C4A0	|
-	CMP #$00!SUBGAME_ROMK		;$00C4A2	|
+	CMP.W !SubGame_RoMK			;$00C4A2	|
 	BNE CODE_FL_00C4E6			;$00C4A5	|
 	LDA $7B19					;$00C4A7	|
 	LDX MWW_Abilities_Saved	;$00C4AA	|
@@ -9320,7 +9320,7 @@ CODE_FL_00C518:					;-----------| Normal level, submode 1
 	TAX							;$00C52E	|
 	TAY							;$00C52F	|
 	LDA #$0000					;$00C530	|
-	JSL CreateNewObject		;$00C533	|
+	JSL CreateNewObject			;$00C533	|
 	LDA #$0000					;$00C537	|
 	STA $73AE					;$00C53A	|
 	LDA Current_Room			;$00C53D	|
@@ -9418,13 +9418,13 @@ CODE_FL_00C5FD:					;-----------| Game Mode 09 - Dynablade cannon game, Milky Wa
 	STA $73B0					;$00C616	|
 	LDA $32EE					;$00C619	|
 	STA $73B2					;$00C61C	|
-	STZ ReloadRoom			;$00C61F	|
+	STZ ReloadRoom				;$00C61F	|
 	LDA #$FFFF					;$00C622	|
 	STA $7B33					;$00C625	|
 CODE_FL_00C628:					;			|
 	JSL CODE_FL_00BD0E			;$00C628	|
 	LDA Current_SubGame			;$00C62C	|
-	CMP #$00!SUBGAME_DYNABLADE	;$00C62F	|
+	CMP.W !SubGame_DynaBlade	;$00C62F	|
 	BEQ CODE_FL_00C63E			;$00C632	|
 	JSL CODE_FL_00CBCC			;$00C634	|
 	BEQ CODE_FL_00C63E			;$00C638	|
@@ -9566,28 +9566,28 @@ CODE_FL_00C77A:					;-----------| Game Mode 0C - The Arena
 	STA $73A6					;$00C77D	|
 	STZ $7AA5					;$00C780	|
 	STZ $32EE					;$00C783	|
-	STZ Current_Room					;$00C786	|
+	STZ Current_Room			;$00C786	|
 	JSL CODE_FL_00D93B			;$00C789	|
 CODE_FL_00C78D:					;			|
 	JSL CODE_FL_00D87F			;$00C78D	|
 	LDA #$000C					;$00C791	|
 	JSL CODE_FL_00BD70			;$00C794	|
 	JSL CODE_FL_00D9C4			;$00C798	|
-	STZ ReloadRoom					;$00C79C	|
+	STZ ReloadRoom				;$00C79C	|
 CODE_FL_00C79F:					;			|
 	JSL CODE_FL_00BCDE			;$00C79F	|
 	JSL CODE_FL_00CBCC			;$00C7A3	|
 	BEQ CODE_FL_00C7D3			;$00C7A7	|
 	LDA $7B35					;$00C7A9	|
-	ORA CameraLock					;$00C7AC	|
+	ORA CameraLock				;$00C7AC	|
 	BNE CODE_FL_00C7D3			;$00C7AF	|
 	LDA Current_SubGame			;$00C7B1	|
-	CMP #$00!SUBGAME_ARENA				;$00C7B4	|
+	CMP.W !SubGame_Arena		;$00C7B4	|
 	BNE CODE_FL_00C7C9			;$00C7B7	|
 	LDA $32EE					;$00C7B9	|
 	CMP #$0000					;$00C7BC	|
 	BNE CODE_FL_00C7C9			;$00C7BF	|
-	LDA Current_Room					;$00C7C1	|
+	LDA Current_Room			;$00C7C1	|
 	CMP #$0002					;$00C7C4	|
 	BEQ CODE_FL_00C7D3			;$00C7C7	|
 CODE_FL_00C7C9:					;			|
@@ -9595,7 +9595,7 @@ CODE_FL_00C7C9:					;			|
 	STA $770D					;$00C7CC	|
 	JSL $CF98A9					;$00C7CF	|
 CODE_FL_00C7D3:					;			|
-	LDA ReloadRoom			;$00C7D3	|
+	LDA ReloadRoom				;$00C7D3	|
 	BEQ CODE_FL_00C79F			;$00C7D6	|
 	LDA $7A9D					;$00C7D8	|
 	BPL CODE_FL_00C78D			;$00C7DB	|
@@ -9961,7 +9961,7 @@ CODE_FL_00CBC6:
 
 CODE_FL_00CBCC:					;-----------|
 	LDA Current_SubGame			;$00CBCC	|
-	CMP #$00!SUBGAME_GCO		;$00CBCF	|
+	CMP.W !SubGame_GCO			;$00CBCF	|
 	BEQ CODE_FL_00CBD6			;$00CBD2	|
 	BRA CODE_FL_00CBDB			;$00CBD4	|
 
@@ -11604,7 +11604,7 @@ CODE_FL_00D95C:					;			|
 	STA $770B					;$00D981	|
 	STZ $7744					;$00D984	|
 	LDA Current_SubGame			;$00D987	|
-	CMP #$00!SUBGAME_ROMK		;$00D98A	|
+	CMP.W !SubGame_RoMK			;$00D98A	|
 	BNE CODE_FL_00D993			;$00D98D	|
 	JSL SetRoMKTimer			;$00D98F	|
 CODE_FL_00D993:					;			|
@@ -14159,9 +14159,9 @@ CODE_FL_00EBD9:
 
 CODE_FL_00EBE7:
 	LDA Current_SubGame			;$00EBE7	|
-	CMP #$00!SUBGAME_MWW					;$00EBEA	|
+	CMP.W !SubGame_MWW			;$00EBEA	|
 	BEQ CODE_FL_00EC26			;$00EBED	|
-	CMP #$0004					;$00EBEF	|
+	CMP.W !SubGame_RoMK			;$00EBEF	|
 	BEQ CODE_FL_00EC1E			;$00EBF2	|
 	SEP #$20					;$00EBF4	|
 	LDA $7A63					;$00EBF6	|
@@ -14330,13 +14330,13 @@ CODE_FL_00ED7D:					;			|
 
 CODE_FL_00ED81:
 	LDX Current_SubGame			;$00ED81	|
-	CPX #$00!SUBGAME_ARENA				;$00ED84	|
+	CPX.W !SubGame_Arena		;$00ED84	|
 	BEQ CODE_FL_00EDAE			;$00ED87	|
 	PHA							;$00ED89	|
 	LDX #$7AE7					;$00ED8A	|
 	JSL CODE_FL_00EA1E			;$00ED8D	|
 	LDA Current_SubGame			;$00ED91	|
-	CMP #$00!SUBGAME_GCO					;$00ED94	|
+	CMP.W !SubGame_GCO			;$00ED94	|
 	BNE CODE_FL_00ED9C			;$00ED97	|
 	PLA							;$00ED99	|
 	BRA CODE_FL_00EDB3			;$00ED9A	|
@@ -14381,15 +14381,15 @@ DATA_00EDE5:					;$00EDE5	|
 
 
 
-CODE_FL_00EDEC:					
+CODE_FL_00EDEC:
 	PHA							;$00EDEC	|	; Routine for calculating boss health
 	PHX							;$00EDED	|
 	PHY							;$00EDEE	|
-	LDA Current_SubGame			;$00EDEF	|
-	CMP #$00!SUBGAME_SPRINGBREEZE		;$00EDF2	|
+	LDA.W Current_SubGame		;$00EDEF	|
+	CMP.W !SubGame_SpringBreeze ;$00EDF2	|
 	BNE CODE_FL_00EE08			;$00EDF5	|
 	LDA #$0000					;$00EDF7	|
-	LDX #SB_GCO_Boss_Status	;$00EDFA	|
+	LDX #SB_GCO_Boss_Status		;$00EDFA	|
 	JSL CheckObjectUsageStatus	;$00EDFD	|
 	BNE CODE_FL_00EE08			;$00EE01	|	; Set Spring Breeze boss health 
 	PLY							;$00EE03	|
