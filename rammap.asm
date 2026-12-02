@@ -1381,7 +1381,12 @@ Current_RNG: skip 2
 SA1_Scratch_AXY: skip 10
 
 ; Unidentified
-skip $37D0-$3745
+skip $379C-$374F
+
+; === $00379C ===
+; 2 bytes
+; Pointer to the table that determines Kirby's physics properties.
+Kirby_CurrentPhysics: skip 2
 
 ; === $0037D0 ===
 ; SA-1 program stack
