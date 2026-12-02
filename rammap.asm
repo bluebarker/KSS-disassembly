@@ -1421,7 +1421,8 @@ ObjVar4_Temp: skip 2
 
 ; === $00600A ===
 ; 2 bytes
-; Unsure, reads from undocumented table $623C
+; After twice multiplying by two, is used as an offset for AS_Script_Pointers (default script for object) 
+; Written to Obj_SlotInUse, activating the object slot
 skip 2
 
 ; === $00600C - $00600E ===
@@ -1514,7 +1515,9 @@ skip 2
 
 ; === $00623C ===
 ; 2 Bytes
-; Table that tracks if an object slot is in use (FFFF means it's free)
+; Can be understood as the object's category
+; Offset to object's default script in AS_Script_Pointers (after twice multiplying by 2)
+; Also determines if an object slot is in use (FFFF means it's free)
 ; Part of the object variable pointer table at $008D6F
 Obj_SlotInUse: skip !Max_Obj_Count*2
 ; 62B6  ?
