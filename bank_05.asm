@@ -568,7 +568,7 @@ CODE_FL_058413:
     LDX.W #$0018                  ;$058419 |
 
 CODE_05841C:
-    LDY.W Obj_Table623C,X         ;$05841C |
+    LDY.W Obj_SlotInUse,X         ;$05841C |
     BMI CODE_058426               ;$05841F |
     BIT.W $3517,X                 ;$058421 |
     BNE CODE_058434               ;$058424 |
@@ -1124,7 +1124,7 @@ CODE_0588D1:
     LDY.W #$0004                  ;$0588D9 |
 
 CODE_0588DC:
-    LDA.W Obj_Table623C,Y         ;$0588DC |
+    LDA.W Obj_SlotInUse,Y         ;$0588DC |
     BMI CODE_0588E8               ;$0588DF |
     PHY                           ;$0588E1 |
     JSR.W CODE_FN_058D53          ;$0588E2 |
@@ -2783,7 +2783,7 @@ DATA8_05952D:
 
 CODE_FN_059531:
     TYX                           ;$059531 |
-    LDA.W Obj_Table623C,Y         ;$059532 |
+    LDA.W Obj_SlotInUse,Y         ;$059532 |
     BMI CODE_05958B               ;$059535 |
     LDA.W $7449,Y                 ;$059537 |
     BNE CODE_05958B               ;$05953A |
@@ -2889,7 +2889,7 @@ CODE_FL_0595F9:
     LDY.W #$0004                  ;$0595F9 |
 
 CODE_0595FC:
-    LDA.W Obj_Table623C,Y         ;$0595FC |
+    LDA.W Obj_SlotInUse,Y         ;$0595FC |
     BMI CODE_059606               ;$0595FF |
     PHY                           ;$059601 |
     JSR.W CODE_FN_05960B          ;$059602 |
@@ -5710,7 +5710,7 @@ CODE_FN_05B0CE:
     STA.W Obj_YSpeed,Y            ;$05B0E5 |
     RTS                           ;$05B0E8 |
     LDX.W Obj_VAR0,Y              ;$05B0E9 |
-    LDA.W Obj_Table623C,X         ;$05B0EC |
+    LDA.W Obj_SlotInUse,X         ;$05B0EC |
     BMI CODE_05B0F6               ;$05B0EF |
     LDA.W Obj_VAR2,X              ;$05B0F1 |
     BPL CODE_05B0FB               ;$05B0F4 |
@@ -10191,7 +10191,7 @@ CODE_JP_05E0CD:
     JSL.L CODE_FL_00E169          ;$05E0D7 |
     JMP.W CODE_JP_05E0CD          ;$05E0DB |
     LDX.W Obj_VAR0,Y              ;$05E0DE |
-    LDA.W Obj_Table623C,X         ;$05E0E1 |
+    LDA.W Obj_SlotInUse,X         ;$05E0E1 |
     BMI CODE_05E0E7               ;$05E0E4 |
     RTL                           ;$05E0E6 |
 
@@ -10813,7 +10813,7 @@ CODE_FL_05E6CB:
     LDY.W #$0000                  ;$05E6CE |
 
 CODE_05E6D1:
-    LDA.W Obj_Table623C,X         ;$05E6D1 |
+    LDA.W Obj_SlotInUse,X         ;$05E6D1 |
     CMP.W #$001D                  ;$05E6D4 |
     BNE CODE_05E6DE               ;$05E6D7 |
     JSL.L DestroyObject_L         ;$05E6D9 |
