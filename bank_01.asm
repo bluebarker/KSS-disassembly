@@ -155,9 +155,9 @@ CODE_818169:
 
 CODE_FN_01816A:
 	LDA.W #$0002                  ;$01816A	|
-	STA.W $6010                   ;$01816D	|
+	STA.W ObjSlotMinimum                   ;$01816D	|
 	LDA.W #$0004                  ;$018170	|
-	STA.W $6012                   ;$018173	|
+	STA.W ObjSlotMaximum                   ;$018173	|
 	STZ.W ObjVar0_Temp                   ;$018176	|
 	STZ.W ObjVar1_Temp                   ;$018179	|
 	STZ.W ObjVar2_Temp                   ;$01817C	|
@@ -216,9 +216,9 @@ CODE_0181DF:
 	LDA.B [$14],Y                 ;$0181E6	|
 	STA.W ObjVar0_Temp                   ;$0181E8	|
 	LDA.W #$0018                  ;$0181EB	|
-	STA.W $6010                   ;$0181EE	|
+	STA.W ObjSlotMinimum                   ;$0181EE	|
 	LDA.W #$0040                  ;$0181F1	|
-	STA.W $6012                   ;$0181F4	|
+	STA.W ObjSlotMaximum                   ;$0181F4	|
 	LDY.W #$000D                  ;$0181F7	|
 	LDA.B [$14],Y                 ;$0181FA	|
 	JSR.W CODE_FN_018284          ;$0181FC	|
@@ -253,9 +253,9 @@ CODE_JP_018215:
 	LDA.B [$14],Y                 ;$018241	|
 	STA.W CameraY_TileMirror      ;$018243	|
 	LDA.W #$0018                  ;$018246	|
-	STA.W $6010                   ;$018249	|
+	STA.W ObjSlotMinimum                   ;$018249	|
 	LDA.W #$0040                  ;$01824C	|
-	STA.W $6012                   ;$01824F	|
+	STA.W ObjSlotMaximum                   ;$01824F	|
 	LDA.W #$0076                  ;$018252	|
 	XBA                           ;$018255	|
 	ORA.W ObjVar0_Temp                   ;$018256	|
@@ -306,9 +306,9 @@ CODE_8182A6:
 	STA.W $3348                   ;$0182A9	|
 	RTS                           ;$0182AC	|
 	LDA.W #$0002                  ;$0182AD	|
-	STA.W $6010                   ;$0182B0	|
+	STA.W ObjSlotMinimum                   ;$0182B0	|
 	LDA.W #$0004                  ;$0182B3	|
-	STA.W $6012                   ;$0182B6	|
+	STA.W ObjSlotMaximum                   ;$0182B6	|
 	STZ.W ObjVar1_Temp                   ;$0182B9	|
 	STZ.W ObjVar2_Temp                   ;$0182BC	|
 	STZ.W ObjVar3_Temp                   ;$0182BF	|
@@ -318,9 +318,9 @@ CODE_8182A6:
 	JSL.L AS_ReadWord_L           ;$0182CF	|
 	STA.W ObjVar0_Temp                   ;$0182D3	|
 	LDA.W #$0004                  ;$0182D6	|
-	STA.W $6010                   ;$0182D9	|
+	STA.W ObjSlotMinimum                   ;$0182D9	|
 	LDA.W #$0006                  ;$0182DC	|
-	STA.W $6012                   ;$0182DF	|
+	STA.W ObjSlotMaximum                   ;$0182DF	|
 	STZ.W ObjVar1_Temp                   ;$0182E2	|
 	STZ.W ObjVar2_Temp                   ;$0182E5	|
 	STZ.W ObjVar3_Temp                   ;$0182E8	|
@@ -2554,22 +2554,22 @@ CODE_819438:
 	BCC CODE_819438               ;$019442	|
 	PHX                           ;$019444	|
 	LDA.W #$0018                  ;$019445	|
-	STA.W $6010                   ;$019448	|
+	STA.W ObjSlotMinimum          ;$019448	|
 	LDA.W #$0040                  ;$01944B	|
-	STA.W $6012                   ;$01944E	|
+	STA.W ObjSlotMaximum          ;$01944E	|
 	LDA.W $09A8,X                 ;$019451	|
-	STA.W ObjVar0_Temp                   ;$019454	|
-	STZ.W ObjVar1_Temp                   ;$019457	|
-	STZ.W ObjVar2_Temp                   ;$01945A	|
-	STZ.W ObjVar3_Temp                   ;$01945D	|
+	STA.W ObjVar0_Temp            ;$019454	|
+	STZ.W ObjVar1_Temp            ;$019457	|
+	STZ.W ObjVar2_Temp            ;$01945A	|
+	STZ.W ObjVar3_Temp            ;$01945D	|
 	XBA                           ;$019460	|
 	AND.W #$00FF                  ;$019461	|
 	CMP.W #$0065                  ;$019464	|
 	BNE CODE_819475               ;$019467	|
 	LDA.W #$0016                  ;$019469	|
-	STA.W $6010                   ;$01946C	|
+	STA.W ObjSlotMinimum          ;$01946C	|
 	LDA.W #$0018                  ;$01946F	|
-	STA.W $6012                   ;$019472	|
+	STA.W ObjSlotMaximum          ;$019472	|
 
 CODE_819475:
 	LDA.W $0DA8,X                 ;$019475	|
@@ -2579,7 +2579,7 @@ CODE_819475:
 	ADC.B $08                     ;$01947D	|
 	TAX                           ;$01947F	|
 	LDA.W #$0009                  ;$019480	|
-	JSL.L CreateNewObject        ;$019483	|
+	JSL.L CreateNewObject         ;$019483	|
 	PLX                           ;$019487	|
 	TAY                           ;$019488	|
 	BMI CODE_81942F               ;$019489	|
@@ -2603,31 +2603,31 @@ CODE_FN_0194A2:
 CODE_0194A7:
 	LDA.W $623C,X                 ;$0194A7	|
 	BMI CODE_0194CA               ;$0194AA	|
-	LDA.W Obj_XPosition,X                 ;$0194AC	|
+	LDA.W Obj_XPosition,X         ;$0194AC	|
 	BMI CODE_0194BB               ;$0194AF	|
 	CMP.B $55                     ;$0194B1	|
 	BCC CODE_0194BB               ;$0194B3	|
 	CLC                           ;$0194B5	|
 	ADC.B $00                     ;$0194B6	|
-	STA.W Obj_XPosition,X                 ;$0194B8	|
+	STA.W Obj_XPosition,X         ;$0194B8	|
 
 CODE_0194BB:
-	LDA.W Obj_XPositionMirror,X                 ;$0194BB	|
+	LDA.W Obj_XPositionMirror,X   ;$0194BB	|
 	BMI CODE_0194CA               ;$0194BE	|
 	CMP.B $55                     ;$0194C0	|
 	BCC CODE_0194CA               ;$0194C2	|
 	CLC                           ;$0194C4	|
 	ADC.B $00                     ;$0194C5	|
-	STA.W Obj_XPositionMirror,X                 ;$0194C7	|
+	STA.W Obj_XPositionMirror,X   ;$0194C7	|
 
 CODE_0194CA:
 	DEX                           ;$0194CA	|
 	DEX                           ;$0194CB	|
 	BPL CODE_0194A7               ;$0194CC	|
-	LDA.W CameraX_TileMirror                   ;$0194CE	|
+	LDA.W CameraX_TileMirror      ;$0194CE	|
 	CLC                           ;$0194D1	|
 	ADC.B $00                     ;$0194D2	|
-	STA.W CameraX_TileMirror                   ;$0194D4	|
+	STA.W CameraX_TileMirror      ;$0194D4	|
 	LDA.W $3358                   ;$0194D7	|
 	CLC                           ;$0194DA	|
 	ADC.B $00                     ;$0194DB	|
@@ -2640,16 +2640,16 @@ CODE_0194CA:
 	CLC                           ;$0194EC	|
 	ADC.B $00                     ;$0194ED	|
 	STA.W $3350                   ;$0194EF	|
-	LDA.W Room_Bound_Offset_X                   ;$0194F2	|
+	LDA.W Room_Bound_Offset_X     ;$0194F2	|
 	CMP.B $55                     ;$0194F5	|
 	BCC CODE_019508               ;$0194F7	|
 	CLC                           ;$0194F9	|
 	ADC.B $00                     ;$0194FA	|
-	STA.W Room_Bound_Offset_X                   ;$0194FC	|
-	LDA.W Room_Size_X                   ;$0194FF	|
+	STA.W Room_Bound_Offset_X     ;$0194FC	|
+	LDA.W Room_Size_X             ;$0194FF	|
 	CLC                           ;$019502	|
 	ADC.B $00                     ;$019503	|
-	STA.W Room_Size_X                   ;$019505	|
+	STA.W Room_Size_X             ;$019505	|
 
 CODE_019508:
 	LDA.W $3370                   ;$019508	|
@@ -3539,7 +3539,7 @@ CODE_FN_019B54:
 	ASL A                         ;$019B83	|
 	ASL A                         ;$019B84	|
 	ADC.W #$000C                  ;$019B85	|
-	STA.W $600C                   ;$019B88	|
+	STA.W ObjXPos_Temp                   ;$019B88	|
 	LDA.W HW_MR                   ;$019B8B	|
 	ASL A                         ;$019B8E	|
 	ADC.W HW_MR                   ;$019B8F	|
@@ -3547,7 +3547,7 @@ CODE_FN_019B54:
 	ASL A                         ;$019B93	|
 	ASL A                         ;$019B94	|
 	ADC.W #$000C                  ;$019B95	|
-	STA.W $600E                   ;$019B98	|
+	STA.W ObjYPos_Temp                   ;$019B98	|
 	JML.L CODE_FL_009AEB          ;$019B9B	|
 
 CODE_FL_019B9F:
@@ -5804,9 +5804,9 @@ CODE_01ABAC:
 	CMP.B $06                     ;$01ABB2	|
 	BCC CODE_01ABF5               ;$01ABB4	|
 	LDA.W #$0018                  ;$01ABB6	|
-	STA.W $6010                   ;$01ABB9	|
+	STA.W ObjSlotMinimum                   ;$01ABB9	|
 	LDA.W #$0040                  ;$01ABBC	|
-	STA.W $6012                   ;$01ABBF	|
+	STA.W ObjSlotMaximum                   ;$01ABBF	|
 	LDA.W #$3E00                  ;$01ABC2	|
 	STA.W ObjVar0_Temp                   ;$01ABC5	|
 	STZ.W $2250                   ;$01ABC8	|
@@ -10608,7 +10608,7 @@ CODE_81D2B5:
 
 CODE_81D2BC:
     LDA.W #$8000                  ;$01D2BC |
-    STA.W $6AF4,X                 ;$01D2BF |
+    STA.W Obj_YPositionFraction,X                 ;$01D2BF |
     AND.W $76C3,X                 ;$01D2C2 |
     INC A                         ;$01D2C5 |
     STA.B $04                     ;$01D2C6 |
@@ -10632,7 +10632,7 @@ CODE_01D2E8:
     ADC.W Obj_XPosition,X                 ;$01D2E9 |
     STA.W Obj_XPosition,X                 ;$01D2EC |
     LDA.W #$8000                  ;$01D2EF |
-    STA.W $6A7A,X                 ;$01D2F2 |
+    STA.W Obj_XPositionFraction,X                 ;$01D2F2 |
     INC.B $06                     ;$01D2F5 |
 
 CODE_81D2F7:
@@ -10664,7 +10664,7 @@ CODE_81D320:
     ADC.W Obj_XPosition,X                 ;$01D321 |
     STA.W Obj_XPosition,X                 ;$01D324 |
     LDA.W #$8000                  ;$01D327 |
-    STA.W $6A7A,X                 ;$01D32A |
+    STA.W Obj_XPositionFraction,X                 ;$01D32A |
     STZ.W $338A                   ;$01D32D |
     STZ.W $338C                   ;$01D330 |
     LDA.W $3396                   ;$01D333 |
@@ -11027,7 +11027,7 @@ CODE_81D5E6:
     ADC.W $33A0,Y                 ;$01D5ED |
     STA.W Obj_YPosition,X                 ;$01D5F0 |
     LDA.W #$8000                  ;$01D5F3 |
-    STA.W $6AF4,X                 ;$01D5F6 |
+    STA.W Obj_YPositionFraction,X                 ;$01D5F6 |
     AND.W $76C3,X                 ;$01D5F9 |
     INC A                         ;$01D5FC |
     STA.B $04                     ;$01D5FD |
@@ -11066,7 +11066,7 @@ CODE_81D630:
     ADC.W Obj_XPosition,X                 ;$01D634 |
     STA.W Obj_XPosition,X                 ;$01D637 |
     LDA.W #$8000                  ;$01D63A |
-    STA.W $6A7A,X                 ;$01D63D |
+    STA.W Obj_XPositionFraction,X                 ;$01D63D |
     INC.B $06                     ;$01D640 |
     RTS                           ;$01D642 |
 
