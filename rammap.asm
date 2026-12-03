@@ -1462,9 +1462,10 @@ skip $6028-$601A
 
 ; === $006028 ===
 ; 3 bytes
-; Scratch RAM intended for 24-bit pointers.
-; Used for the LongCall_6028 subroutine.
-LongCallPointer: skip 3
+; Scratch RAM for pointing to script addresses to be jumped to at $009258
+; Used for the JumpToScript subroutine.
+CurrentScriptPointer: skip 3
+
 
 ; Unidentified
 skip $603C-$602B
@@ -1700,7 +1701,7 @@ Obj_VAR9: skip !Max_Obj_Count*2
 
 ; === $00721A ===
 ; Unidentified table?
-skip 48
+Obj_Table721A: skip 48
 
 ; === $00724A ===
 Obj_ScriptWorkRegister: skip !Max_Obj_Count*2

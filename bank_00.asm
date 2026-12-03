@@ -2017,7 +2017,7 @@ CODE_FL_008F4C:					;			|
 	TXA							;$008F51	|
 	ASL A						;$008F52	|
 	ASL A						;$008F53	|
-	STA $721A,X					;$008F54	|
+	STA Obj_Table721A,X					;$008F54	|
 CODE_FL_008F57:					;			|
 	LDA.W Obj_Table62BC,X		;$008F57	|
 	AND #$8000					;$008F5A	|
@@ -2214,11 +2214,11 @@ CODE_FL_0090B5:
 	BRA CODE_FL_0090E2			;$0090B9	|
 
 CODE_FL_0090BB:
-	DEC.W Obj_ScriptTimer,X;$0090BB	|
+	DEC.W Obj_ScriptTimer,X		;$0090BB	|
 	BPL CODE_FL_0090E2			;$0090BE	|
-	LDA.W Obj_ScriptAddress,X;$0090C0	|
-	STA $6028					;$0090C3	|
-	LDA.W Obj_ScriptBank,X	;$0090C6	|
+	LDA.W Obj_ScriptAddress,X	;$0090C0	|
+	STA CurrentScriptPointer					;$0090C3	|
+	LDA.W Obj_ScriptBank,X		;$0090C6	|
 	STA $602A					;$0090C9	|
 	AND #$2000					;$0090CC	|
 	BEQ CODE_FL_0090DD			;$0090CF	|
@@ -2228,19 +2228,19 @@ CODE_FL_0090BB:
 
 CODE_FL_0090DD:
 	TXY							;$0090DD	|
-	JSL LongCall_6028			;$0090DE	|
+	JSL.L LongCall_6028			;$0090DE	|
 CODE_FL_0090E2:					;			|
-	LDX $39						;$0090E2	|
+	LDX.B $39					;$0090E2	|
 	JSR ($66AA,X)				;$0090E4	|
 CODE_FL_0090E7:					;			|
 	LDX $39						;$0090E7	|
-	LDA.W Obj_TickCallbackBank,X	;$0090E9	|
+	LDA.W Obj_TickCallbackBank,X ;$0090E9	|
 	BMI CODE_FL_009110			;$0090EC	|
-	STA $602A					;$0090EE	|
-	LDA.W Obj_TickCallbackAddr,X	;$0090F1	|
-	STA $6028					;$0090F4	|
-	LDA.W Obj_ScriptBank,X	;$0090F7	|
-	AND #$2000					;$0090FA	|
+	STA.W $602A					;$0090EE	|
+	LDA.W Obj_TickCallbackAddr,X ;$0090F1	|
+	STA.W CurrentScriptPointer					;$0090F4	|
+	LDA.W Obj_ScriptBank,X		;$0090F7	|
+	AND.W #$2000				;$0090FA	|
 	BEQ CODE_FL_00910B			;$0090FD	|
 	%LoadLongToAX(CODE_FL_009126)
 	JSL SA1_ExecuteSNES			;$009105	|
@@ -2264,7 +2264,7 @@ CODE_FL_00911D:					;			|
 CODE_FL_009126:
 	LDX $39						;$009126	|
 	TXY							;$009128	|
-	JMP [$6028]					;$009129	|
+	JMP [CurrentScriptPointer]					;$009129	|
 	JSR FindFreeObjectSlot		;$00912C	|
 	RTL							;$00912F	|
 
@@ -2484,19 +2484,19 @@ AS_ReadWord_L:
 	RTL							;$009257	|
 
 
-
 LongCall_6028:
-	JMP [$6028]					;$009258	| - Seems to be used to jump to one of the entry points at $00DE6B.
+	JMP [CurrentScriptPointer]					;$009258	| - Seems to be used to jump to one of the entry points at $00DE6B.
+; For when there is an ASMCall in an ActionScript
 
 RemoveTickCallback_L:
 	JSR RemoveTickCallback		;$00925B	|
 	RTL							;$00925E	|
 
 RemoveTickCallback:
-	LDA #$8F63					;$00925F	|
-	STA.W Obj_TickCallbackAddr,X;$009262	|
+	LDA.W #CODE_FL_008F63		;$00925F	|
+	STA.W Obj_TickCallbackAddr,X ;$009262	|
 	LDA #$0000					;$009265	|
-	STA.W Obj_TickCallbackBank,X;$009268	|
+	STA.W Obj_TickCallbackBank,X ;$009268	|
 	RTS							;$00926B	|
 
 
@@ -2506,8 +2506,8 @@ MoveCurrentScriptToSCPU:
 	LDX $39						;$00926E	|
 	LDA #$2000					;$009270	|
 	TSB $3F						;$009273	|
-	ORA.W Obj_ScriptBank,X	;$009275	|
-	STA.W Obj_ScriptBank,X	;$009278	|
+	ORA.W Obj_ScriptBank,X		;$009275	|
+	STA.W Obj_ScriptBank,X		;$009278	|
 	PLX							;$00927B	|
 	PLA							;$00927C	|
 	RTL							;$00927D	|
@@ -2519,7 +2519,7 @@ MoveCurrentScriptToSA1:
 	LDA $3F						;$009282	|
 	AND #$DFFF					;$009284	|
 	STA $3F						;$009287	|
-	STA.W Obj_ScriptBank,X	;$009289	|
+	STA.W Obj_ScriptBank,X		;$009289	|
 	PLX							;$00928C	|
 	PLA							;$00928D	|
 	RTL							;$00928E	|
@@ -2527,43 +2527,42 @@ MoveCurrentScriptToSA1:
 
 AS_Interpret:
 	LDY.B $39					;$00928F	|
-	LDA.W Obj_ScriptAddress,Y;$009291	|
+	LDA.W Obj_ScriptAddress,Y	;$009291	|
 	STA.B AS_PC					;$009294	|
-	LDA.W Obj_ScriptBank,Y	;$009296	|
+	LDA.W Obj_ScriptBank,Y		;$009296	|
 	STA.B $3F					;$009299	|
-	LDA.W $721A,Y				;$00929B	|
+	LDA.W Obj_Table721A,Y		;$00929B	|
 	STA.B $3B					;$00929E	|
-	LDA.W Obj_ScriptTimer,Y	;$0092A0	|
+	LDA.W Obj_ScriptTimer,Y		;$0092A0	|
 	BNE .StopLoop				;$0092A3	|
   .RunLoop:						;			|
-	JSR AS_RunInstruction		;$0092A5	|
+	JSR.W AS_RunInstruction		;$0092A5	|
 	LDY.B $39					;$0092A8	|
-	LDA.W Obj_ScriptTimer,Y	;$0092AA	| Continue to run ActionScript until the object's ScriptSleepTimer reaches 0x0000
+	LDA.W Obj_ScriptTimer,Y		;$0092AA	| Continue to run ActionScript until the object's ScriptSleepTimer reaches 0x0000
 	BEQ .RunLoop				;$0092AD	|
-  .StopLoop:
+  .StopLoop:					;			|
 	DEC A						;$0092AF	|
-	STA.W Obj_ScriptTimer,Y	;$0092B0	|
+	STA.W Obj_ScriptTimer,Y		;$0092B0	|
 	LDA.B AS_PC					;$0092B3	|
-	STA.W Obj_ScriptAddress,Y;$0092B5	|
+	STA.W Obj_ScriptAddress,Y	;$0092B5	|
 	LDA.B $3F					;$0092B8	|
-	STA.W Obj_ScriptBank,Y	;$0092BA	|
+	STA.W Obj_ScriptBank,Y		;$0092BA	|
 	LDA.B $3B					;$0092BD	|
-	STA.W $721A,Y				;$0092BF	|
+	STA.W Obj_Table721A,Y		;$0092BF	|
 	RTL							;$0092C2	|
 
 AS_RunInstruction:
 	LDA.B [AS_PC]				;$0092C3	|
 	AND.W #$00FF				;$0092C5	|
 	CMP.W #$0040				;$0092C8	|
-	BCS CODE_FL_0092D2			;$0092CB	|
+	BCS .isWaitOpCode			;$0092CB	|
 	ASL A						;$0092CD	|
 	TAX							;$0092CE	|
 	JMP (AS_OpPointers,X)		;$0092CF	|
-
-CODE_FL_0092D2:
+  .isWaitOpCode:
 	TAX							;$0092D2	|
 	AND.W #$000F				;$0092D3	|
-	STA.W Obj_ScriptTimer,Y	;$0092D6	|
+	STA.W Obj_ScriptTimer,Y		;$0092D6	|
 	TXA							;$0092D9	|
 	AND.W #$00F0				;$0092DA	|
 	LSR A						;$0092DD	|
@@ -2643,11 +2642,11 @@ AS_OpWaitPointers:					;````
 
 
 AS_BeginAltInterpreter:
-	STZ $41						;$009368	|
-	LDA $41						;$00936A	|
-	JSL AS_AltInterpret			;$00936C	|
-	LDA $41						;$009370	|
-	CMP #$0002					;$009372	|
+	STZ.B $41					;$009368	|
+	LDA.B $41					;$00936A	|
+	JSL.L AS_AltInterpret		;$00936C	|
+	LDA.B $41					;$009370	|
+	CMP.W #$0002				;$009372	|
 	CLC							;$009375	|
 	BNE CODE_FL_009379			;$009376	|
 	SEC							;$009378	|
@@ -2655,69 +2654,65 @@ CODE_FL_009379:					;			|
 	RTL							;$009379	|
 
 
-
-SetScriptPointer:				; Set script pointer for object in slot Y. Y = Object slot, A = Script address, X = Script bank
+SetScriptPointer:				; 			| Set script pointer for object in slot Y. Y = Object slot, A = Script address, X = Script bank
 	STA.W Obj_ScriptAddress,Y	;$00937A	|
 	TXA							;$00937D	|
 	SEP #$20					;$00937E	|
-	STA.W Obj_ScriptBank,Y	;$009380	|
+	STA.W Obj_ScriptBank,Y		;$009380	|
 	REP #$20					;$009383	|
 	TYA							;$009385	|
 	ASL A						;$009386	|
 	ASL A						;$009387	|
-	STA $721A,Y					;$009388	|
+	STA Obj_Table721A,Y			;$009388	|
 	LDA #$0000					;$00938B	|
-	STA.W Obj_ScriptTimer,Y	;$00938E	|
+	STA.W Obj_ScriptTimer,Y		;$00938E	|
 	RTL							;$009391	|
 
 
-
-AS_AltInterpret:
-	LDY $39						;$009392	|
+AS_AltInterpret:				;			| Pretty much identical to AS_Interpret
+	LDY.B $39					;$009392	| Only difference is the JSR to AS_AltRunInstruction
 	LDA.W Obj_ScriptAddress,Y	;$009394	|
 	STA.B AS_PC					;$009397	|
-	LDA.W Obj_ScriptBank,Y	;$009399	|
-	STA $3F						;$00939C	|
-	LDA $721A,Y					;$00939E	|
-	STA $3B						;$0093A1	|
-	LDA.W Obj_ScriptTimer,Y	;$0093A3	|
-	BNE CODE_FL_0093B2			;$0093A6	|
-CODE_FL_0093A8:					;			|
-	JSR AS_AltRunInstruction	;$0093A8	|
-	LDY $39						;$0093AB	|
-	LDA.W Obj_ScriptTimer,Y	;$0093AD	|
-	BEQ CODE_FL_0093A8			;$0093B0	|
-CODE_FL_0093B2:					;			|
+	LDA.W Obj_ScriptBank,Y		;$009399	|
+	STA.B $3F					;$00939C	|
+	LDA.W Obj_Table721A,Y		;$00939E	|
+	STA.B $3B					;$0093A1	|
+	LDA.W Obj_ScriptTimer,Y		;$0093A3	|
+	BNE .StopLoop				;$0093A6	|
+  .RunLoop:						;			|
+	JSR.W AS_AltRunInstruction	;$0093A8	|
+	LDY.B $39					;$0093AB	|
+	LDA.W Obj_ScriptTimer,Y		;$0093AD	|
+	BEQ .RunLoop				;$0093B0	|
+  .StopLoop:					;			|
 	DEC A						;$0093B2	|
-	STA.W Obj_ScriptTimer,Y	;$0093B3	|
+	STA.W Obj_ScriptTimer,Y		;$0093B3	|
 	LDA.B AS_PC					;$0093B6	|
 	STA.W Obj_ScriptAddress,Y	;$0093B8	|
-CODE_FL_0093B9:					;			|
-	LDA $3F						;$0093BB	|
-	STA.W Obj_ScriptBank,Y	;$0093BD	|
-	LDA $3B						;$0093C0	|
-	STA $721A,Y					;$0093C2	|
+	LDA.B $3F					;$0093BB	|
+	STA.W Obj_ScriptBank,Y		;$0093BD	|
+	LDA.B $3B					;$0093C0	|
+	STA.W Obj_Table721A,Y		;$0093C2	|
 	RTL							;$0093C5	|
-
 
 AS_AltRunInstruction:
 	LDA.B [AS_PC]				;$0093C6	|
 	AND #$00FF					;$0093C8	|
 	LSR A						;$0093CB	|
-	BCC CODE_FL_0093DA			;$0093CC	|
+	BCC .CODE_FL_0093DA			;$0093CC	|
 	PHA							;$0093CE	|
 	INC.B AS_PC					;$0093CF	|
 	LDA.B [AS_PC]				;$0093D1	|
-	AND #$00FF					;$0093D3	|
-	STA.W Obj_ScriptTimer,Y	;$0093D6	|
+	AND.W #$00FF				;$0093D3	|
+	STA.W Obj_ScriptTimer,Y		;$0093D6	|
 	PLA							;$0093D9	|
-CODE_FL_0093DA:					;			|
+  .CODE_FL_0093DA:				;			|
 	ASL A						;$0093DA	|
-	STA $41						;$0093DB	|
+	STA.B $41					;$0093DB	|
 	TAX							;$0093DD	|
 	JMP (AS_AltOpPointers,X)	;$0093DE	|
 
-AS_AltOpPointers:				;$0093E1	| Alternate pointer table to ActionScript routines. Similar to the table at $0092E4.
+AS_AltOpPointers:				;$0093E1	| Alt interpreter pointer table to ActionScript routines. Similar to the table at $0092E4.
 	dw AS_End					; 00
 	dw AS_Halt					; 01
 	dw AS_WaitImm				; 02
@@ -2780,15 +2775,15 @@ AS_AltOpPointers:				;$0093E1	| Alternate pointer table to ActionScript routines
 
 AS_End:							;-----------| ActionScript instruction 00
 	TYX							;$009453	|
-	INC.W Obj_ScriptTimer,X	;$009454	|
-	LDA #$A6EC					;$009457	|
-	STA.W Obj_TickLoopCallback,X	;$00945A	|
+	INC.W Obj_ScriptTimer,X		;$009454	|
+	LDA.W #EndScript			;$009457	|
+	STA.W Obj_TickLoopCallback,X ;$00945A	|
 	JSR RemoveTickCallback		;$00945D	|
 	JMP DestroyObject			;$009460	|
 
 AS_Halt:						;-----------| ActionScript instruction 01
 	TYX							;$009463	|
-	INC.W Obj_ScriptTimer,X	;$009464	|
+	INC.W Obj_ScriptTimer,X		;$009464	|
 	LDA #$8000					;$009467	|
 	TSB $3F						;$00946A	|
 	RTS							;$00946C	|
@@ -2804,12 +2799,12 @@ AS_WaitImm:						;-----------| ActionScript instruction 02
 AS_OnTickCallback:				;-----------| ActionScript instruction 03
 	INC.B AS_PC					;$00947A	|
 	LDA.B [AS_PC]				;$00947C	|
-	STA.W Obj_TickCallbackAddr,Y	;$00947E	|
+	STA.W Obj_TickCallbackAddr,Y ;$00947E	|
 	INC.B AS_PC					;$009481	|
 	INC.B AS_PC					;$009483	|
 	SEP #$20					;$009485	|
 	LDA.B [AS_PC]				;$009487	|
-	STA.W Obj_TickCallbackBank,Y	;$009489	|
+	STA.W Obj_TickCallbackBank,Y ;$009489	|
 	REP #$20					;$00948C	|
 	INC.B AS_PC					;$00948E	|
 	RTS							;$009490	|
@@ -3579,7 +3574,7 @@ AS_DecPose:						;-----------| ActionScript instruction 7x
 AS_AsmCall:						;-----------| ActionScript instruction Cx
 	INC.B AS_PC					;$009963	|
 	LDA.B [AS_PC]				;$009965	|
-	STA $6028					;$009967	|
+	STA CurrentScriptPointer					;$009967	|
 	INC.B AS_PC					;$00996A	|
 	INC.B AS_PC					;$00996C	|
 	LDA.B [AS_PC]				;$00996E	|
@@ -3602,7 +3597,7 @@ AS_PresetCall:					;-----------| ActionScript instruction Dx
 	ADC $28						;$00998D	|
 	TAX							;$00998F	|
 	LDA.l DATA_00B84D,X			;$009990	|
-	STA $6028					;$009994	|
+	STA CurrentScriptPointer					;$009994	|
 	LDA.l DATA_00B84D+2,X		;$009997	|
 	STA $602A					;$00999B	|
 	BRA CODE_FL_009973			;$00999E	|
@@ -4063,7 +4058,7 @@ CODE_FL_009C9A:					;-----------|
 	ASL A						;$009C9D	|
 	TAX							;$009C9E	|
 	LDA.w DATA_009CB5,X			;$009C9F	|
-	STA $6028					;$009CA2	|
+	STA CurrentScriptPointer					;$009CA2	|
 	JSR AS_ReadByte				;$009CA5	|
 	PHA							;$009CA8	|
 	JSR AS_ReadWord				;$009CA9	|
@@ -4071,7 +4066,7 @@ CODE_FL_009C9A:					;-----------|
 	JSR AS_ReadWord				;$009CAD	|
 	TAY							;$009CB0	|
 	PLA							;$009CB1	|
-	JMP ($6028)					;$009CB2	|
+	JMP (CurrentScriptPointer)					;$009CB2	|
 
 DATA_009CB5:
 	dw ConfigureLayer1
@@ -5558,10 +5553,10 @@ CODE_FL_00A6E7:					;			|
 	RTS							;$00A6E7	|
 
 
-CODE_FL_00A6E8:					;-----------| Subroutine to waste time.
-	JSR CODE_FL_00A6EC			;$00A6E8	|
+EndScript_L:					;-----------| Subroutine called when an ActionScript ends.
+	JSR EndScript				;$00A6E8	| This is usually set in the tick loop callback.
 	RTL							;$00A6EB	|
-CODE_FL_00A6EC:					;			|
+EndScript:						;			|
 	RTS							;$00A6EC	|
 
 
@@ -8354,20 +8349,20 @@ CODE_FL_00BC69:					;			|
 	LDA CurrentGameState		;$00BC72	|\ 
 	CMP #$0011					;$00BC75	||\ If attempting to switch to game mode 11+, hardlock the game here.
   - BCS -						;$00BC78	||/
-	STA $6028					;$00BC7A	||\ 
+	STA CurrentScriptPointer					;$00BC7A	||\ 
 	ASL A						;$00BC7D	||| Multiply game mode by 3.
 	CLC							;$00BC7E	|||
-	ADC $6028					;$00BC7F	||/
+	ADC CurrentScriptPointer					;$00BC7F	||/
 	TAX							;$00BC82	||
 	LDA.l DATA_00BC9D,X			;$00BC83	||
-	STA $6028					;$00BC87	|| Get pointer to routine to run.
+	STA CurrentScriptPointer					;$00BC87	|| Get pointer to routine to run.
 	LDA.l DATA_00BC9D+2,X		;$00BC8A	||
 	STA $602A					;$00BC8E	|/
 	JSL CODE_FL_00BC98			;$00BC91	| Start the game mode.
 	JMP CODE_FL_00BCCE			;$00BC95	|
 
 CODE_FL_00BC98:					;-----------| Used to JSL to the selected game mode from the below table.
-	JMP [$6028]					;$00BC98	|
+	JMP [CurrentScriptPointer]					;$00BC98	|
 
 DATA_00BC9D:					;$00BC9B	| Pointers to various game modes for the SA-1 chip.
 	dl CODE_FL_00BDE3				; 00 - Main opening cutscene/title
@@ -12632,16 +12627,16 @@ CODE_FL_00E19B:
 	RTL							;$00E1B6	|
 
 CODE_FL_00E1B7:
-	STA.W Obj_TickCallbackAddr,Y;$00E1B7	|
+	STA.W Obj_TickCallbackAddr,Y ;$00E1B7	|
 	TXA							;$00E1BA	|
-	STA.W Obj_TickCallbackBank,Y;$00E1BB	|
+	STA.W Obj_TickCallbackBank,Y ;$00E1BB	|
 	RTL							;$00E1BE	|
 
 CODE_FL_00E1BF:
-	LDA #$8F63					;$00E1BF	|
-	STA.W Obj_TickCallbackAddr,Y;$00E1C2	|
+	LDA.W #CODE_FL_008F63		;$00E1BF	|
+	STA.W Obj_TickCallbackAddr,Y ;$00E1C2	|
 	LDA #$0000					;$00E1C5	|
-	STA.W Obj_TickCallbackBank,Y;$00E1C8	|
+	STA.W Obj_TickCallbackBank,Y ;$00E1C8	|
 	RTL							;$00E1CB	|
 
 CODE_FL_00E1CC:
@@ -12832,7 +12827,7 @@ CODE_FL_00E2E4:
 	RTL							;$00E2F7	|
 
 CODE_FL_00E2F8:
-	LDA #CODE_FL_00A6EC			;$00E2F8	|
+	LDA.W #EndScript			;$00E2F8	|
 	BRA CODE_FL_00E33A			;$00E2FB	|
 
 CODE_FL_00E2FD:
@@ -12906,7 +12901,7 @@ CODE_FL_00E33E:
 	CLC							;$00E36D	|
 	ADC $14						;$00E36E	|
 	STA $14						;$00E370	|
-	STA $6028					;$00E372	|
+	STA CurrentScriptPointer					;$00E372	|
 	LDA $16						;$00E375	|
 	STA $602A					;$00E377	|
 	LDY $39						;$00E37A	|
@@ -12921,7 +12916,7 @@ CODE_FL_00E33E:
 	INC A						;$00E390	|
 	STA $7896,Y					;$00E391	|
 CODE_FL_00E394:					;			|
-	JMP [$6028]					;$00E394	|
+	JMP [CurrentScriptPointer]					;$00E394	|
 
 CODE_FL_00E397:
 	PLA							;$00E397	|
@@ -12972,11 +12967,11 @@ CODE_FL_00E3C7:					;			|
 	CLC							;$00E3E4	|
 	ADC $14						;$00E3E5	|
 	STA $14						;$00E3E7	|
-	STA $6028					;$00E3E9	|
+	STA CurrentScriptPointer					;$00E3E9	|
 	LDA $16						;$00E3EC	|
 	STA $602A					;$00E3EE	|
 	TXY							;$00E3F1	|
-	JMP [$6028]					;$00E3F2	|
+	JMP [CurrentScriptPointer]					;$00E3F2	|
 
 CODE_FL_00E3F5:
 	LDA $7846,Y					;$00E3F5	|
@@ -13436,8 +13431,8 @@ CODE_FL_00E6AA:
 
 DestroyUsedObject:				;			| Destroy an object in the instance where it has been "used"
 	LDX $39						;$00E6B2	| e.g. food was eaten, boss was already defeated, etc.
-	LDA #$A6EC					;$00E6B4	|
-	STA.W Obj_TickLoopCallback,X					;$00E6B7	|
+	LDA.W #EndScript				;$00E6B4	|
+	STA.W Obj_TickLoopCallback,X ;$00E6B7	|
 	JSL RemoveTickCallback_L	;$00E6BA	|
 	JML DestroyObject_L			;$00E6BE	|
 
@@ -13502,7 +13497,7 @@ CODE_FL_00E70E:
 	XBA							;$00E728	|
 	STA $602A					;$00E729	|
 	LDA.W Obj_VAR5,Y					;$00E72C	|
-	STA $6028					;$00E72F	|
+	STA CurrentScriptPointer					;$00E72F	|
 	JSL LongCall_6028			;$00E732	|
 CODE_FL_00E736:					;			|
 	RTL							;$00E736	|
@@ -13545,7 +13540,7 @@ CODE_FL_00E758:
 	XBA							;$00E772	|
 	STA $602A					;$00E773	|
 	LDA.W Obj_VAR9,Y					;$00E776	|
-	STA $6028					;$00E779	|
+	STA CurrentScriptPointer					;$00E779	|
 	JSL LongCall_6028			;$00E77C	|
 CODE_FL_00E780:					;			|
 	RTL							;$00E780	|

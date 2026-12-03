@@ -7573,7 +7573,7 @@ CODE_03BDF0:
 
 CODE_JL_03BDFA:
     STA.W $602A                   ;$03BDFA |
-    STY.W LongCallPointer         ;$03BDFD |
+    STY.W CurrentScriptPointer         ;$03BDFD |
     LDY.B $39                     ;$03BE00 |
     LDA.W $7491,Y                 ;$03BE02 |
     STA.W $74D1,Y                 ;$03BE05 |
@@ -7602,7 +7602,7 @@ CODE_03BE3C:
     STA.W Obj_Pose,Y              ;$03BE3E |
 
 CODE_03BE41:
-    JML.W [LongCallPointer]       ;$03BE41 |
+    JML.W [CurrentScriptPointer]       ;$03BE41 |
 
 CODE_FL_03BE44:
     PHA                           ;$03BE44 |
@@ -7644,12 +7644,12 @@ CODE_JL_03BE7D:
     STA.W $7441,Y                 ;$03BE9D |
     LDA.W $74DD,Y                 ;$03BEA0 |
     STA.W Obj_TickCallbackAddr,Y  ;$03BEA3 |
-    STA.W LongCallPointer         ;$03BEA6 |
+    STA.W CurrentScriptPointer         ;$03BEA6 |
     LDA.W $74E1,Y                 ;$03BEA9 |
     AND.W #$00FF                  ;$03BEAC |
     STA.W Obj_TickCallbackBank,Y  ;$03BEAF |
     STA.W $602A                   ;$03BEB2 |
-    JML.W [LongCallPointer]       ;$03BEB5 |
+    JML.W [CurrentScriptPointer]       ;$03BEB5 |
 
 CODE_JL_03BEB8:
     LDY.B $39                     ;$03BEB8 |
@@ -7668,12 +7668,12 @@ CODE_JL_03BEB8:
     STA.W $7441,Y                 ;$03BEDE |
     LDA.W $74DD,Y                 ;$03BEE1 |
     STA.W Obj_TickCallbackAddr,Y  ;$03BEE4 |
-    STA.W LongCallPointer         ;$03BEE7 |
+    STA.W CurrentScriptPointer         ;$03BEE7 |
     LDA.W $74E1,Y                 ;$03BEEA |
     AND.W #$00FF                  ;$03BEED |
     STA.W Obj_TickCallbackBank,Y  ;$03BEF0 |
     STA.W $602A                   ;$03BEF3 |
-    JML.W [LongCallPointer]       ;$03BEF6 |
+    JML.W [CurrentScriptPointer]       ;$03BEF6 |
     LDA.W #$0004                  ;$03BEF9 |
     XBA                           ;$03BEFC |
     CLC                           ;$03BEFD |

@@ -1028,9 +1028,9 @@ CODE_05880D:
     REP #$20                      ;$058819 |
     LDA.B [SNES_WaitForCommand_waitForMessage],Y;$05881B |
     STA.B SNES_WaitForCommand_waitForMessage;$05881D |
-    STA.W LongCallPointer         ;$05881F |
+    STA.W CurrentScriptPointer         ;$05881F |
     LDY.B $39                     ;$058822 |
-    JML.W [LongCallPointer]       ;$058824 |
+    JML.W [CurrentScriptPointer]       ;$058824 |
 
     LDY.B $39                     ;$058827 |
     LDA.W Obj_XPositionMirror,Y   ;$058829 |

@@ -244,12 +244,12 @@ CODE_JP_04827B:
     ASL A                         ;$048280 |
     TAX                           ;$048281 |
     LDA.L DATA8_C4E048,X          ;$048282 |
-    STA.W LongCallPointer         ;$048286 |
+    STA.W CurrentScriptPointer         ;$048286 |
     LDA.L DATA8_C4E06E,X          ;$048289 |
     AND.W #$00FF                  ;$04828D |
     STA.W $602A                   ;$048290 |
     TYX                           ;$048293 |
-    JML.W [LongCallPointer]       ;$048294 |
+    JML.W [CurrentScriptPointer]       ;$048294 |
     LDX.B $39                     ;$048297 |
     LDA.W AbilityTable,X          ;$048299 |
     ASL A                         ;$04829C |
@@ -299,11 +299,11 @@ CODE_JP_0482E7:
 CODE_JP_0482EA:
     LDA.B [$99],Y                 ;$0482EA |
     STA.W $6340                   ;$0482EC |
-    STA.W LongCallPointer         ;$0482EF |
+    STA.W CurrentScriptPointer         ;$0482EF |
     LDA.W $63BA                   ;$0482F2 |
     STA.W $602A                   ;$0482F5 |
     LDY.B $39                     ;$0482F8 |
-    JML.W [LongCallPointer]       ;$0482FA |
+    JML.W [CurrentScriptPointer]       ;$0482FA |
 
 CODE_FL_0482FD:
     LDA.W $748D,Y                 ;$0482FD |
@@ -1805,13 +1805,13 @@ CODE_JL_0490FD:
 
 CODE_049112:
     LDA.B [$99],Y                 ;$049112 |
-    STA.W LongCallPointer         ;$049114 |
+    STA.W CurrentScriptPointer         ;$049114 |
     LDA.B $9B                     ;$049117 |
     AND.W #$00FF                  ;$049119 |
     STA.W Obj_TickCallbackBank,X  ;$04911C |
     STA.W $602A                   ;$04911F |
     TXY                           ;$049122 |
-    JML.W [LongCallPointer]       ;$049123 |
+    JML.W [CurrentScriptPointer]       ;$049123 |
     LDX.W #$002A                  ;$049126 |
     JSL.L CODE_FL_039414          ;$049129 |
     LDA.W $74ED,Y                 ;$04912D |
