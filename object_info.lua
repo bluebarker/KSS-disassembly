@@ -452,7 +452,7 @@ function printInfo()
 	Memory = emu.memType.sa1Memory
 	ObjProperties = {}
 	ObjProperties[1] = { "[" .. string.format("%02X", Obj_Slot ) .. "] ", DisplayCat .. " | " .. "Type: " .. VAR0Display .. " (" .. string.format("%02X", emu.read( 0x006D56 + ByteObj_Slot, Memory ) ) .. ")" }
-	ObjProperties[2] = { "", "HP: " .. emu.read16( 0xD040AA + (VAR0*0x02), Memory ) .. " Score: " .. emu.read16( 0xD0418A + (VAR0*0x02), Memory )  .. " Copy: " .. Copy }	
+	ObjProperties[2] = { "", "HP: " .. emu.read16( 0x0077CE + ByteObj_Slot, Memory, true ) .. "/" .. emu.read16( 0xD040AA + (VAR0*0x02), Memory, true ) .. " Score: " .. emu.read16( 0xD0418A + (VAR0*0x02), Memory )  .. " Copy: " .. string.upper(Copy) }	
 	ObjProperties[3] = { "", "X: " .. emu.read16( 0x006986 + ByteObj_Slot, Memory ) .. " Y: " .. emu.read16( 0x006A00 + ByteObj_Slot, Memory )}
 	ObjProperties[4] = { "Speed ", "X: " .. emu.read16( 0x006B6E + ByteObj_Slot, Memory, true ) .. " Y: " .. emu.read16( 0x006BE8 + ByteObj_Slot, Memory, true ) }
 	ObjProperties[5] = { "Spritesheet: ", string.format("%02X", emu.read16( 0x0065B0 + ByteObj_Slot, Memory ) ) .. string.format("%04X", emu.read16( 0x006536 + ByteObj_Slot, Memory ) ) }
