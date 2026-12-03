@@ -982,15 +982,15 @@ skip 6
 ; 2 bytes
 ; Currently active subgame.
 ; Valid subgames:
-!SubGame_SpringBreeze   = #$00
-!SubGame_DynaBlade      = #$01
-!SubGame_GourmetRace    = #$02
-!SubGame_GCO            = #$03
-!SubGame_RoMK           = #$04
-!SubGame_MWW            = #$05
-!SubGame_Arena          = #$06
-!SubGame_SoundTest      = #$07
-!SubGame_MegatonSamurai = #$08
+!SubGame_SpringBreeze   = $00
+!SubGame_DynaBlade      = $01
+!SubGame_GourmetRace    = $02
+!SubGame_GCO            = $03
+!SubGame_RoMK           = $04
+!SubGame_MWW            = $05
+!SubGame_Arena          = $06
+!SubGame_SoundTest      = $07
+!SubGame_MegatonSamurai = $08
 Current_SubGame: skip 2
 
 ; === $0032EC ===
@@ -1806,23 +1806,23 @@ skip 2
 ; 2 bytes
 ; Current game state.
 ; The game state can be one of the below values:
-!GAMESTATE_TITLESCREEN             = 00
-!GAMESTATE_CORKBOARD               = 01
-!GAMESTATE_TUTORIAL                = 02
-!GAMESTATE_MAINLEVEL               = 03
-!GAMESTATE_GAMEOVER                = 04
-!GAMESTATE_SUBGAMETITLE            = 05
-!GAMESTATE_SUBGAMEMAP              = 06
-!GAMESTATE_SUBGAMEOPENING          = 07
-!GAMESTATE_SUBGAMECREDITS          = 08
-!GAMESTATE_DYNAGOAL                = 09
-!GAMESTATE_SOUNDTEST               = 0A
-!GAMESTATE_MINIGAME                = 0B
-!GAMESTATE_ARENA                   = 0C
-!GAMESTATE_DYNASECRET              = 0D
-!GAMESTATE_DYNAMAPFIGHT            = 0E
-!GAMESTATE_TITLESUBGAMEPREVIEW     = 0F
-!GAMESTATE_TITLEMINIGAMEPREVIEW    = 10
+!GameState_TitleScreen             = $00
+!GameState_Corkboard               = $01
+!GameState_Tutorial                = $02
+!GameState_MainLevel               = $03
+!GameState_GameOver                = $04
+!GameState_SubGameTitle            = $05
+!GameState_SubGameMap              = $06
+!GameState_SubGameOpening          = $07
+!GameState_SubGameCredits          = $08
+!GameState_DynaGoal                = $09
+!GameState_SoundTest               = $0A
+!GameState_Minigame                = $0B
+!GameState_Arena                   = $0C
+!GameState_DynaSecret              = $0D
+!GameState_DynaMapFight            = $0E
+!GameState_TitleSubGamePreview     = $0F
+!GameState_TitleMinigamePreview    = $10
 CurrentGameState: skip 2
 
 ; === $007392 ===

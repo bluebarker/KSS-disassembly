@@ -8337,7 +8337,7 @@ CODE_FL_00BC29:					;-----------| SA-1: continue point after SNES finishes loadi
 	JSL CODE_FL_00CE43			;$00BC43	|
 	%LoadLongToAX(CheckStartErrs)
 	JSL SA1_ExecuteSNES			;$00BC4D	|/
-	LDA #$00!GAMESTATE_TITLESCREEN			;$00BC51	|
+	LDA.W #!GameState_TitleScreen			;$00BC51	|
 	STA CurrentGameState		;$00BC54	|
 	STZ ReloadMapOnUnpause					;$00BC57	|
 	INC ReloadMapOnUnpause					;$00BC5A	|
@@ -8423,7 +8423,7 @@ CODE_FL_00BD0E:
 	JSR CheckSoftReset			;$00BD16	|
 	JSL $03ECEB					;$00BD19	|
 	LDA Current_SubGame			;$00BD1D	|
-	CMP.W !SubGame_DynaBlade	;$00BD20	|
+	CMP.W #!SubGame_DynaBlade	;$00BD20	|
 	BEQ CODE_FL_00BD29			;$00BD23	|
 	JSL $048184					;$00BD25	|
 CODE_FL_00BD29:					;			|
@@ -8545,7 +8545,7 @@ CODE_FL_00BE18:					;			|
 	JSL CODE_FL_00CC67			;$00BE26	|
 	INC $739A					;$00BE2A	|
 	JSL CODE_FL_00D87F			;$00BE2D	|
-	LDA #$00!GAMESTATE_TITLESUBGAMEPREVIEW	;$00BE31	|
+	LDA.W #!GameState_TitleSubGamePreview	;$00BE31	|
 	STA CurrentGameState		;$00BE34	|
 	STZ ReloadMapOnUnpause	;$00BE37	|
 	JSL CODE_FL_00BC66			;$00BE3A	|
@@ -8556,7 +8556,7 @@ CODE_FL_00BE18:					;			|
 	JMP CODE_FL_00BDE3			;$00BE4A	|
 
 CODE_FL_00BE4D:
-	LDA.W !SubGame_DynaBlade	;$00BE4D	|
+	LDA.W #!SubGame_DynaBlade	;$00BE4D	|
 	STA CurrentGameState		;$00BE50	|
 	LDA SaveFile_Number			;$00BE53	|
 	AND #$00FF					;$00BE56	|
@@ -8646,11 +8646,11 @@ CODE_FL_00BEFC:
 	AND #$0040					;$00BF0B	|
 	BEQ CODE_FL_00BEDD			;$00BF0E	|
 	LDA Current_SubGame			;$00BF10	|
-	CMP.W !SubGame_Arena		;$00BF13	|
+	CMP.W #!SubGame_Arena		;$00BF13	|
 	BEQ CODE_FL_00BEDA			;$00BF16	|
 CODE_FL_00BF18:					;			|
 	LDA Current_SubGame			;$00BF18	|
-	CMP.W !SubGame_GCO			;$00BF1B	|
+	CMP.W #!SubGame_GCO			;$00BF1B	|
 	BEQ CODE_FL_00BF26			;$00BF1E	|
 	JSL CODE_FL_00CC7B			;$00BF20	|
 	BRA CODE_FL_00BF2A			;$00BF24	|
@@ -8659,7 +8659,7 @@ CODE_FL_00BF26:
 	JSL CODE_FL_00CC67			;$00BF26	|
 CODE_FL_00BF2A:					;			|
 	JSL CODE_FL_00D87F			;$00BF2A	|
-	LDA #$00!GAMESTATE_SUBGAMEOPENING		;$00BF2E	|
+	LDA.W #!GameState_SubGameOpening		;$00BF2E	|
 	STA CurrentGameState		;$00BF31	|
 	JSL CODE_FL_00BC66			;$00BF34	|
 	JSL CODE_FL_00D87F			;$00BF38	|
@@ -8673,13 +8673,13 @@ CODE_FL_00BF45:
 	LDA ReloadMapOnUnpause	;$00BF45	|
 	BNE CODE_FL_00BF54			;$00BF48	|
 	INC ReloadMapOnUnpause	;$00BF4A	|
-	LDA #$00!GAMESTATE_CORKBOARD			;$00BF4D	|
+	LDA.W #!GameState_Corkboard			;$00BF4D	|
 	STA CurrentGameState		;$00BF50	|
 	RTL							;$00BF53	|
 
 CODE_FL_00BF54:
 	LDX Current_SubGame			;$00BF54	|
-	CPX.W !SubGame_GourmetRace	;$00BF57	|
+	CPX.W #!SubGame_GourmetRace	;$00BF57	|
 	BNE CODE_FL_00BF63			;$00BF5A	|PlaySFX
 	LDA $7B2D					;$00BF5C	|
 	BEQ CODE_FL_00BF71			;$00BF5F	|
@@ -8700,7 +8700,7 @@ CODE_FL_00BF75:
 	STA CurrentGameState		;$00BF78	|
 	JSL $03A04A					;$00BF7B	|
 	LDA Current_SubGame			;$00BF7F	|
-	CMP.W !SubGame_RoMK			;$00BF82	|
+	CMP.W #!SubGame_RoMK			;$00BF82	|
 	BNE CODE_FL_00BFAD			;$00BF85	|
 	LDA #$001E					;$00BF87	|
 CODE_FL_00BF8A:					;			|
@@ -8760,7 +8760,7 @@ CODE_FL_00BFE8:
 	dw CODE_FL_00BFF6				; 06
 
 CODE_FL_00BFF6:
-	LDA #$00!GAMESTATE_MAINLEVEL	;$00BFF6	|
+	LDA.W #!GameState_MainLevel	;$00BFF6	|
 	STA CurrentGameState		;$00BFF9	|
 	RTL							;$00BFFC	|
 
@@ -8770,7 +8770,7 @@ CODE_FL_00BFFD:
 	LDA $32EE					;$00C002	|
 	CMP #$0005					;$00C005	|
 	BCS CODE_FL_00C011			;$00C008	|
-	LDA #$00!GAMESTATE_MAINLEVEL	;$00C00A	|
+	LDA.W #!GameState_MainLevel	;$00C00A	|
 	STA CurrentGameState		;$00C00D	|
 	RTL							;$00C010	|
 
@@ -8778,20 +8778,20 @@ CODE_FL_00C011:
 	LDA $7A63					;$00C011	|
 	AND #$00FF					;$00C014	|
 	STA $73B2					;$00C017	|
-	LDA #$00!GAMESTATE_DYNASECRET	;$00C01A	|
+	LDA.W #!GameState_DynaSecret	;$00C01A	|
 	STA CurrentGameState		;$00C01D	|
 	JSL CODE_FL_00D87F			;$00C020	|
 	JSL CODE_FL_00BC66			;$00C024	|
 	LDA LoadSpecialWarpDest		;$00C028	|
 	CMP #$0002					;$00C02B	|
 	BNE CODE_FL_00C04D			;$00C02E	|
-	LDA #$00!GAMESTATE_GAMEOVER			;$00C030	|
+	LDA.W #!GameState_GameOver			;$00C030	|
 	STA CurrentGameState		;$00C033	|
 	JSL CODE_FL_00D87F			;$00C036	|
 	JSL CODE_FL_00BC66			;$00C03A	|
 	LDA ReloadMapOnUnpause		;$00C03E	|
 	BNE CODE_FL_00C04D			;$00C041	|
-	LDA #$00!GAMESTATE_CORKBOARD			;$00C043	|
+	LDA.W #!GameState_Corkboard			;$00C043	|
 	STA CurrentGameState		;$00C046	|
 	INC ReloadMapOnUnpause		;$00C049	|
 	RTL							;$00C04C	|
@@ -8806,20 +8806,20 @@ CODE_FL_00C04D:
 
 CODE_FL_00C05E:
 	JSL CODE_FL_00CC7B			;$00C05E	|
-	LDA #$00!GAMESTATE_DYNAMAPFIGHT		;$00C062	|
+	LDA.W #!GameState_DynaMapFight		;$00C062	|
 	STA CurrentGameState		;$00C065	|
 	JSL CODE_FL_00D87F			;$00C068	|
 	JSL CODE_FL_00BC66			;$00C06C	|
 	LDA LoadSpecialWarpDest		;$00C070	|
 	CMP #$0002					;$00C073	|
 	BNE CODE_FL_00C095			;$00C076	|
-	LDA #$00!GAMESTATE_GAMEOVER			;$00C078	|
+	LDA.W #!GameState_GameOver			;$00C078	|
 	STA CurrentGameState		;$00C07B	|
 	JSL CODE_FL_00D87F			;$00C07E	|
 	JSL CODE_FL_00BC66			;$00C082	|
 	LDA ReloadMapOnUnpause		;$00C086	|
 	BNE CODE_FL_00C095			;$00C089	|
-	LDA #$00!GAMESTATE_CORKBOARD			;$00C08B	|
+	LDA.W #!GameState_Corkboard			;$00C08B	|
 	STA CurrentGameState		;$00C08E	|
 	INC ReloadMapOnUnpause		;$00C091	|
 	RTL							;$00C094	|
@@ -8828,17 +8828,17 @@ CODE_FL_00C095:
 	JSL CODE_FL_00D87F			;$00C095	|
 	%LoadLongToAX(DATA8_018479, 1)
 	JSL LoadDMATable			;$00C09F	|
-	LDA.W !SubGame_DynaBlade	;$00C0A3	|
+	LDA.W #!SubGame_DynaBlade	;$00C0A3	|
 	STA Current_SubGame			;$00C0A6	|
 	JMP CODE_FL_00BFC8			;$00C0A9	|
 
 CODE_FL_00C0AC:
-	LDA #$00!GAMESTATE_MAINLEVEL			;$00C0AC	|
+	LDA.W #!GameState_MainLevel			;$00C0AC	|
 	STA CurrentGameState		;$00C0AF	|
 	RTL							;$00C0B2	|
 
 CODE_FL_00C0B3:
-	LDA #$00!GAMESTATE_MAINLEVEL			;$00C0B3	|
+	LDA.W #!GameState_MainLevel			;$00C0B3	|
 	STA CurrentGameState		;$00C0B6	|
 	RTL							;$00C0B9	|
 
@@ -8949,7 +8949,7 @@ CODE_FL_00C1B9:					;			|
 	RTL							;$00C1C9	|
 
 CODE_FL_00C1CA:
-	LDA.W !SubGame_DynaBlade	;$00C1CA	|
+	LDA.W #!SubGame_DynaBlade	;$00C1CA	|
 	STA Current_SubGame			;$00C1CD	|
 	JSL SetupStatusBar_L		;$00C1D0	|
 	JML HandleStatusBar_L		;$00C1D4	|
@@ -8974,7 +8974,7 @@ CODE_FL_00C1DC:					;			|
 	JSL CODE_FL_00CBF4			;$00C207	|
 	STZ ReloadRoom				;$00C20B	|
 	LDA Current_SubGame			;$00C20E	|
-	CMP.W !SubGame_RoMK			;$00C211	|
+	CMP.W #!SubGame_RoMK			;$00C211	|
 	BNE CODE_FL_00C219			;$00C214	|
 	STZ $73A4					;$00C216	|
 CODE_FL_00C219:					;			|
@@ -8998,18 +8998,18 @@ CODE_FL_00C219:					;			|
 	BNE CODE_FL_00C26B			;$00C248	|
 	INC ReloadMapOnUnpause		;$00C24A	|
 	LDA Current_SubGame			;$00C24D	|
-	CMP.W !SubGame_GourmetRace	;$00C250	|
+	CMP.W #!SubGame_GourmetRace	;$00C250	|
 	BEQ CODE_FL_00C264			;$00C253	|
-	CMP.W !SubGame_RoMK			;$00C255	|
+	CMP.W #!SubGame_RoMK			;$00C255	|
 	BNE CODE_FL_00C25D			;$00C258	|
 	STZ $32F4					;$00C25A	|
 CODE_FL_00C25D:					;			|
-	LDA #$00!GAMESTATE_SUBGAMEMAP	;$00C25D	|
+	LDA.W #!GameState_SubGameMap	;$00C25D	|
 	STA CurrentGameState		;$00C260	|
 	RTL							;$00C263	|
 
 CODE_FL_00C264:
-	LDA #$00!GAMESTATE_SUBGAMETITLE	;$00C264	|
+	LDA.W #!GameState_SubGameTitle	;$00C264	|
 	STA CurrentGameState		;$00C267	|
 	RTL							;$00C26A	|
 
@@ -9052,7 +9052,7 @@ CODE_FL_00C2A8:
 CODE_FL_00C2B2:					;-----------| Normal level, submode 0
 	JSL CODE_FL_00D87F			;$00C2B2	|
 	LDA Current_SubGame			;$00C2B6	|
-	CMP.W !SubGame_RoMK			;$00C2B9	|
+	CMP.W #!SubGame_RoMK			;$00C2B9	|
 	BEQ CODE_FL_00C2C1			;$00C2BC	|
 	JMP CODE_FL_00C365			;$00C2BE	|
 
@@ -9157,12 +9157,12 @@ CODE_FL_00C3BD:
 	dw CODE_FL_00C3D6				; 08
 
 CODE_FL_00C3CF:					;-----------| Normal level, submode 3, routine 6
-	LDA #$00!GAMESTATE_CORKBOARD			;$00C3CF	|
+	LDA.W #!GameState_Corkboard			;$00C3CF	|
 	STA CurrentGameState		;$00C3D2	|
 	RTL							;$00C3D5	|
 
 CODE_FL_00C3D6:					;-----------| Normal level, submode 3, routine 7/8
-	LDA #$00!GAMESTATE_TITLESCREEN			;$00C3D6	|
+	LDA.W #!GameState_TitleScreen			;$00C3D6	|
 	STA CurrentGameState		;$00C3D9	|
 	RTL							;$00C3DC	|
 
@@ -9194,7 +9194,7 @@ CODE_FL_00C412:					;			|
 	JSL CODE_FL_00F161			;$00C412	|
 	LDA #$0001					;$00C416	|
 	JSL CODE_FL_00EAB0			;$00C419	|
-	LDA #$00!GAMESTATE_DYNAGOAL	;$00C41D	|
+	LDA.W #!GameState_DynaGoal	;$00C41D	|
 	STA CurrentGameState		;$00C420	|
 	RTL							;$00C423	|
 
@@ -9203,7 +9203,7 @@ CODE_FL_00C424:					;-----------| Normal level, submode 3, routine 2
 	BEQ CODE_FL_00C42C			;$00C427	|
 	JMP CODE_FL_00C1D8			;$00C429	|
 CODE_FL_00C42C:					;			|
-	LDA #$00!GAMESTATE_SUBGAMETITLE		;$00C42C	|
+	LDA.W #!GameState_SubGameTitle		;$00C42C	|
 	STA CurrentGameState		;$00C42F	|
 	RTL							;$00C432	|
 
@@ -9229,7 +9229,7 @@ CODE_FL_00C449:					;			|
 	LDA #$0006					;$00C45B	|
 	JSL CODE_FL_00EAB0			;$00C45E	|
 CODE_FL_00C462:					;			|
-	LDA #$00!GAMESTATE_SUBGAMEMAP	;$00C462	|
+	LDA.W #!GameState_SubGameMap	;$00C462	|
 	STA CurrentGameState		;$00C465	|
 	RTL							;$00C468	|
 
@@ -9241,13 +9241,13 @@ CODE_FL_00C469:					;-----------| Normal level, submode 3, routine 5
 	JSL CODE_FL_00EAB0			;$00C476	|
 	LDA #$0009					;$00C47A	|
 	JSL CODE_FL_00EAB0			;$00C47D	|
-	LDA #$00!GAMESTATE_DYNAGOAL	;$00C481	|
+	LDA.W #!GameState_DynaGoal	;$00C481	|
 	LDX $32EE					;$00C484	|
 	CPX #$0007					;$00C487	|
 	BNE CODE_FL_00C496			;$00C48A	|
 	LDA #$0001					;$00C48C	|
 	JSL CODE_FL_00EAB0			;$00C48F	|
-	LDA #$00!GAMESTATE_SUBGAMEMAP	;$00C493	|
+	LDA.W #!GameState_SubGameMap	;$00C493	|
 CODE_FL_00C496:					;			|
 	STA CurrentGameState		;$00C496	|
 	RTL							;$00C499	|
@@ -9255,9 +9255,9 @@ CODE_FL_00C496:					;			|
 
 CODE_FL_00C49A:					;-----------| Normal level, submode 4
 	LDA Current_SubGame			;$00C49A	|
-	CMP.W !SubGame_GCO			;$00C49D	|
+	CMP.W #!SubGame_GCO			;$00C49D	|
 	BEQ CODE_FL_00C4C6			;$00C4A0	|
-	CMP.W !SubGame_RoMK			;$00C4A2	|
+	CMP.W #!SubGame_RoMK			;$00C4A2	|
 	BNE CODE_FL_00C4E6			;$00C4A5	|
 	LDA $7B19					;$00C4A7	|
 	LDX MWW_Abilities_Saved	;$00C4AA	|
@@ -9285,14 +9285,14 @@ CODE_FL_00C4C6:
 	LDA #$0001					;$00C4DF	|
 	JSL CODE_FL_00EAB0			;$00C4E2	|
 CODE_FL_00C4E6:					;			|
-	LDA #$00!GAMESTATE_SUBGAMECREDITS	;$00C4E6	|
+	LDA.W #!GameState_SubGameCredits	;$00C4E6	|
 	STA CurrentGameState		;$00C4E9	|
 	RTL							;$00C4EC	|
 
 
 CODE_FL_00C4ED:					;-----------| Normal level, submode 2
 	JSL CODE_FL_00D87F			;$00C4ED	|
-	LDA #$00!GAMESTATE_GAMEOVER	;$00C4F1	|
+	LDA.W #!GameState_GameOver	;$00C4F1	|
 	STA CurrentGameState		;$00C4F4	|
 	JSL CODE_FL_00BC66			;$00C4F7	|
 	LDA ReloadMapOnUnpause	;$00C4FB	|
@@ -9303,7 +9303,7 @@ CODE_FL_00C4ED:					;-----------| Normal level, submode 2
 CODE_FL_00C507:
 	LDA #$0000					;$00C507	|
 	JSL CODE_FL_00EC42			;$00C50A	|
-	LDA #$00!GAMESTATE_CORKBOARD	;$00C50E	|
+	LDA.W #!GameState_Corkboard	;$00C50E	|
 	STA CurrentGameState		;$00C511	|
 	INC ReloadMapOnUnpause	;$00C514	|
 	RTL							;$00C517	|
@@ -9424,7 +9424,7 @@ CODE_FL_00C5FD:					;-----------| Game Mode 09 - Dynablade cannon game, Milky Wa
 CODE_FL_00C628:					;			|
 	JSL CODE_FL_00BD0E			;$00C628	|
 	LDA Current_SubGame			;$00C62C	|
-	CMP.W !SubGame_DynaBlade	;$00C62F	|
+	CMP.W #!SubGame_DynaBlade	;$00C62F	|
 	BEQ CODE_FL_00C63E			;$00C632	|
 	JSL CODE_FL_00CBCC			;$00C634	|
 	BEQ CODE_FL_00C63E			;$00C638	|
@@ -9435,7 +9435,7 @@ CODE_FL_00C63E:					;			|
 	STZ $7B57					;$00C643	|
 	LDA $73B0					;$00C646	|
 	STA Current_SubGame			;$00C649	|
-	LDA #$00!GAMESTATE_SUBGAMEMAP	;$00C64C	|
+	LDA.W #!GameState_SubGameMap	;$00C64C	|
 	STA CurrentGameState		;$00C64F	|
 	RTL							;$00C652	|
 
@@ -9514,7 +9514,7 @@ CODE_FL_00C6F6:					;			|
 	AND #$00FF					;$00C715	|
 	LDX ReloadMapOnUnpause	;$00C718	|
 	BNE CODE_FL_00C723			;$00C71B	|
-	LDA #$00!GAMESTATE_SUBGAMETITLE		;$00C71D	|
+	LDA.W #!GameState_SubGameTitle		;$00C71D	|
 	INC ReloadMapOnUnpause	;$00C720	|
 CODE_FL_00C723:					;			|
 	STA CurrentGameState		;$00C723	|
@@ -9539,7 +9539,7 @@ CODE_FL_00C750:					;			|
 	JSL CODE_FL_00BCDE			;$00C750	|
 	LDA ReloadRoom			;$00C754	|
 	BEQ CODE_FL_00C750			;$00C757	|
-	LDA #$00!GAMESTATE_CORKBOARD	;$00C759	|
+	LDA.W #!GameState_Corkboard	;$00C759	|
 	STA CurrentGameState		;$00C75C	|
 	RTL							;$00C75F	|
 
@@ -9554,7 +9554,7 @@ CODE_FL_00C76A:					;			|
 	JSL CODE_FL_00BCDE			;$00C76A	|
 	LDA ReloadRoom					;$00C76E	|
 	BEQ CODE_FL_00C76A			;$00C771	|
-	LDA #$00!GAMESTATE_CORKBOARD			;$00C773	|
+	LDA.W #!GameState_Corkboard			;$00C773	|
 	STA CurrentGameState		;$00C776	|
 	RTL							;$00C779	|
 
@@ -9582,7 +9582,7 @@ CODE_FL_00C79F:					;			|
 	ORA CameraLock				;$00C7AC	|
 	BNE CODE_FL_00C7D3			;$00C7AF	|
 	LDA Current_SubGame			;$00C7B1	|
-	CMP.W !SubGame_Arena		;$00C7B4	|
+	CMP.W #!SubGame_Arena		;$00C7B4	|
 	BNE CODE_FL_00C7C9			;$00C7B7	|
 	LDA $32EE					;$00C7B9	|
 	CMP #$0000					;$00C7BC	|
@@ -9603,7 +9603,7 @@ CODE_FL_00C7D3:					;			|
 	STZ $7B33					;$00C7E0	|
 	LDA #$0001					;$00C7E3	|
 	STA $73A6					;$00C7E6	|
-	LDA #$00!GAMESTATE_CORKBOARD	;$00C7E9	|
+	LDA.W #!GameState_Corkboard	;$00C7E9	|
 	STA CurrentGameState		;$00C7EC	|
 	RTL							;$00C7EF	|
 
@@ -9656,7 +9656,7 @@ CODE_FL_00C852:
 	dw CODE_FL_00C963				; 02
 
 CODE_FL_00C858:					;-----------| Title screen subroutine 0
-	LDA #$00!GAMESTATE_SUBGAMETITLE		;$00C858	|
+	LDA.W #!GameState_SubGameTitle		;$00C858	|
 	STA CurrentGameState		;$00C85B	|
 	STA $7A8B					;$00C85E	|
 	STZ $7A89					;$00C861	|
@@ -9758,7 +9758,7 @@ CODE_FL_00C95C:
 CODE_FL_00C963:					;-----------| Title screen subroutine 2
 	LDA Current_SubGame			;$00C963	|
 	STA $73AA					;$00C966	|
-	LDA #$00!GAMESTATE_TITLEMINIGAMEPREVIEW	;$00C969	|
+	LDA.W #!GameState_TitleMinigamePreview	;$00C969	|
 	STA CurrentGameState		;$00C96C	|
 	JSL CODE_FL_00BC66			;$00C96F	|
 CODE_FL_00C973:					;			|
@@ -9961,7 +9961,7 @@ CODE_FL_00CBC6:
 
 CODE_FL_00CBCC:					;-----------|
 	LDA Current_SubGame			;$00CBCC	|
-	CMP.W !SubGame_GCO			;$00CBCF	|
+	CMP.W #!SubGame_GCO			;$00CBCF	|
 	BEQ CODE_FL_00CBD6			;$00CBD2	|
 	BRA CODE_FL_00CBDB			;$00CBD4	|
 
@@ -11604,7 +11604,7 @@ CODE_FL_00D95C:					;			|
 	STA $770B					;$00D981	|
 	STZ $7744					;$00D984	|
 	LDA Current_SubGame			;$00D987	|
-	CMP.W !SubGame_RoMK			;$00D98A	|
+	CMP.W #!SubGame_RoMK			;$00D98A	|
 	BNE CODE_FL_00D993			;$00D98D	|
 	JSL SetRoMKTimer			;$00D98F	|
 CODE_FL_00D993:					;			|
@@ -14159,9 +14159,9 @@ CODE_FL_00EBD9:
 
 CODE_FL_00EBE7:
 	LDA Current_SubGame			;$00EBE7	|
-	CMP.W !SubGame_MWW			;$00EBEA	|
+	CMP.W #!SubGame_MWW			;$00EBEA	|
 	BEQ CODE_FL_00EC26			;$00EBED	|
-	CMP.W !SubGame_RoMK			;$00EBEF	|
+	CMP.W #!SubGame_RoMK			;$00EBEF	|
 	BEQ CODE_FL_00EC1E			;$00EBF2	|
 	SEP #$20					;$00EBF4	|
 	LDA $7A63					;$00EBF6	|
@@ -14330,13 +14330,13 @@ CODE_FL_00ED7D:					;			|
 
 CODE_FL_00ED81:
 	LDX Current_SubGame			;$00ED81	|
-	CPX.W !SubGame_Arena		;$00ED84	|
+	CPX.W #!SubGame_Arena		;$00ED84	|
 	BEQ CODE_FL_00EDAE			;$00ED87	|
 	PHA							;$00ED89	|
 	LDX #$7AE7					;$00ED8A	|
 	JSL CODE_FL_00EA1E			;$00ED8D	|
 	LDA Current_SubGame			;$00ED91	|
-	CMP.W !SubGame_GCO			;$00ED94	|
+	CMP.W #!SubGame_GCO			;$00ED94	|
 	BNE CODE_FL_00ED9C			;$00ED97	|
 	PLA							;$00ED99	|
 	BRA CODE_FL_00EDB3			;$00ED9A	|
@@ -14386,7 +14386,7 @@ CODE_FL_00EDEC:
 	PHX							;$00EDED	|
 	PHY							;$00EDEE	|
 	LDA.W Current_SubGame		;$00EDEF	|
-	CMP.W !SubGame_SpringBreeze ;$00EDF2	|
+	CMP.W #!SubGame_SpringBreeze ;$00EDF2	|
 	BNE CODE_FL_00EE08			;$00EDF5	|
 	LDA #$0000					;$00EDF7	|
 	LDX #SB_GCO_Boss_Status		;$00EDFA	|
