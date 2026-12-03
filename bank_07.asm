@@ -189,7 +189,7 @@ AS_07895F:
         dw $5800
     %AS_PresetCall($05, $00)            ; ASMCALL $009CBB: Set sprite sizes and VRAM address
         db $00
-        dw $6000
+        dw ObjVar0_Temp
         db $00
     %AS_PresetCall($02, $00)            ; ASMCALL $009C6C: Load VRAM data from list of (transfermode, size, src, dst)
         dl DATA16_078DF6
@@ -1934,14 +1934,14 @@ DATA8_07D5AD:
     LDX.W #$0000                  ;$07D5E2 |
     LDY.W #$3C00                  ;$07D5E5 |
     LDA.W Current_SubGame         ;$07D5E8 |
-    CMP.W #!SubGame_GCO            ;$07D5EB |
+    CMP.W !SubGame_GCO            ;$07D5EB |
     BNE CODE_87D5F8               ;$07D5EE |
     LDX.W #$0000                  ;$07D5F0 |
     LDY.W #$4000                  ;$07D5F3 |
     BRA CODE_87D603               ;$07D5F6 |
 
 CODE_87D5F8:
-    CMP.W #!SubGame_MWW            ;$07D5F8 |
+    CMP.W !SubGame_MWW            ;$07D5F8 |
     BNE CODE_87D603               ;$07D5FB |
     LDX.W #$0000                  ;$07D5FD |
     LDY.W #$4800                  ;$07D600 |
@@ -2009,9 +2009,9 @@ CODE_87D63F:
 
 CODE_87D6A5:
     LDA.W Current_SubGame         ;$07D6A5 |
-    CMP.W #!SubGame_GCO            ;$07D6A8 |
+    CMP.W !SubGame_GCO            ;$07D6A8 |
     BEQ CODE_87D6B5               ;$07D6AB |
-    CMP.W #!SubGame_MWW            ;$07D6AD |
+    CMP.W !SubGame_MWW            ;$07D6AD |
     BEQ CODE_87D6B5               ;$07D6B0 |
     STZ.W $7A89                   ;$07D6B2 |
 
@@ -2021,7 +2021,7 @@ CODE_87D6B5:
     STZ.W $7B27                   ;$07D6BF |
     STZ.W $7A31                   ;$07D6C2 |
     LDA.W Current_SubGame         ;$07D6C5 |
-    CMP.W #!SubGame_SoundTest  ;$07D6C8 |
+    CMP.W !SubGame_SoundTest  ;$07D6C8 |
 
 CODE_87D6CB:
     BCS CODE_87D6CB               ;$07D6CB |
@@ -2609,7 +2609,7 @@ DATA16_07DC1D:
     dw $0000                      ;$07DC1D |
 
 DMA_07DC1F:
-    db $83 : dw $0160 : dl $EBC16C : dw $6000
+    db $83 : dw $0160 : dl $EBC16C : dw ObjVar0_Temp
     db $83 : dw $0140 : dl $EC21A6 : dw $6100
     db $83 : dw $1D00 : dl $E17A0E : dw $0000
     db $83 : dw $0020 : dl $EEFFEE : dw $3000
@@ -2620,7 +2620,7 @@ DMA_07DC1F:
     db $FF
 
 DMA_07DC60:
-    db $83 : dw $0160 : dl $EBC16C : dw $6000
+    db $83 : dw $0160 : dl $EBC16C : dw ObjVar0_Temp
     db $83 : dw $0140 : dl $EC21A6 : dw $6100
     db $06 : dw $1000 : dl $07DC1D : dw $3C00
     db $06 : dw $2000 : dl $07DC1D : dw $5000
@@ -2633,7 +2633,7 @@ DMA_07DC60:
     db $FF
 
 DMA_07DCB1:
-    db $83 : dw $0160 : dl $EBC16C : dw $6000
+    db $83 : dw $0160 : dl $EBC16C : dw ObjVar0_Temp
     db $83 : dw $0140 : dl $EC21A6 : dw $6100
     db $89 : dw $0400 : dl $EA415A : dw $4800
     db $0F : dw $0400 : dl $7E2400 : dw $4800
@@ -2656,7 +2656,7 @@ DMA_07DCF2:
     db $FF
 
 DMA_07DD3B:
-    db $83 : dw $0500 : dl $E9F932 : dw $6000
+    db $83 : dw $0500 : dl $E9F932 : dw ObjVar0_Temp
     db $83 : dw $0100 : dl $EDE402 : dw $6300
     db $83 : dw $3640 : dl $DA71B0 : dw $0000
     db $83 : dw $2400 : dl $DC7035 : dw $2000
@@ -2677,7 +2677,7 @@ DMA_07DD7C:
     db $FF
 
 DMA_07DDB5:
-    db $83 : dw $0500 : dl $E9F932 : dw $6000
+    db $83 : dw $0500 : dl $E9F932 : dw ObjVar0_Temp
     db $83 : dw $0100 : dl $EDE402 : dw $6300
     db $89 : dw $0400 : dl $EA9257 : dw $3C00
     db $0F : dw $0400 : dl $7E2400 : dw $3C00
@@ -2728,7 +2728,7 @@ CODE_87DE4D:
     LDA.W Obj_VAR3,Y              ;$07DE4D |
     BEQ CODE_87DE6D               ;$07DE50 |
     LDA.W Current_SubGame         ;$07DE52 |
-    CMP.W #!SubGame_GCO            ;$07DE55 |
+    CMP.W !SubGame_GCO            ;$07DE55 |
     BNE CODE_87DE6C               ;$07DE58 |
     LDA.W P1_Frame                ;$07DE5A |
     AND.W #$C0C0                  ;$07DE5D |
@@ -2791,7 +2791,7 @@ CODE_87DEC5:
     DEC.W $7B29                   ;$07DEC5 |
     BNE CODE_87DED8               ;$07DEC8 |
     LDA.W Current_SubGame         ;$07DECA |
-    CMP.W #!SubGame_Arena          ;$07DECD |
+    CMP.W !SubGame_Arena          ;$07DECD |
     BEQ CODE_87DED8               ;$07DED0 |
     LDA.W #$FFFF                  ;$07DED2 |
     STA.W ReloadRoom              ;$07DED5 |
@@ -2815,7 +2815,7 @@ CODE_87DEE0:
 
 CODE_87DEE7:
     LDA.W Current_SubGame         ;$07DEE7 |
-    CMP.W #!SubGame_SoundTest  ;$07DEEA |
+    CMP.W !SubGame_SoundTest  ;$07DEEA |
 
 CODE_87DEED:
     BCS CODE_87DEED               ;$07DEED |
@@ -2999,7 +2999,7 @@ CODE_07E069:
     LDX.W #$00CC                  ;$07E06C |
     JSL.L CODE_FL_00E1CC          ;$07E06F |
     LDA.W #$A89D                  ;$07E073 |
-    STA.W Obj_TickLoopCallback,Y  ;$07E076 |
+    STA.W Obj_TickLoopCallback,Y   ;$07E076 |
     LDA.W Obj_VAR0,Y              ;$07E079 |
     CMP.W #$0009                  ;$07E07C |
 
@@ -3023,7 +3023,7 @@ CODE_07E098:
     JSR.W CODE_FN_07E235          ;$07E098 |
     LDY.B $39                     ;$07E09B |
     LDA.W Current_SubGame         ;$07E09D |
-    CMP.W #!SubGame_SoundTest  ;$07E0A0 |
+    CMP.W !SubGame_SoundTest  ;$07E0A0 |
 
 CODE_87E0A3:
     BCS CODE_87E0A3               ;$07E0A3 |
@@ -3387,7 +3387,7 @@ CODE_07E383:
     LDA.W #$A8BA                  ;$07E393 |
     STA.W Obj_TickLoopCallback,Y  ;$07E396 |
     LDA.W Current_SubGame         ;$07E399 |
-    CMP.W #!SubGame_SoundTest  ;$07E39C |
+    CMP.W !SubGame_SoundTest  ;$07E39C |
 
 CODE_87E39F:
     BCS CODE_87E39F               ;$07E39F |
@@ -3444,7 +3444,7 @@ CODE_07E403:
 
 CODE_07E407:
     LDA.W Current_SubGame         ;$07E407 |
-    CMP.W #!SubGame_SoundTest  ;$07E40A |
+    CMP.W !SubGame_SoundTest  ;$07E40A |
 
 CODE_87E40D:
     BCS CODE_87E40D               ;$07E40D |
@@ -3722,7 +3722,7 @@ CODE_FL_07E6A3:
     ASL A                         ;$07E6A6 |
     STA.B IdentifySNES            ;$07E6A7 |
     LDA.W Current_SubGame         ;$07E6A9 |
-    CMP.W #!SubGame_SoundTest  ;$07E6AC |
+    CMP.W !SubGame_SoundTest  ;$07E6AC |
 
 CODE_07E6AF:
     BCS CODE_07E6AF               ;$07E6AF |

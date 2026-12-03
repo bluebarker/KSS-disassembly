@@ -20,7 +20,7 @@ Reset_SNES:						;-----------| SNES RESET vector; game boots to here.
 	LDA #$8F					;$008018	|\ Enable force blank.
 	STA $00						;$00801A	|/
 	LDA #$63					;$00801C	|\ Set OAM chracter sizes to be either 16x16 or 32x32.
-	STA $01						;$00801E	|/  Set sprite GFX to start at VRAM address $6000.
+	STA $01						;$00801E	|/  Set sprite GFX to start at VRAM address ObjVar0_Temp.
 	STZ $02						;$008020	|\ Clear initial OAM address.
 	STZ $03						;$008022	|/
 	LDA #$04					;$008024	|\ Start game in mode 4 (8bpp BG1, 2bpp BG2, offset-per-tile).
@@ -111,7 +111,7 @@ CODE_0080AC:
 	STA $2222					;$0080CD	||
 	LDA #$03					;$0080D0	||
 	STA $2223					;$0080D2	|/
-	STZ $2224					;$0080D5	| Map $6000-$7FFF to $400000-$401FFF (S-CPU).
+	STZ $2224					;$0080D5	| Map ObjVar0_Temp-$7FFF to $400000-$401FFF (S-CPU).
 	LDA #$05					;$0080D8	|\ Protect $400000-$401FFF (i.e. the stack) from writes (S-CPU).
 	STA $2228					;$0080DA	|/
 	LDA #$80					;$0080DD	|\ Disable BW-RAM write protection (S-CPU).
@@ -1622,11 +1622,11 @@ Reset_SA1:						;-----------| SA-1 RESET vector; chip boots to here. An alternat
 	STA $2227					;$008C09	|/
 	STA $220A					;$008C0C	| Switch IRQ control to SA-1.
 	STZ $3000					;$008C0F	|\ 
-	STZ $6000					;$008C12	||
+	STZ ObjVar0_Temp					;$008C12	||
 	REP #$30					;$008C15	||
 	LDX #$3000					;$008C17	||
 	LDY #$3001					;$008C1A	||
-	LDA #$07FE					;$008C1D	|| Clear $3000-$37FF and $6000-$6EFF.
+	LDA #$07FE					;$008C1D	|| Clear $3000-$37FF and ObjVar0_Temp-$6EFF.
 	MVN $00,$00					;$008C20	||
 	LDX #$6000					;$008C23	||
 	LDY #$6001					;$008C26	||
@@ -1921,19 +1921,19 @@ CODE_FL_008E3D:					;			|
 
 CreateDummyObject:				; Runs at some game state initializations. This writes an empty object into the first slot of the object queue, which seems to do nothing?
 	PHA							;$008E72	|
-	STZ $6000					;$008E73	|
-	STZ $6002					;$008E76	|
-	STZ $6004					;$008E79	|
-	STZ $6006					;$008E7C	|
-	STZ $6008					;$008E7F	|
-	STZ $6010					;$008E82	|
+	STZ ObjVar0_Temp			;$008E73	|
+	STZ ObjVar1_Temp			;$008E76	|
+	STZ ObjVar2_Temp			;$008E79	|
+	STZ ObjVar3_Temp			;$008E7C	|
+	STZ ObjVar4_Temp			;$008E7F	|
+	STZ ObjSlotMinimum			;$008E82	|
 	LDA #$007A					;$008E85	|
-	STA $6012					;$008E88	|
+	STA ObjSlotMaximum			;$008E88	|
 	PLA							;$008E8B	|
 CreateNewObject:				; Otherwise every single object will start here on creation
-	STA ObjID_Temp					;$008E8C	|
-	STX $600C					;$008E8F	|
-	STY $600E					;$008E92	|
+	STA ObjID_Temp				;$008E8C	|
+	STX ObjXPos_Temp			;$008E8F	|
+	STY ObjYPos_Temp			;$008E92	|
 	JSR FindFreeObjectSlot		;$008E95	|
 	BCC InitializeNewObject		;$008E98	|
 	LDA #$FFFF					;$008E9A	|
@@ -1944,15 +1944,15 @@ InitializeNewObject:			; X = Object slot
 	STA.W Obj_DrawCallback,X	;$008EA1	|
 	LDA #CODE_FL_00A6FB			;$008EA4	|
 	STA.W Obj_TickLoopCallback,X;$008EA7	|
-	LDA $6000					;$008EAA	|
+	LDA ObjVar0_Temp			;$008EAA	|
 	STA.W Obj_VAR0,X			;$008EAD	|
-	LDA $6002					;$008EB0	|
+	LDA ObjVar1_Temp			;$008EB0	|
 	STA.W Obj_VAR1,X			;$008EB3	|
-	LDA $6004					;$008EB6	|
+	LDA ObjVar2_Temp			;$008EB6	|
 	STA.W Obj_VAR2,X			;$008EB9	|
-	LDA $6006					;$008EBC	|
+	LDA ObjVar3_Temp			;$008EBC	|
 	STA.W Obj_VAR3,X			;$008EBF	|
-	LDA $6008					;$008EC2	|
+	LDA ObjVar4_Temp			;$008EC2	|
 	STA.W Obj_VAR4,X			;$008EC5	|
 	STZ.W Obj_VAR5,X			;$008EC8	|
 	STZ.W Obj_VAR6,X			;$008ECB	|
@@ -1962,22 +1962,22 @@ InitializeNewObject:			; X = Object slot
 	STZ.W Obj_ZLayer,X			;$008ED7	|
 	STZ.W Obj_SpriteMapBank,X	;$008EDA	|
 	LDA #$8000					;$008EDD	|
-	STA $6A7A,X					;$008EE0	|
-	STA $6AF4,X					;$008EE3	|
-	LDA $600C					;$008EE6	|
-	STA $6986,X					;$008EE9	|
-	STA $6892,X					;$008EEC	|
-	LDA $600E					;$008EEF	|
-	STA $6A00,X					;$008EF2	|
-	STA $690C,X					;$008EF5	|
-	LDA ObjID_Temp					;$008EF8	|
-	STA.W Obj_ID,X		;$008EFB	|
+	STA Obj_XPositionFraction,X	;$008EE0	|
+	STA Obj_YPositionFraction,X	;$008EE3	|
+	LDA ObjXPos_Temp			;$008EE6	|
+	STA Obj_XPosition,X			;$008EE9	|
+	STA Obj_XPositionMirror,X	;$008EEC	|
+	LDA ObjYPos_Temp			;$008EEF	|
+	STA Obj_YPosition,X			;$008EF2	|
+	STA Obj_YPositionMirror,X	;$008EF5	|
+	LDA ObjID_Temp				;$008EF8	|
+	STA.W Obj_ID,X		        ;$008EFB	|
 	STZ.W Obj_Pose,X			;$008EFE	|
 	DEC.W Obj_Pose,X			;$008F01	|
-	STZ $6B6E,X					;$008F04	|
-	STZ $6C62,X					;$008F07	|
-	STZ $6BE8,X					;$008F0A	|
-	STZ $6CDC,X					;$008F0D	|
+	STZ Obj_XSpeed,X			;$008F04	|
+	STZ Obj_XAcceleration,X		;$008F07	|
+	STZ Obj_YSpeed,X			;$008F0A	|
+	STZ Obj_YAcceleration,X		;$008F0D	|
 	STZ.W Obj_Table62BC,X		;$008F10	|
 	PHX							;$008F13	|
 	ASL A						;$008F14	|
@@ -2273,13 +2273,13 @@ CODE_FL_009126:
 
 
 FindFreeObjectSlot:
-	LDX $6010					;$009130	|
+	LDX ObjSlotMinimum					;$009130	|
 CODE_FL_009133:					;			|
 	LDA.W Obj_ID,X		;$009133	|
 	BMI CODE_FL_009140			;$009136	|
 	INX							;$009138	|
 	INX							;$009139	|
-	CPX $6012					;$00913A	|
+	CPX ObjSlotMaximum					;$00913A	|
 	BCC CODE_FL_009133			;$00913D	|
 	RTS							;$00913F	|
 
@@ -3637,17 +3637,17 @@ AS_PlayMusic:					;-----------|
 
 AS_StopMove:					;-----------| ActionScript instruction 24
 	TYX							;$0099D7	|
-	STZ $6B6E,X					;$0099D8	|
-	STZ $6BE8,X					;$0099DB	|
-	STZ $6C62,X					;$0099DE	|
-	STZ $6CDC,X					;$0099E1	|
+	STZ Obj_XSpeed,X					;$0099D8	|
+	STZ Obj_YSpeed,X					;$0099DB	|
+	STZ Obj_XAcceleration,X					;$0099DE	|
+	STZ Obj_YAcceleration,X					;$0099E1	|
 	INC.B AS_PC					;$0099E4	|
 	RTS							;$0099E6	|
 
 AS_StopAccel:					;-----------| ActionScript instruction 25
 	TYX							;$0099E7	|
-	STZ $6C62,X					;$0099E8	|
-	STZ $6CDC,X					;$0099EB	|
+	STZ Obj_XAcceleration,X					;$0099E8	|
+	STZ Obj_YAcceleration,X					;$0099EB	|
 	INC.B AS_PC					;$0099EE	|
 	RTS							;$0099F0	|
 
@@ -3814,14 +3814,14 @@ CODE_FL_009AE3:					;-----------|
 	PLX							;$009AE9	|
 	PLA							;$009AEA	|
 CODE_FL_009AEB:					;			|
-	STA $6000					;$009AEB	|
+	STA ObjVar0_Temp					;$009AEB	|
 	LDY $39						;$009AEE	|
-	STY $6004					;$009AF0	|
+	STY ObjVar2_Temp					;$009AF0	|
 	STX ObjID_Temp					;$009AF3	|
 	LDA #$0040					;$009AF6	|
-	STA $6010					;$009AF9	|
+	STA ObjSlotMinimum					;$009AF9	|
 	LDA #$007A					;$009AFC	|
-	STA $6012					;$009AFF	|
+	STA ObjSlotMaximum					;$009AFF	|
 	JSR FindFreeObjectSlot		;$009B02	|
 	BCC CODE_FL_009B1D			;$009B05	|
 	LDX #$007C					;$009B07	|
@@ -3845,31 +3845,31 @@ CODE_FL_009B20:
 
 
 CODE_FL_009B25:					;-----------|
-	STZ $6010					;$009B25	|
+	STZ ObjSlotMinimum					;$009B25	|
 	LDA #$0030					;$009B28	|
-	STA $6012					;$009B2B	|
+	STA ObjSlotMaximum					;$009B2B	|
 CODE_FL_009B2E:					;			|
-	STZ $6006					;$009B2E	|
-	STZ $6008					;$009B31	|
+	STZ ObjVar3_Temp					;$009B2E	|
+	STZ ObjVar4_Temp					;$009B31	|
 CODE_FL_009B34:					;			|
 	LDX $39						;$009B34	|
 	JSR AS_ReadWord				;$009B36	|
 	PHA							;$009B39	|
 	JSR AS_ReadWord				;$009B3A	|
 	CLC							;$009B3D	|
-	ADC $6892,X					;$009B3E	|
+	ADC Obj_XPositionMirror,X					;$009B3E	|
 	PHA							;$009B41	|
 	JSR AS_ReadWord				;$009B42	|
 	CLC							;$009B45	|
-	ADC $690C,X					;$009B46	|
+	ADC Obj_YPositionMirror,X					;$009B46	|
 	TAY							;$009B49	|
 	JSR AS_ReadWord				;$009B4A	|
-	STA $6000					;$009B4D	|
+	STA ObjVar0_Temp					;$009B4D	|
 	JSR AS_ReadWord				;$009B50	|
 	CLC							;$009B53	|
 	ADC.W Obj_VAR1,X			;$009B54	|
-	STA $6002					;$009B57	|
-	STX $6004					;$009B5A	|
+	STA ObjVar1_Temp					;$009B57	|
+	STX ObjVar2_Temp					;$009B5A	|
 	PLX							;$009B5D	|
 	PLA							;$009B5E	|
 	AND #$7FFF					;$009B5F	|
@@ -3877,57 +3877,57 @@ CODE_FL_009B34:					;			|
 
 CreateChildObject:				;-----------|
 	JSR AS_ReadByte				;$009B65	|
-	STA $6010					;$009B68	|
+	STA ObjSlotMinimum					;$009B68	|
 	JSR AS_ReadByte				;$009B6B	|
-	STA $6012					;$009B6E	|
+	STA ObjSlotMaximum					;$009B6E	|
 	BRA CODE_FL_009B2E			;$009B71	|
 
 CODE_FL_009B73:					;-----------|
 	JSR AS_ReadByte				;$009B73	|
-	STA $6010					;$009B76	|
+	STA ObjSlotMinimum					;$009B76	|
 	INC A						;$009B79	|
 	INC A						;$009B7A	|
-	STA $6012					;$009B7B	|
+	STA ObjSlotMaximum					;$009B7B	|
 	BRA CODE_FL_009B2E			;$009B7E	|
 
 CODE_FL_009B80:					;-----------|
 	JSR AS_ReadByte				;$009B80	|
-	STA $6010					;$009B83	|
+	STA ObjSlotMinimum					;$009B83	|
 	TAX							;$009B86	|
 	INC A						;$009B87	|
 	INC A						;$009B88	|
-	STA $6012					;$009B89	|
+	STA ObjSlotMaximum					;$009B89	|
 	JSR DestroyObject			;$009B8C	|
 	BRA CODE_FL_009B2E			;$009B8F	|
 
 CODE_FL_009B91:					;-----------|
-	STZ $6010					;$009B91	|
+	STZ ObjSlotMinimum					;$009B91	|
 	LDA #$0030					;$009B94	|
-	STA $6012					;$009B97	|
-	STZ $6002					;$009B9A	|
-	STZ $6004					;$009B9D	|
+	STA ObjSlotMaximum					;$009B97	|
+	STZ ObjVar1_Temp					;$009B9A	|
+	STZ ObjVar2_Temp					;$009B9D	|
 	LDX $39						;$009BA0	|
 	JSR AS_ReadWord				;$009BA2	|
 	TAY							;$009BA5	|
 	JSR AS_ReadWord				;$009BA6	|
-	STA $6000					;$009BA9	|
-	STX $6004					;$009BAC	|
-	STZ $6006					;$009BAF	|
-	STZ $6008					;$009BB2	|
+	STA ObjVar0_Temp					;$009BA9	|
+	STX ObjVar2_Temp					;$009BAC	|
+	STZ ObjVar3_Temp					;$009BAF	|
+	STZ ObjVar4_Temp					;$009BB2	|
 	TYA							;$009BB5	|
 	AND #$7FFF					;$009BB6	|
 	JMP CreateNewObject			;$009BB9	|
 
 CODE_FL_009BBC:					;-----------|
 	JSR AS_ReadWord				;$009BBC	|
-	STA $6006					;$009BBF	|
+	STA ObjVar3_Temp					;$009BBF	|
 	JSR AS_ReadWord				;$009BC2	|
-	STA $6008					;$009BC5	|
+	STA ObjVar4_Temp					;$009BC5	|
 	JSR AS_ReadByte				;$009BC8	|
-	STA $6010					;$009BCB	|
+	STA ObjSlotMinimum					;$009BCB	|
 	INC A						;$009BCE	|
 	INC A						;$009BCF	|
-	STA $6012					;$009BD0	|
+	STA ObjSlotMaximum					;$009BD0	|
 	JMP CODE_FL_009B34			;$009BD3	|
 
 CODE_FL_009BD6:					;-----------|
@@ -5184,9 +5184,9 @@ CODE_FL_00A3F1:
 
 CODE_FL_00A3FD:					;-----------|
 	LDA.W Obj_VAR1,Y					;$00A3FD	|
-	STA $6002					;$00A400	|
-	STZ $6006					;$00A403	|
-	STZ $6008					;$00A406	|
+	STA ObjVar1_Temp					;$00A400	|
+	STZ ObjVar3_Temp					;$00A403	|
+	STZ ObjVar4_Temp					;$00A406	|
 	BRA CODE_FL_00A3F1			;$00A409	|
 
 CODE_FL_00A40B:					;-----------|
@@ -5202,11 +5202,11 @@ CODE_FL_00A419:					;-----------|
 	TAY							;$00A41C	|
 	LDX $39						;$00A41D	|
 	LDA $6892,Y					;$00A41F	|
-	STA $6892,X					;$00A422	|
-	STA $6986,X					;$00A425	|
+	STA Obj_XPositionMirror,X					;$00A422	|
+	STA Obj_XPosition,X					;$00A425	|
 	LDA $690C,Y					;$00A428	|
-	STA $690C,X					;$00A42B	|
-	STA $6A00,X					;$00A42E	|
+	STA Obj_YPositionMirror,X					;$00A42B	|
+	STA Obj_YPosition,X					;$00A42E	|
 	RTL							;$00A431	|
 
 CODE_FL_00A432:					;-----------|
@@ -5223,8 +5223,8 @@ CODE_FL_00A442:					;-----------|
 
 CODE_FL_00A446:					;-----------|
 	LDX $39						;$00A446	|
-	STZ $6C62,X					;$00A448	|
-	STZ $6CDC,X					;$00A44B	|
+	STZ Obj_XAcceleration,X					;$00A448	|
+	STZ Obj_YAcceleration,X					;$00A44B	|
 	RTL							;$00A44E	|
 
 CODE_FL_00A44F:					;-----------|
@@ -5238,13 +5238,13 @@ CODE_FL_00A44F:					;-----------|
 CODE_FL_00A460:					;-----------|
 	LDX $39						;$00A460	|
 	JSR AS_ReadWord			;$00A462	|
-	STA $6B6E,X					;$00A465	|
+	STA Obj_XSpeed,X					;$00A465	|
 	JSR AS_ReadWord			;$00A468	|
-	STA $6BE8,X					;$00A46B	|
+	STA Obj_YSpeed,X					;$00A46B	|
 	JSR AS_ReadWord			;$00A46E	|
-	STA $6C62,X					;$00A471	|
+	STA Obj_XAcceleration,X					;$00A471	|
 	JSR AS_ReadWord			;$00A474	|
-	STA $6CDC,X					;$00A477	|
+	STA Obj_YAcceleration,X					;$00A477	|
 	RTL							;$00A47A	|
 
 CODE_FL_00A47B:					;-----------|
@@ -5293,7 +5293,7 @@ CODE_FL_00A4B8:					;-----------|
 	CLC							;$00A4DB	|
 	ADC $00						;$00A4DC	|
 	LDX $39						;$00A4DE	|
-	STA $6986,X					;$00A4E0	|
+	STA Obj_XPosition,X					;$00A4E0	|
 	RTL							;$00A4E3	|
 
 CODE_FL_00A4E4:					;-----------|
@@ -5313,7 +5313,7 @@ CODE_FL_00A4E4:					;-----------|
 	CLC							;$00A507	|
 	ADC $00						;$00A508	|
 	LDX $39						;$00A50A	|
-	STA $6A00,X					;$00A50C	|
+	STA Obj_YPosition,X					;$00A50C	|
 	RTL							;$00A50F	|
 
 CODE_FL_00A510:					;-----------|
@@ -5352,9 +5352,9 @@ CODE_FL_00A524:					;-----------|
 
 CODE_FL_00A555:					;-----------|
 	JSR AS_ReadByte				;$00A555	|
-	STA $6010					;$00A558	|
+	STA ObjSlotMinimum					;$00A558	|
 	JSR AS_ReadByte				;$00A55B	|
-	STA $6012					;$00A55E	|
+	STA ObjSlotMaximum					;$00A55E	|
 	JML CODE_FL_009B2E			;$00A561	|
 
 
@@ -5623,7 +5623,7 @@ CODE_FL_00A744:					;			|
 	JSR CODE_FL_00A7B8			;$00A747	|
 	LDY $39						;$00A74A	|
 	LDX.W Obj_VAR2,Y			;$00A74C	|
-	LDA $6B6E,X					;$00A74F	|
+	LDA Obj_XSpeed,X					;$00A74F	|
 	JSR CODE_FL_00A802			;$00A752	|
 	STA $6892,Y					;$00A755	|
 	LDA $6A00,Y					;$00A758	|
@@ -5638,11 +5638,11 @@ CODE_FL_00A763:					;			|
 	JSR CODE_FL_00A7B8			;$00A766	|
 	LDY $39						;$00A769	|
 	LDX.W Obj_VAR2,Y			;$00A76B	|
-	LDA $6B6E,X					;$00A76E	|
+	LDA Obj_XSpeed,X					;$00A76E	|
 	JSR CODE_FL_00A802			;$00A771	|
 	STA $6892,Y					;$00A774	|
 	LDX.W Obj_VAR2,Y			;$00A777	|
-	LDA $6BE8,X					;$00A77A	|
+	LDA Obj_YSpeed,X					;$00A77A	|
 	JSR CODE_FL_00A7ED			;$00A77D	|
 	STA $690C,Y					;$00A780	|
 	RTS							;$00A783	|
@@ -5790,11 +5790,11 @@ CODE_FL_00A87F:					;			|
 	LDX.W Obj_VAR2,Y			;$00A881	|
 	LDA $6986,Y					;$00A884	|
 	CLC							;$00A887	|
-	ADC $6892,X					;$00A888	|
+	ADC Obj_XPositionMirror,X					;$00A888	|
 	STA $6892,Y					;$00A88B	|
 	LDA $6A00,Y					;$00A88E	|
 	CLC							;$00A891	|
-	ADC $690C,X					;$00A892	|
+	ADC Obj_YPositionMirror,X					;$00A892	|
 	STA $690C,Y					;$00A895	|
 	RTS							;$00A898	|
 
@@ -6034,7 +6034,7 @@ CODE_FL_00AA47:
 	TYA							;$00AA4B	|
 	BMI CODE_FL_00AA5C			;$00AA4C	|
 	LDA $690C,Y					;$00AA4E	|
-	CMP $690C,X					;$00AA51	|
+	CMP Obj_YPositionMirror,X					;$00AA51	|
 	BCC CODE_FL_00AA5C			;$00AA54	|
 	LDA $28						;$00AA56	|
 	LDY $2C						;$00AA58	|
@@ -6084,9 +6084,9 @@ CODE_FL_00AAA3:					;-----------|
 	RTL							;$00AAA6	|
 CODE_FL_00AAA7:					;			|
 	PHA							;$00AAA7	|
-	LDA $6892,X					;$00AAA8	|
+	LDA Obj_XPositionMirror,X					;$00AAA8	|
 	STA $302F					;$00AAAB	|
-	LDA $690C,X					;$00AAAE	|
+	LDA Obj_YPositionMirror,X					;$00AAAE	|
 	STA $3031					;$00AAB1	|
 	PLA							;$00AAB4	|
 	RTS							;$00AAB5	|
@@ -6096,11 +6096,11 @@ CODE_FL_00AAB6:					;-----------|
 	RTL							;$00AAB9	|
 CODE_FL_00AABA:					;			|
 	PHA							;$00AABA	|
-	LDA $6892,X					;$00AABB	|
+	LDA Obj_XPositionMirror,X					;$00AABB	|
 	SEC							;$00AABE	|
 	SBC $735E					;$00AABF	|
 	STA $302F					;$00AAC2	|
-	LDA $690C,X					;$00AAC5	|
+	LDA Obj_YPositionMirror,X					;$00AAC5	|
 	SEC							;$00AAC8	|
 	SBC $7360					;$00AAC9	|
 	STA $3031					;$00AACC	|
@@ -6112,11 +6112,11 @@ CODE_FL_00AAD1:					;-----------|
 	RTL							;$00AAD4	|
 CODE_FL_00AAD5:					;			|
 	PHA							;$00AAD5	|
-	LDA $6892,X					;$00AAD6	|
+	LDA Obj_XPositionMirror,X					;$00AAD6	|
 	SEC							;$00AAD9	|
 	SBC $3039					;$00AADA	|
 	STA $302F					;$00AADD	|
-	LDA $690C,X					;$00AAE0	|
+	LDA Obj_YPositionMirror,X					;$00AAE0	|
 	SEC							;$00AAE3	|
 	SBC $303F					;$00AAE4	|
 	STA $3031					;$00AAE7	|
@@ -6128,7 +6128,7 @@ CODE_FL_00AAEC:					;-----------|
 	RTL							;$00AAEF	|
 CODE_FL_00AAF0:					;			|
 	PHA							;$00AAF0	|
-	LDA $6892,X					;$00AAF1	|
+	LDA Obj_XPositionMirror,X					;$00AAF1	|
 	SEC							;$00AAF4	|
 	SBC $735E					;$00AAF5	|
 	STA $302F					;$00AAF8	|
@@ -6137,7 +6137,7 @@ CODE_FL_00AAF0:					;			|
 	CMP #$0140					;$00AB00	|
 	BCS CODE_FL_00AB1B			;$00AB03	|
 CODE_FL_00AB05:					;			|
-	LDA $690C,X					;$00AB05	|
+	LDA Obj_YPositionMirror,X					;$00AB05	|
 	SEC							;$00AB08	|
 	SBC $7360					;$00AB09	|
 	STA $3031					;$00AB0C	|
@@ -6165,7 +6165,7 @@ CODE_FL_00AB2F:					;-----------|
 	RTL							;$00AB32	|
 CODE_FL_00AB33:					;			|
 	PHA							;$00AB33	|
-	LDA $6892,X					;$00AB34	|
+	LDA Obj_XPositionMirror,X					;$00AB34	|
 	STA $302F					;$00AB37	|
 	BPL CODE_FL_00AB43			;$00AB3A	|
 	CMP #$FFC0					;$00AB3C	|
@@ -6176,7 +6176,7 @@ CODE_FL_00AB43:
 	CMP #$0140					;$00AB43	|
 	BCS CODE_FL_00AB5E			;$00AB46	|
 CODE_FL_00AB48:					;			|
-	LDA $690C,X					;$00AB48	|
+	LDA Obj_YPositionMirror,X					;$00AB48	|
 	STA $3031					;$00AB4B	|
 	BPL CODE_FL_00AB57			;$00AB4E	|
 	CMP #$FFC0					;$00AB50	|
@@ -6976,7 +6976,7 @@ CODE_FL_00B040:
 	ORA #$FF00					;$00B056	|
 CODE_FL_00B059:					;			|
 	CLC							;$00B059	|
-	ADC $6892,X					;$00B05A	|
+	ADC Obj_XPositionMirror,X					;$00B05A	|
 	CLC							;$00B05D	|
 	ADC $76A7,X					;$00B05E	|
 	SEC							;$00B061	|
@@ -6989,7 +6989,7 @@ CODE_FL_00B059:					;			|
 CODE_FL_00B071:					;			|
 	XBA							;$00B071	|
 	CLC							;$00B072	|
-	ADC $690C,X					;$00B073	|
+	ADC Obj_YPositionMirror,X					;$00B073	|
 	CLC							;$00B076	|
 	ADC $76AF,X					;$00B077	|
 	CLC							;$00B07A	|
@@ -7018,13 +7018,13 @@ CODE_FL_00B099:					;			|
 CODE_FL_00B0A2:					;-----------|
 	TXY							;$00B0A2	|
 	LDX $39						;$00B0A3	|
-	LDA $6892,X					;$00B0A5	|
+	LDA Obj_XPositionMirror,X					;$00B0A5	|
 	CLC							;$00B0A8	|
 	ADC $76A7,X					;$00B0A9	|
 	SEC							;$00B0AC	|
 	SBC $7362					;$00B0AD	|
 	STA $302F					;$00B0B0	|
-	LDA $690C,X					;$00B0B3	|
+	LDA Obj_YPositionMirror,X					;$00B0B3	|
 	CLC							;$00B0B6	|
 	ADC $76AF,X					;$00B0B7	|
 	CLC							;$00B0BA	|
@@ -7109,11 +7109,11 @@ CODE_FL_00B14D:					;			|
 CODE_FL_00B14E:
 	TXY							;$00B14E	|
 	LDX $39						;$00B14F	|
-	LDA $6892,X					;$00B151	|
+	LDA Obj_XPositionMirror,X					;$00B151	|
 	SEC							;$00B154	|
 	SBC $7362					;$00B155	|
 	STA $302F					;$00B158	|
-	LDA $690C,X					;$00B15B	|
+	LDA Obj_YPositionMirror,X					;$00B15B	|
 	SEC							;$00B15E	|
 	SBC $7364					;$00B15F	|
 	STA $3031					;$00B162	|
@@ -7154,13 +7154,13 @@ CODE_FL_00B19E:					;			|
 	LDX $39						;$00B1A1	|
 	LDA.W AbilityTable,X		;$00B1A3	|
 	BMI CODE_FL_00B1D6			;$00B1A6	|
-	LDA $6892,X					;$00B1A8	|
+	LDA Obj_XPositionMirror,X					;$00B1A8	|
 	CLC							;$00B1AB	|
 	ADC $76A7,X					;$00B1AC	|
 	SEC							;$00B1AF	|
 	SBC $7362					;$00B1B0	|
 	STA $302F					;$00B1B3	|
-	LDA $690C,X					;$00B1B6	|
+	LDA Obj_YPositionMirror,X					;$00B1B6	|
 	CLC							;$00B1B9	|
 	ADC $76AF,X					;$00B1BA	|
 	CLC							;$00B1BD	|
@@ -7412,11 +7412,11 @@ CODE_FL_00B3A2:					;-----------|
 	JSR CODE_FL_00B3A6			;$00B3A2	|
 	RTL							;$00B3A5	|
 CODE_FL_00B3A6:					;			|
-	LDA $6892,X					;$00B3A6	|
+	LDA Obj_XPositionMirror,X					;$00B3A6	|
 	SEC							;$00B3A9	|
 	SBC $735E					;$00B3AA	|
 	STA $302F					;$00B3AD	|
-	LDA $690C,X					;$00B3B0	|
+	LDA Obj_YPositionMirror,X					;$00B3B0	|
 	SEC							;$00B3B3	|
 	SBC $7360					;$00B3B4	|
 	STA $3031					;$00B3B7	|
@@ -7527,7 +7527,7 @@ CODE_FL_00B44E:
 	ORA #$FF00					;$00B45E	|
 CODE_FL_00B461:					;			|
 	CLC							;$00B461	|
-	ADC $6892,X					;$00B462	|
+	ADC Obj_XPositionMirror,X					;$00B462	|
 	SEC							;$00B465	|
 	SBC $7362					;$00B466	|
 	STA $302F					;$00B469	|
@@ -7538,7 +7538,7 @@ CODE_FL_00B461:					;			|
 CODE_FL_00B475:					;			|
 	XBA							;$00B475	|
 	CLC							;$00B476	|
-	ADC $690C,X					;$00B477	|
+	ADC Obj_YPositionMirror,X					;$00B477	|
 	SEC							;$00B47A	|
 	SBC $7364					;$00B47B	|
 	STA $3031					;$00B47E	|
@@ -7551,11 +7551,11 @@ CODE_FL_00B475:					;			|
 CODE_FL_00B48B:
 	TXY							;$00B48B	|
 	LDX $39						;$00B48C	|
-	LDA $6892,X					;$00B48E	|
+	LDA Obj_XPositionMirror,X					;$00B48E	|
 	SEC							;$00B491	|
 	SBC $7362					;$00B492	|
 	STA $302F					;$00B495	|
-	LDA $690C,X					;$00B498	|
+	LDA Obj_YPositionMirror,X					;$00B498	|
 	SEC							;$00B49B	|
 	SBC $7364					;$00B49C	|
 	STA $3031					;$00B49F	|
@@ -9307,11 +9307,11 @@ CODE_FL_00C507:
 CODE_FL_00C518:					;-----------| Normal level, submode 1
 	JSL CODE_FL_00D883			;$00C518	|
 	LDA #$0018					;$00C51C	|
-	STA $6010					;$00C51F	|
+	STA ObjSlotMinimum					;$00C51F	|
 	LDA #$0040					;$00C522	|
-	STA $6012					;$00C525	|
+	STA ObjSlotMaximum					;$00C525	|
 	LDA #$0003					;$00C528	|
-	STA $6000					;$00C52B	|
+	STA ObjVar0_Temp					;$00C52B	|
 	TAX							;$00C52E	|
 	TAY							;$00C52F	|
 	LDA #$0000					;$00C530	|
@@ -11896,7 +11896,7 @@ Reset_SNES_Debug:				;-----------| Alternative SNES reset vector, used for the d
 	STZ $2220					;$00DBED	|\ 
 	LDA #$01					;$00DBF0	|| Initialize Super MMC banks to not modify address accesses (S-CPU).
 	STA $2221					;$00DBF2	|/
-	STZ $2224					;$00DBF5	| Map $6000-$7FFF to $400000-$401FFF (S-CPU).
+	STZ $2224					;$00DBF5	| Map ObjVar0_Temp-$7FFF to $400000-$401FFF (S-CPU).
 	LDA #$05					;$00DBF8	|\ Protect $400000-$401FFF from writes (S-CPU).
 	STA $2228					;$00DBFA	|/
 	LDA #$80					;$00DBFD	|\ Disable BW-RAM write protection (S-CPU).
@@ -12100,7 +12100,7 @@ Reset_SNES_Debug:				;-----------| Alternative SNES reset vector, used for the d
   .Debug_VramSpr:				;-----------| Debug VRAM viewer, page 4 - Sprites
 	LDA #$0002					;$00DD8A	|\ 
 	LDX #$6000					;$00DD8D	|| BG1 tilemap at VRAM address $5400,
-	LDY #$5400					;$00DD90	||  and GFX files at $6000. Size is 512x256.
+	LDY #$5400					;$00DD90	||  and GFX files at ObjVar0_Temp. Size is 512x256.
 	JSL ConfigureLayer1			;$00DD93	|/
 	LDA #$0001					;$00DD97	|\ Designate BG1 to the main screen.
 	STA $003072					;$00DD9A	|/
@@ -12844,10 +12844,10 @@ CODE_FL_00E307:
 
 CODE_FL_00E30C:
 	TYX							;$00E30C	|
-	STZ $6B6E,X					;$00E30D	|
-	STZ $6BE8,X					;$00E310	|
-	STZ $6C62,X					;$00E313	|
-	STZ $6CDC,X					;$00E316	|
+	STZ Obj_XSpeed,X					;$00E30D	|
+	STZ Obj_YSpeed,X					;$00E310	|
+	STZ Obj_XAcceleration,X					;$00E313	|
+	STZ Obj_YAcceleration,X					;$00E316	|
 	LDA #CODE_FL_00A71D			;$00E319	|
 	BRA CODE_FL_00E33A			;$00E31C	|
 
@@ -12857,10 +12857,10 @@ CODE_FL_00E31E:
 
 CODE_FL_00E323:
 	TYX							;$00E323	|
-	STZ $6B6E,X					;$00E324	|
-	STZ $6BE8,X					;$00E327	|
-	STZ $6C62,X					;$00E32A	|
-	STZ $6CDC,X					;$00E32D	|
+	STZ Obj_XSpeed,X					;$00E324	|
+	STZ Obj_YSpeed,X					;$00E327	|
+	STZ Obj_XAcceleration,X					;$00E32A	|
+	STZ Obj_YAcceleration,X					;$00E32D	|
 	LDA #CODE_FL_00A737			;$00E330	|
 	BRA CODE_FL_00E33A			;$00E333	|
 CODE_FL_00E333:					;			|
@@ -13027,10 +13027,10 @@ CODE_FL_00E41E:
 
 CODE_FL_00E465:
 	TYX							;$00E465	|
-	STZ $6B6E,X					;$00E466	|
-	STZ $6BE8,X					;$00E469	|
-	STZ $6C62,X					;$00E46C	|
-	STZ $6CDC,X					;$00E46F	|
+	STZ Obj_XSpeed,X					;$00E466	|
+	STZ Obj_YSpeed,X					;$00E469	|
+	STZ Obj_XAcceleration,X					;$00E46C	|
+	STZ Obj_YAcceleration,X					;$00E46F	|
 	RTL							;$00E472	|
 
 CODE_FL_00E473:
@@ -13039,14 +13039,14 @@ CODE_FL_00E473:
 
 CODE_FL_00E47A:
 	TYX							;$00E47A	|
-	STZ $6B6E,X					;$00E47B	|
-	STZ $6BE8,X					;$00E47E	|
+	STZ Obj_XSpeed,X					;$00E47B	|
+	STZ Obj_YSpeed,X					;$00E47E	|
 	RTL							;$00E481	|
 
 CODE_FL_00E482:
 	TYX							;$00E482	|
-	STZ $6C62,X					;$00E483	|
-	STZ $6CDC,X					;$00E486	|
+	STZ Obj_XAcceleration,X					;$00E483	|
+	STZ Obj_YAcceleration,X					;$00E486	|
 	RTL							;$00E489	|
 
 CODE_FL_00E48A:
@@ -13575,10 +13575,10 @@ CODE_FL_00E7A0:
 	INC A						;$00E7AD	|
 	STA $01						;$00E7AE	|
 	REP #$20					;$00E7B0	|
-	LDA $6006					;$00E7B2	|
+	LDA ObjVar3_Temp					;$00E7B2	|
 	EOR #$FFFF					;$00E7B5	|
 	INC A						;$00E7B8	|
-	STA $6006					;$00E7B9	|
+	STA ObjVar3_Temp					;$00E7B9	|
 CODE_FL_00E7BC:					;			|
 	LDA $00						;$00E7BC	|
 	JSL CODE_FL_009AEB			;$00E7BE	|
@@ -13734,14 +13734,14 @@ CODE_FL_00E8BD:
 CODE_FL_00E8C1:					;			|
 	LDY $39						;$00E8C1	|
 	LDX.W Obj_VAR2,Y					;$00E8C3	|
-	LDA $6892,X					;$00E8C6	|
+	LDA Obj_XPositionMirror,X					;$00E8C6	|
 	CLC							;$00E8C9	|
 	ADC $76A7,X					;$00E8CA	|
 	CLC							;$00E8CD	|
 	ADC $6B6E,Y					;$00E8CE	|
 	STA $6986,Y					;$00E8D1	|
 	STA $6892,Y					;$00E8D4	|
-	LDA $690C,X					;$00E8D7	|
+	LDA Obj_YPositionMirror,X					;$00E8D7	|
 	CLC							;$00E8DA	|
 	ADC $76AF,X					;$00E8DB	|
 	CLC							;$00E8DE	|
@@ -13761,12 +13761,12 @@ CODE_FL_00E8F6:					;			|
 	LDX.W Obj_VAR2,Y					;$00E8F8	|
 	LDA $6B6E,Y					;$00E8FB	|
 	CLC							;$00E8FE	|
-	ADC $6892,X					;$00E8FF	|
+	ADC Obj_XPositionMirror,X					;$00E8FF	|
 	STA $6892,Y					;$00E902	|
 	STA $6986,Y					;$00E905	|
 	LDA $6BE8,Y					;$00E908	|
 	CLC							;$00E90B	|
-	ADC $690C,X					;$00E90C	|
+	ADC Obj_YPositionMirror,X					;$00E90C	|
 	STA $690C,Y					;$00E90F	|
 	STA $6A00,Y					;$00E912	|
 	RTS							;$00E915	|
@@ -13792,13 +13792,13 @@ CODE_FL_00E937:
 CODE_FL_00E93A:					;			|
 	CLC							;$00E93A	|
 	ADC $6892,Y					;$00E93B	|
-	STA $6892,X					;$00E93E	|
-	STA $6986,X					;$00E941	|
+	STA Obj_XPositionMirror,X					;$00E93E	|
+	STA Obj_XPosition,X					;$00E941	|
 	LDA $690C,Y					;$00E944	|
 	CLC							;$00E947	|
 	ADC #$FFF6					;$00E948	|
-	STA $690C,X					;$00E94B	|
-	STA $6A00,X					;$00E94E	|
+	STA Obj_YPositionMirror,X					;$00E94B	|
+	STA Obj_YPosition,X					;$00E94E	|
 CODE_FL_00E951:					;			|
 	RTS							;$00E951	|
 
@@ -13878,11 +13878,11 @@ CODE_FL_00E9C4:					;			|
 	LDX $7846,Y					;$00E9C6	|
 	LDA $6986,Y					;$00E9C9	|
 	CLC							;$00E9CC	|
-	ADC $6892,X					;$00E9CD	|
+	ADC Obj_XPositionMirror,X					;$00E9CD	|
 	STA $6892,Y					;$00E9D0	|
 	LDA $6A00,Y					;$00E9D3	|
 	CLC							;$00E9D6	|
-	ADC $690C,X					;$00E9D7	|
+	ADC Obj_YPositionMirror,X					;$00E9D7	|
 	STA $690C,Y					;$00E9DA	|
 	RTS							;$00E9DD	|
 
@@ -13898,12 +13898,12 @@ CODE_FL_00E9E2:					;			|
 CODE_FL_00E9EE:					;			|
 	LDX.W Obj_VAR2,Y					;$00E9EE	|
 	CLC							;$00E9F1	|
-	ADC $6892,X					;$00E9F2	|
+	ADC Obj_XPositionMirror,X					;$00E9F2	|
 	STA $6892,Y					;$00E9F5	|
 	STA $6986,Y					;$00E9F8	|
 	LDA $6BE8,Y					;$00E9FB	|
 	CLC							;$00E9FE	|
-	ADC $690C,X					;$00E9FF	|
+	ADC Obj_YPositionMirror,X					;$00E9FF	|
 	STA $690C,Y					;$00EA02	|
 	STA $6A00,Y					;$00EA05	|
 	RTS							;$00EA08	|

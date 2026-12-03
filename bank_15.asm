@@ -1823,13 +1823,13 @@ CODE_159F0B:
     LDA.W #$4000                  ;$CA9F0D |
     STA.W Obj_VAR1,X              ;$CA9F10 |
     LDA.W #$0008                  ;$CA9F13 |
-    STA.W $6C62,X                 ;$CA9F16 |
-    LDA.W $6B6E,X                 ;$CA9F19 |
+    STA.W Obj_XAcceleration,X                 ;$CA9F16 |
+    LDA.W Obj_XSpeed,X                 ;$CA9F19 |
     BMI CODE_159F29               ;$CA9F1C |
     CMP.W #$0100                  ;$CA9F1E |
     BMI CODE_159F29               ;$CA9F21 |
     LDA.W #$0100                  ;$CA9F23 |
-    STA.W $6B6E,X                 ;$CA9F26 |
+    STA.W Obj_XSpeed,X                 ;$CA9F26 |
 
 CODE_159F29:
     JSL.L CODE_FL_CAA185          ;$CA9F29 |
@@ -1841,13 +1841,13 @@ CODE_159F34:
     LDA.W #$C000                  ;$CA9F36 |
     STA.W Obj_VAR1,X              ;$CA9F39 |
     LDA.W #$FFF8                  ;$CA9F3C |
-    STA.W $6C62,X                 ;$CA9F3F |
-    LDA.W $6B6E,X                 ;$CA9F42 |
+    STA.W Obj_XAcceleration,X                 ;$CA9F3F |
+    LDA.W Obj_XSpeed,X                 ;$CA9F42 |
     BPL CODE_159F52               ;$CA9F45 |
     CMP.W #$FF00                  ;$CA9F47 |
     BPL CODE_159F52               ;$CA9F4A |
     LDA.W #$FF00                  ;$CA9F4C |
-    STA.W $6B6E,X                 ;$CA9F4F |
+    STA.W Obj_XSpeed,X                 ;$CA9F4F |
 
 CODE_159F52:
     JSL.L CODE_FL_CAA185          ;$CA9F52 |
@@ -1859,13 +1859,13 @@ CODE_159F5D:
     LDA.W #$8000                  ;$CA9F5F |
     STA.W Obj_VAR1,X              ;$CA9F62 |
     LDA.W #$0008                  ;$CA9F65 |
-    STA.W $6CDC,X                 ;$CA9F68 |
-    LDA.W $6BE8,X                 ;$CA9F6B |
+    STA.W Obj_YAcceleration,X                 ;$CA9F68 |
+    LDA.W Obj_YSpeed,X                 ;$CA9F6B |
     BMI CODE_159F7B               ;$CA9F6E |
     CMP.W #$0100                  ;$CA9F70 |
     BMI CODE_159F7B               ;$CA9F73 |
     LDA.W #$0100                  ;$CA9F75 |
-    STA.W $6BE8,X                 ;$CA9F78 |
+    STA.W Obj_YSpeed,X                 ;$CA9F78 |
 
 CODE_159F7B:
     JSL.L CODE_FL_CAA161          ;$CA9F7B |
@@ -1877,22 +1877,22 @@ CODE_159F86:
     LDA.W #$6000                  ;$CA9F88 |
     STA.W Obj_VAR1,X              ;$CA9F8B |
     LDA.W #$0008                  ;$CA9F8E |
-    STA.W $6C62,X                 ;$CA9F91 |
-    STA.W $6CDC,X                 ;$CA9F94 |
-    LDA.W $6B6E,X                 ;$CA9F97 |
+    STA.W Obj_XAcceleration,X                 ;$CA9F91 |
+    STA.W Obj_YAcceleration,X                 ;$CA9F94 |
+    LDA.W Obj_XSpeed,X                 ;$CA9F97 |
     BMI CODE_159FA7               ;$CA9F9A |
     CMP.W #$00B0                  ;$CA9F9C |
     BMI CODE_159FA7               ;$CA9F9F |
     LDA.W #$00B0                  ;$CA9FA1 |
-    STA.W $6B6E,X                 ;$CA9FA4 |
+    STA.W Obj_XSpeed,X                 ;$CA9FA4 |
 
 CODE_159FA7:
-    LDA.W $6BE8,X                 ;$CA9FA7 |
+    LDA.W Obj_YSpeed,X                 ;$CA9FA7 |
     BMI CODE_159FB7               ;$CA9FAA |
     CMP.W #$00B0                  ;$CA9FAC |
     BMI CODE_159FB7               ;$CA9FAF |
     LDA.W #$00B0                  ;$CA9FB1 |
-    STA.W $6BE8,X                 ;$CA9FB4 |
+    STA.W Obj_YSpeed,X                 ;$CA9FB4 |
 
 CODE_159FB7:
     JSL.L CODE_FL_CAA126          ;$CA9FB7 |
@@ -1903,23 +1903,23 @@ CODE_159FBE:
     LDA.W #$A000                  ;$CA9FC0 |
     STA.W Obj_VAR1,X              ;$CA9FC3 |
     LDA.W #$FFF8                  ;$CA9FC6 |
-    STA.W $6C62,X                 ;$CA9FC9 |
+    STA.W Obj_XAcceleration,X                 ;$CA9FC9 |
     LDA.W #$0008                  ;$CA9FCC |
-    STA.W $6CDC,X                 ;$CA9FCF |
-    LDA.W $6B6E,X                 ;$CA9FD2 |
+    STA.W Obj_YAcceleration,X                 ;$CA9FCF |
+    LDA.W Obj_XSpeed,X                 ;$CA9FD2 |
     BPL CODE_159FE2               ;$CA9FD5 |
     CMP.W #$FF50                  ;$CA9FD7 |
     BPL CODE_159FE2               ;$CA9FDA |
     LDA.W #$FF50                  ;$CA9FDC |
-    STA.W $6B6E,X                 ;$CA9FDF |
+    STA.W Obj_XSpeed,X                 ;$CA9FDF |
 
 CODE_159FE2:
-    LDA.W $6BE8,X                 ;$CA9FE2 |
+    LDA.W Obj_YSpeed,X                 ;$CA9FE2 |
     BMI CODE_159FF2               ;$CA9FE5 |
     CMP.W #$00B0                  ;$CA9FE7 |
     BMI CODE_159FF2               ;$CA9FEA |
     LDA.W #$00B0                  ;$CA9FEC |
-    STA.W $6BE8,X                 ;$CA9FEF |
+    STA.W Obj_YSpeed,X                 ;$CA9FEF |
 
 CODE_159FF2:
     JSL.L CODE_FL_CAA126          ;$CA9FF2 |
@@ -1930,13 +1930,13 @@ CODE_159FF9:
     LDA.W #$0000                  ;$CA9FFB |
     STA.W Obj_VAR1,X              ;$CA9FFE |
     LDA.W #$FFF8                  ;$CAA001 |
-    STA.W $6CDC,X                 ;$CAA004 |
-    LDA.W $6BE8,X                 ;$CAA007 |
+    STA.W Obj_YAcceleration,X                 ;$CAA004 |
+    LDA.W Obj_YSpeed,X                 ;$CAA007 |
     BPL CODE_15A017               ;$CAA00A |
     CMP.W #$FF00                  ;$CAA00C |
     BPL CODE_15A017               ;$CAA00F |
     LDA.W #$FF00                  ;$CAA011 |
-    STA.W $6BE8,X                 ;$CAA014 |
+    STA.W Obj_YSpeed,X                 ;$CAA014 |
 
 CODE_15A017:
     JSL.L CODE_FL_CAA161          ;$CAA017 |
@@ -1948,23 +1948,23 @@ CODE_15A022:
     LDA.W #$2000                  ;$CAA024 |
     STA.W Obj_VAR1,X              ;$CAA027 |
     LDA.W #$0008                  ;$CAA02A |
-    STA.W $6C62,X                 ;$CAA02D |
+    STA.W Obj_XAcceleration,X                 ;$CAA02D |
     LDA.W #$FFF8                  ;$CAA030 |
-    STA.W $6CDC,X                 ;$CAA033 |
-    LDA.W $6B6E,X                 ;$CAA036 |
+    STA.W Obj_YAcceleration,X                 ;$CAA033 |
+    LDA.W Obj_XSpeed,X                 ;$CAA036 |
     BMI CODE_15A046               ;$CAA039 |
     CMP.W #$00B0                  ;$CAA03B |
     BMI CODE_15A046               ;$CAA03E |
     LDA.W #$00B0                  ;$CAA040 |
-    STA.W $6B6E,X                 ;$CAA043 |
+    STA.W Obj_XSpeed,X                 ;$CAA043 |
 
 CODE_15A046:
-    LDA.W $6BE8,X                 ;$CAA046 |
+    LDA.W Obj_YSpeed,X                 ;$CAA046 |
     BPL CODE_15A056               ;$CAA049 |
     CMP.W #$FF50                  ;$CAA04B |
     BPL CODE_15A056               ;$CAA04E |
     LDA.W #$FF50                  ;$CAA050 |
-    STA.W $6BE8,X                 ;$CAA053 |
+    STA.W Obj_YSpeed,X                 ;$CAA053 |
 
 CODE_15A056:
     JSL.L CODE_FL_CAA126          ;$CAA056 |
@@ -1975,22 +1975,22 @@ CODE_15A05D:
     LDA.W #$E000                  ;$CAA05F |
     STA.W Obj_VAR1,X              ;$CAA062 |
     LDA.W #$FFF8                  ;$CAA065 |
-    STA.W $6C62,X                 ;$CAA068 |
-    STA.W $6CDC,X                 ;$CAA06B |
-    LDA.W $6B6E,X                 ;$CAA06E |
+    STA.W Obj_XAcceleration,X                 ;$CAA068 |
+    STA.W Obj_YAcceleration,X                 ;$CAA06B |
+    LDA.W Obj_XSpeed,X                 ;$CAA06E |
     BPL CODE_15A07E               ;$CAA071 |
     CMP.W #$FF50                  ;$CAA073 |
     BPL CODE_15A07E               ;$CAA076 |
     LDA.W #$FF50                  ;$CAA078 |
-    STA.W $6B6E,X                 ;$CAA07B |
+    STA.W Obj_XSpeed,X                 ;$CAA07B |
 
 CODE_15A07E:
-    LDA.W $6BE8,X                 ;$CAA07E |
+    LDA.W Obj_YSpeed,X                 ;$CAA07E |
     BPL CODE_15A08E               ;$CAA081 |
     CMP.W #$FF50                  ;$CAA083 |
     BPL CODE_15A08E               ;$CAA086 |
     LDA.W #$FF50                  ;$CAA088 |
-    STA.W $6BE8,X                 ;$CAA08B |
+    STA.W Obj_YSpeed,X                 ;$CAA08B |
 
 CODE_15A08E:
     JSL.L CODE_FL_CAA126          ;$CAA08E |
@@ -2040,8 +2040,8 @@ CODE_15A0D9:
     LDA.W Obj_XPosition,X         ;$CAA0DD |
     CMP.W #$0170                  ;$CAA0E0 |
     BMI CODE_15A0F0               ;$CAA0E3 |
-    STZ.W $6B6E,X                 ;$CAA0E5 |
-    STZ.W $6C62,X                 ;$CAA0E8 |
+    STZ.W Obj_XSpeed,X                 ;$CAA0E5 |
+    STZ.W Obj_XAcceleration,X                 ;$CAA0E8 |
     LDA.W #$0170                  ;$CAA0EB |
     BRA CODE_15A0FE               ;$CAA0EE |
 
@@ -2049,8 +2049,8 @@ CODE_15A0D9:
 CODE_15A0F0:
     CMP.W #$0010                  ;$CAA0F0 |
     BPL CODE_15A0FE               ;$CAA0F3 |
-    STZ.W $6B6E,X                 ;$CAA0F5 |
-    STZ.W $6C62,X                 ;$CAA0F8 |
+    STZ.W Obj_XSpeed,X                 ;$CAA0F5 |
+    STZ.W Obj_XAcceleration,X                 ;$CAA0F8 |
     LDA.W #$0010                  ;$CAA0FB |
 
 CODE_15A0FE:
@@ -2058,8 +2058,8 @@ CODE_15A0FE:
     LDA.W Obj_YPosition,X         ;$CAA101 |
     CMP.W #$0150                  ;$CAA104 |
     BMI CODE_15A114               ;$CAA107 |
-    STZ.W $6BE8,X                 ;$CAA109 |
-    STZ.W $6CDC,X                 ;$CAA10C |
+    STZ.W Obj_YSpeed,X                 ;$CAA109 |
+    STZ.W Obj_YAcceleration,X                 ;$CAA10C |
     LDA.W #$0150                  ;$CAA10F |
     BRA CODE_15A122               ;$CAA112 |
 
@@ -2067,8 +2067,8 @@ CODE_15A0FE:
 CODE_15A114:
     CMP.W #$0010                  ;$CAA114 |
     BPL CODE_15A122               ;$CAA117 |
-    STZ.W $6BE8,X                 ;$CAA119 |
-    STZ.W $6CDC,X                 ;$CAA11C |
+    STZ.W Obj_YSpeed,X                 ;$CAA119 |
+    STZ.W Obj_YAcceleration,X                 ;$CAA11C |
     LDA.W #$0010                  ;$CAA11F |
 
 CODE_15A122:
@@ -2107,7 +2107,7 @@ CODE_15A159:
     INC A                         ;$CAA15C |
     STA.W $305D                   ;$CAA15D |
     RTL                           ;$CAA160 |
-    LDA.W $6B6E,X                 ;$CAA161 |
+    LDA.W Obj_XSpeed,X                 ;$CAA161 |
     BEQ CODE_15A17D               ;$CAA164 |
     BMI CODE_15A172               ;$CAA166 |
     LDA.W Obj_VAR1,X              ;$CAA168 |
@@ -2121,16 +2121,16 @@ CODE_15A172:
     LDA.W #$0006                  ;$CAA177 |
 
 CODE_15A17A:
-    STA.W $6C62,X                 ;$CAA17A |
+    STA.W Obj_XAcceleration,X                 ;$CAA17A |
 
 CODE_15A17D:
     RTL                           ;$CAA17D |
 
 CODE_15A17E:
-    STZ.W $6B6E,X                 ;$CAA17E |
-    STZ.W $6C62,X                 ;$CAA181 |
+    STZ.W Obj_XSpeed,X                 ;$CAA17E |
+    STZ.W Obj_XAcceleration,X                 ;$CAA181 |
     RTL                           ;$CAA184 |
-    LDA.W $6BE8,X                 ;$CAA185 |
+    LDA.W Obj_YSpeed,X                 ;$CAA185 |
     BEQ CODE_15A1A9               ;$CAA188 |
     BMI CODE_15A19A               ;$CAA18A |
     LDA.W Obj_VAR1,X              ;$CAA18C |
@@ -2148,14 +2148,14 @@ CODE_15A19A:
     LDA.W #$0006                  ;$CAA1A3 |
 
 CODE_15A1A6:
-    STA.W $6CDC,X                 ;$CAA1A6 |
+    STA.W Obj_YAcceleration,X                 ;$CAA1A6 |
 
 CODE_15A1A9:
     RTL                           ;$CAA1A9 |
 
 CODE_15A1AA:
-    STZ.W $6BE8,X                 ;$CAA1AA |
-    STZ.W $6CDC,X                 ;$CAA1AD |
+    STZ.W Obj_YSpeed,X                 ;$CAA1AA |
+    STZ.W Obj_YAcceleration,X                 ;$CAA1AD |
     RTL                           ;$CAA1B0 |
     LDY.B $39                     ;$CAA1B1 |
     LDA.W MWW_Current_Planet      ;$CAA1B3 |
@@ -2537,10 +2537,10 @@ CODE_15A70C:
     STA.W MWW_Current_Planet      ;$CAA70C |
     STZ.W $7A73                   ;$CAA70F |
     LDX.W #$0002                  ;$CAA712 |
-    STZ.W $6B6E,X                 ;$CAA715 |
-    STZ.W $6BE8,X                 ;$CAA718 |
-    STZ.W $6C62,X                 ;$CAA71B |
-    STZ.W $6CDC,X                 ;$CAA71E |
+    STZ.W Obj_XSpeed,X                 ;$CAA715 |
+    STZ.W Obj_YSpeed,X                 ;$CAA718 |
+    STZ.W Obj_XAcceleration,X                 ;$CAA71B |
+    STZ.W Obj_YAcceleration,X                 ;$CAA71E |
     LDA.W #$9EC6                  ;$CAA721 |
     LDY.W #$00CA                  ;$CAA724 |
     JSL.L CODE_FL_008F64          ;$CAA727 |
@@ -2702,10 +2702,10 @@ CODE_15A73B:
     BNE CODE_15AB81               ;$CAAB60 |
     LDX.W #$0002                  ;$CAAB62 |
     STZ.W $7A73                   ;$CAAB65 |
-    STZ.W $6B6E,X                 ;$CAAB68 |
-    STZ.W $6BE8,X                 ;$CAAB6B |
-    STZ.W $6C62,X                 ;$CAAB6E |
-    STZ.W $6CDC,X                 ;$CAAB71 |
+    STZ.W Obj_XSpeed,X                 ;$CAAB68 |
+    STZ.W Obj_YSpeed,X                 ;$CAAB6B |
+    STZ.W Obj_XAcceleration,X                 ;$CAAB6E |
+    STZ.W Obj_YAcceleration,X                 ;$CAAB71 |
     LDA.W #$9EC6                  ;$CAAB74 |
     LDY.W #$00CA                  ;$CAAB77 |
     LDX.W #$0002                  ;$CAAB7A |
@@ -6255,7 +6255,7 @@ CODE_95E39C:
     LDA.W #$F700                  ;$CAE40E |
     STA.W $6B6E,Y                 ;$CAE411 |
     TYX                           ;$CAE414 |
-    STZ.W $6CDC,X                 ;$CAE415 |
+    STZ.W Obj_YAcceleration,X                 ;$CAE415 |
     LDA.W #$0080                  ;$CAE418 |
     STA.W $778E                   ;$CAE41B |
     LDA.W #$0020                  ;$CAE41E |
@@ -6572,7 +6572,7 @@ CODE_95E863:
     JSL.L CODE_FL_00E091          ;$CAE863 |
     BRA CODE_95E863               ;$CAE867 |
     LDX.W Obj_VAR2,Y              ;$CAE869 |
-    LDA.W $6B6E,X                 ;$CAE86C |
+    LDA.W Obj_XSpeed,X                 ;$CAE86C |
     BMI CODE_95E884               ;$CAE86F |
     LDA.W Obj_XPositionMirror,Y   ;$CAE871 |
     BMI CODE_95E884               ;$CAE874 |
@@ -6583,7 +6583,7 @@ CODE_95E863:
     STA.W Obj_XPosition,Y         ;$CAE881 |
 
 CODE_95E884:
-    LDA.W $6BE8,X                 ;$CAE884 |
+    LDA.W Obj_YSpeed,X                 ;$CAE884 |
     BPL CODE_95E89C               ;$CAE887 |
     LDA.W Obj_YPositionMirror,Y   ;$CAE889 |
     BPL CODE_95E89C               ;$CAE88C |
