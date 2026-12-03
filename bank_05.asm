@@ -3047,8 +3047,8 @@ CODE_FL_059701:
 CODE_FL_059708:
     TAX                           ;$059708 |
     CLC                           ;$059709 |
-    ADC.W PlayerScore             ;$05970A |
-    STA.W PlayerScore             ;$05970D |
+    ADC.W CurrentScore             ;$05970A |
+    STA.W CurrentScore             ;$05970D |
     LDA.W #$0000                  ;$059710 |
     ADC.W $7378                   ;$059713 |
     STA.W $7378                   ;$059716 |
@@ -3057,7 +3057,7 @@ CODE_FL_059708:
     RTL                           ;$05971E |
 
 CODE_FL_05971F:
-    LDA.W PlayerScore             ;$05971F |
+    LDA.W CurrentScore             ;$05971F |
     STA.W $7372                   ;$059722 |
     LDA.W $7378                   ;$059725 |
     STA.W $7374                   ;$059728 |

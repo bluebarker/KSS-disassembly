@@ -2645,7 +2645,7 @@ AS_BeginAltInterpreter:
 	LDA.B $41					;$00936A	|
 	JSL.L AS_AltInterpret		;$00936C	|
 	LDA.B $41					;$009370	|
-	CMP.W #$0002				;$009372	|
+	CMP.W #$0002				;$009372	| Check if the last executed instruction was HALT
 	CLC							;$009375	|
 	BNE CODE_FL_009379			;$009376	|
 	SEC							;$009378	|
@@ -8348,13 +8348,13 @@ CODE_FL_00BC69:					;			|
 	LDA CurrentGameState		;$00BC72	|\ 
 	CMP #$0011					;$00BC75	||\ If attempting to switch to game mode 11+, hardlock the game here.
   - BCS -						;$00BC78	||/
-	STA CurrentScriptPointer					;$00BC7A	||\ 
+	STA CurrentScriptPointer	;$00BC7A	||\ 
 	ASL A						;$00BC7D	||| Multiply game mode by 3.
 	CLC							;$00BC7E	|||
-	ADC CurrentScriptPointer					;$00BC7F	||/
+	ADC CurrentScriptPointer	;$00BC7F	||/
 	TAX							;$00BC82	||
 	LDA.l DATA_00BC9D,X			;$00BC83	||
-	STA CurrentScriptPointer					;$00BC87	|| Get pointer to routine to run.
+	STA CurrentScriptPointer	;$00BC87	|| Get pointer to routine to run.
 	LDA.l DATA_00BC9D+2,X		;$00BC8A	||
 	STA $602A					;$00BC8E	|/
 	JSL CODE_FL_00BC98			;$00BC91	| Start the game mode.
@@ -11553,7 +11553,7 @@ CODE_FL_00D8EB:
 	JSL $03A04A					;$00D913	|
 	STZ $7372					;$00D917	|
 	STZ $7374					;$00D91A	|
-	STZ PlayerScore				;$00D91D	|
+	STZ CurrentScore				;$00D91D	|
 	STZ $7378					;$00D920	|
 	LDA #$D92E					;$00D923	|
 	LDX #$0000					;$00D926	|
@@ -14838,12 +14838,12 @@ CODE_FL_00F13D:
 	CMP $7378					;$00F140	|
 	BNE CODE_FL_00F14B			;$00F143	|
 	LDA $7AEB					;$00F145	|
-	CMP PlayerScore				;$00F148	|
+	CMP CurrentScore				;$00F148	|
 CODE_FL_00F14B:					;			|
 	BCS CODE_FL_00F160			;$00F14B	|
 	LDA $7378					;$00F14D	|
 	STA $7AED					;$00F150	|
-	LDA PlayerScore				;$00F153	|
+	LDA CurrentScore				;$00F153	|
 	STA $7AEB					;$00F156	|
 	LDA #$0002					;$00F159	|
 	JSL CODE_FL_00EAB0			;$00F15C	|
@@ -14855,12 +14855,12 @@ CODE_FL_00F161:
 	CMP $7378					;$00F164	|
 	BNE CODE_FL_00F16F			;$00F167	|
 	LDA $7AEF					;$00F169	|
-	CMP PlayerScore				;$00F16C	|
+	CMP CurrentScore				;$00F16C	|
 CODE_FL_00F16F:					;			|
 	BCS CODE_FL_00F184			;$00F16F	|
 	LDA $7378					;$00F171	|
 	STA $7AF1					;$00F174	|
-	LDA PlayerScore				;$00F177	|
+	LDA CurrentScore				;$00F177	|
 	STA $7AEF					;$00F17A	|
 	LDA #$0003					;$00F17D	|
 	JSL CODE_FL_00EAB0			;$00F180	|

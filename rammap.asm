@@ -1720,7 +1720,7 @@ skip $7376-$736A
 ; === $007376 ===
 ; 4 bytes
 ; Current score
-PlayerScore: skip 4
+CurrentScore: skip 4
 
 ; === $00737A ===
 ; 2 bytes
