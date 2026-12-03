@@ -2500,7 +2500,7 @@ CODE_FL_039740:
     LDX.W #$0006                  ;$039745 |
 
 CODE_039748:
-    LDA.W Obj_SlotInUse,X         ;$039748 |
+    LDA.W Obj_ID,X         ;$039748 |
     BMI CODE_039759               ;$03974B |
     AND.W #$4FFF                  ;$03974D |
     CMP.W #$0007                  ;$039750 |
@@ -2515,7 +2515,7 @@ CODE_039759:
     LDX.W #$0040                  ;$039760 |
 
 CODE_039763:
-    LDA.W Obj_SlotInUse,X         ;$039763 |
+    LDA.W Obj_ID,X         ;$039763 |
     BMI CODE_039781               ;$039766 |
     AND.W #$4FFF                  ;$039768 |
     CMP.W #$006D                  ;$03976B |
@@ -2539,7 +2539,7 @@ CODE_03978B:
     LDX.W #$000E                  ;$03978B |
 
 CODE_03978E:
-    LDA.W Obj_SlotInUse,X         ;$03978E |
+    LDA.W Obj_ID,X         ;$03978E |
     BMI CODE_03979F               ;$039791 |
     AND.W #$4FFF                  ;$039793 |
     CMP.W #$0007                  ;$039796 |
@@ -2554,7 +2554,7 @@ CODE_03979F:
     LDX.W #$0040                  ;$0397A6 |
 
 CODE_0397A9:
-    LDA.W Obj_SlotInUse,X         ;$0397A9 |
+    LDA.W Obj_ID,X         ;$0397A9 |
     BMI CODE_0397C7               ;$0397AC |
     AND.W #$4FFF                  ;$0397AE |
     CMP.W #$006D                  ;$0397B1 |
@@ -2581,7 +2581,7 @@ CODE_FL_0397D1:
     LDX.W #$0006                  ;$0397D8 |
 
 CODE_0397DB:
-    LDA.W Obj_SlotInUse,X         ;$0397DB |
+    LDA.W Obj_ID,X         ;$0397DB |
     BMI CODE_0397EC               ;$0397DE |
     AND.W #$4FFF                  ;$0397E0 |
     CMP.W #$0006                  ;$0397E3 |
@@ -2600,7 +2600,7 @@ CODE_0397F6:
     LDX.W #$000E                  ;$0397F6 |
 
 CODE_0397F9:
-    LDA.W Obj_SlotInUse,X         ;$0397F9 |
+    LDA.W Obj_ID,X         ;$0397F9 |
     BMI CODE_03980A               ;$0397FC |
     AND.W #$4FFF                  ;$0397FE |
     CMP.W #$0006                  ;$039801 |
@@ -4688,7 +4688,7 @@ CODE_FL_03A8F0:
     LDA.B $39                     ;$03A8F2 |
     EOR.W #$0006                  ;$03A8F4 |
     TAX                           ;$03A8F7 |
-    LDA.W Obj_SlotInUse,X         ;$03A8F8 |
+    LDA.W Obj_ID,X         ;$03A8F8 |
     BPL CODE_03A900               ;$03A8FB |
     STZ.W $7563                   ;$03A8FD |
 
@@ -9494,7 +9494,7 @@ CODE_FL_03CBFF:
     LDX.W #$0018                  ;$03CC07 |
 
 CODE_03CC0A:
-    LDY.W Obj_SlotInUse,X         ;$03CC0A |
+    LDY.W Obj_ID,X         ;$03CC0A |
     BMI CODE_03CC2A               ;$03CC0D |
     BIT.W $3517,X                 ;$03CC0F |
     BEQ CODE_03CC2A               ;$03CC12 |
@@ -15011,7 +15011,7 @@ CODE_FL_03F731:
     LDA.B $39                     ;$03F733 |
     EOR.W #$0006                  ;$03F735 |
     TAX                           ;$03F738 |
-    LDA.W Obj_SlotInUse,X         ;$03F739 |
+    LDA.W Obj_ID,X         ;$03F739 |
     BPL CODE_03F763               ;$03F73C |
     LDA.W $368E,X                 ;$03F73E |
     AND.W #$C0C0                  ;$03F741 |
@@ -15155,11 +15155,11 @@ CODE_FL_03F834:
     TAX                           ;$03F84D |
     DEX                           ;$03F84E |
     DEX                           ;$03F84F |
-    LDA.W Obj_SlotInUse,X         ;$03F850 |
+    LDA.W Obj_ID,X         ;$03F850 |
     BPL CODE_03F876               ;$03F853 |
     DEX                           ;$03F855 |
     DEX                           ;$03F856 |
-    LDA.W Obj_SlotInUse,X         ;$03F857 |
+    LDA.W Obj_ID,X         ;$03F857 |
     BPL CODE_03F876               ;$03F85A |
     LDA.W #$0000                  ;$03F85C |
     STA.W $76D1                   ;$03F85F |

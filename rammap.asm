@@ -1421,9 +1421,9 @@ ObjVar4_Temp: skip 2
 
 ; === $00600A ===
 ; 2 bytes
-; After twice multiplying by two, is used as an offset for AS_Script_Pointers (default script for object) 
-; Written to Obj_SlotInUse, activating the object slot
-skip 2
+; The index of the default script in AS_Script_Pointers
+; Written to Obj_ID, activating the object slot
+ObjID_Temp: skip 2
 
 ; === $00600C - $00600E ===
 ; 2 bytes each
@@ -1519,7 +1519,7 @@ skip 2
 ; Index for the object's default script in AS_Script_Pointers
 ; Also determines if an object slot is in use (FFFF means it's free)
 ; Part of the object variable pointer table at $008D6F
-Obj_SlotInUse: skip !Max_Obj_Count*2
+Obj_ID: skip !Max_Obj_Count*2
 ; 62B6  ?
 skip 2
 ; 62B8  ?
@@ -1664,6 +1664,10 @@ Obj_YAcceleration: skip !Max_Obj_Count*2
 ; === $006D56 - $0071A0 ===
 ; All object variable tables
 ; == $006D56 ==
+; Object ID and Object Parameter. High byte is parameter, low byte is ID.
+; The Object ID is the index of the group the object is in
+; The Object Parameter is the "type of object"
+;  (i.e. what movement an enemy should take, what ability is a Copy Essence, etc.)
 Obj_VAR0: skip !Max_Obj_Count*2
 ; == $006DD0 ==
 ; Used exclusively for determining facing direction of all objects.
@@ -1909,32 +1913,32 @@ AbilityTable: skip 2
 Kirby_Ability: skip 2
 Helper_Ability: skip 2
 ; Valid abilities:
-!ABILITY_NORMAL   = 00
-!ABILITY_CUTTER   = 01
-!ABILITY_BEAM     = 02
-!ABILITY_YOYO     = 03
-!ABILITY_NINJA    = 04
-!ABILITY_WING     = 05
-!ABILITY_FIGHTER  = 06
-!ABILITY_JET      = 07
-!ABILITY_SWORD    = 08
-!ABILITY_FIRE     = 09
-!ABILITY_STONE    = 0A
-!ABILITY_BOMB     = 0B
-!ABILITY_PLASMA   = 0C
-!ABILITY_WHEEL    = 0D
-!ABILITY_ICE      = 0E
-!ABILITY_MIRROR   = 0F
-!ABILITY_COPY     = 10
-!ABILITY_SUPLEX   = 11
-!ABILITY_HAMMER   = 12
-!ABILITY_PARASOL  = 13
+!Ability_Normal   = $00
+!Ability_Cutter   = $01
+!Ability_Beam     = $02
+!Ability_Yoyo     = $03
+!Ability_Ninja    = $04
+!Ability_Wing     = $05
+!Ability_Fighter  = $06
+!Ability_Jet      = $07
+!Ability_Sword    = $08
+!Ability_Fire     = $09
+!Ability_Stone    = $0A
+!Ability_Bomb     = $0B
+!Ability_Plasma   = $0C
+!Ability_Wheel    = $0D
+!Ability_Ice      = $0E
+!Ability_Mirror   = $0F
+!Ability_Copy     = $10
+!Ability_Suplex   = $11
+!Ability_Hammer   = $12
+!Ability_Parasol  = $13
 ; Kirby only:
-!ABILITY_MIKE     = 14
-!ABILITY_SLEEP    = 15
-!ABILITY_PAINT    = 16
-!ABILITY_COOK     = 17
-!ABILITY_CRASH    = 18
+!Ability_Mike     = $14
+!Ability_Sleep    = $15
+!Ability_Paint    = $16
+!Ability_Cook     = $17
+!Ability_Crash    = $18
 
 ; Unidentified
 skip $7569-$74A3
