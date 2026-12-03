@@ -319,16 +319,50 @@ Enemies[255] = { "sprite end judgement", 0xFF }
 ObjCategories = {}
 ObjCategories[1] = { "inactive", 0xFFFF }
 ObjCategories[2] = { "kirby", 0x01 }
-ObjCategories[3] = { "kirby projectile", 0x05 }
-ObjCategories[4] = { "enemy", 0x09, Enemies }
-ObjCategories[5] = { "enemy projectile", 0x0B, EnemyProjectiles }
-ObjCategories[6] = { "warp star", 0x0D }
-ObjCategories[7] = { "selector", 0x11 }
-ObjCategories[8] = { "menu?", 0x00 }
+ObjCategories[3] = { "helper", 0x02 }
+ObjCategories[4] = { "helper spawn", 0x03 }
+ObjCategories[5] = { "kirby projectile", 0x05 }
+ObjCategories[6] = { "enemy", 0x09, Enemies }
+ObjCategories[7] = { "enemy projectile", 0x0B, EnemyProjectiles }
+ObjCategories[8] = { "warp star", 0x0D }
+ObjCategories[9] = { "selector", 0x11 }
+ObjCategories[10] = { "menu?", 0x00 }
 
 function printInfo()
-	
-	if emu.isKeyPressed(",") then
+
+	TempActive = 0xFFFF
+
+	if emu.isKeyPressed("Page Up") then
+		if Keypress == 0 and Obj_Slot > 0x00 then
+			while TempActive == 0xFFFF and Obj_Slot > 0x00 do
+				Obj_Slot = Obj_Slot - 0x01
+				TempActive = emu.read16( 0x00623C + (Obj_Slot*0x02), Memory )
+				if TempActive ~= 0xFFFF then
+					break
+				end
+			end
+		end
+		Keypress = Keypress + .1
+		if Keypress >= Keytarget then
+			Keypress = 0
+			Keytarget = Keytarget - (Keytarget/10) 
+		end		
+	elseif emu.isKeyPressed("Page Down") then
+		if Keypress == 0 and Obj_Slot < 0x3C then
+			while TempActive == 0xFFFF and Obj_Slot < 0x3C do
+				Obj_Slot = Obj_Slot + 0x01
+				TempActive = emu.read16( 0x00623C + (Obj_Slot*0x02), Memory )
+				if TempActive ~= 0xFFFF then
+					break
+				end			
+			end
+		end
+		Keypress = Keypress + .1
+		if Keypress >= Keytarget then
+			Keypress = 0
+			Keytarget = Keytarget - (Keytarget/10) 
+		end		
+	elseif emu.isKeyPressed(",") then
 		if Keypress == 0 and Obj_Slot > 0x00 then
 			Obj_Slot = Obj_Slot - 0x01
 		end
