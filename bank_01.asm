@@ -2119,7 +2119,7 @@ CODE_819131:
 	BNE CODE_819143               ;$019136	|
 	SEP #$20                      ;$019138	|
 	LDA.B [$18],Y                 ;$01913A	|
-	CMP.W $00AA                   ;$01913C	|
+	CMP.W CurrentLoadedMusic      ;$01913C	|
 	REP #$20                      ;$01913F	|
 	BEQ CODE_819145               ;$019141	|
 
