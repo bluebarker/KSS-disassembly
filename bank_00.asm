@@ -165,10 +165,10 @@ CODE_0080AC:
 	STA Screen_Brightness		;$008160	|
 	STA Screen_Brightness_Mirror;$008163	|
 	LDA #$FF					;$008166	|
-	STA HDMA_Mask					;$008168	|
+	STA HDMA_Mask				;$008168	|
 	REP #$20					;$00816B	|
   .waitForSA1					;			|
-	LDA $3000					;$00816D	|\ Wait for the SA-1 chip to boot up.
+	LDA IdentifySA1				;$00816D	|\ Wait for the SA-1 chip to boot up.
 	BPL .waitForSA1				;$008170	|/
 	JSL StartSPC700				;$008172	| Start the SPC700 chip.
 	SEP #$20					;$008176	|
@@ -178,23 +178,22 @@ CODE_0080AC:
 	STA HW_NMITIMEN				;$008180	|
 	REP #$20					;$008183	|
 	CLI							;$008185	|
-	DEC $300A					;$008186	|] Signal the SA-1 chip to resume.
-	JMP $000E					;$008189	| Wait for a command from the SA-1 chip (see the below routine).
-
+	DEC Execute_on_SNES+2		;$008186	|] Signal the SA-1 chip to resume.
+	JMP RAM_CommandWaitLoop		;$008189	| Wait for a command from the SA-1 chip (see the below routine).
 
 SNES_WaitForCommand:
 base RAM_CommandWaitLoop
 	; Wait routine for commands from the SA-1 chip. Written into RAM at $7E000E.
-	STZ $300E					;$00818C	|\ 
+	STZ Execute_on_SA1+2		;$00818C	|\ 
 	LDA #$000F					;$008189	||
   .waitForMessage:				;			||
-	BIT $2300					;$008192	|| Wait for a request from the SA-1 chip.
+	BIT HW_SFR					;$008192	|| Wait for a request from the SA-1 chip.
 	BEQ .waitForMessage			;$008195	||
-	BIT $300E					;$008197	||
+	BIT Execute_on_SA1+2		;$008197	||
 	BPL .waitForMessage			;$00819A	|/
 	PHK							;$00819C	|\ 
 	PEA $000D					;$00819D	|| Jump to the routine specified by $300C.
-	JMP [$300C]					;$0081A0	|/
+	JMP [Execute_on_SA1]		;$0081A0	|/
 base off
 
 SNES_WaitForResponse:
@@ -202,9 +201,9 @@ base RAM_ResponseWaitLoop
 	; Wait routine for a response from the SA-1 chip. Written into RAM at $7E0026.
 	LDA #$000F					;$0081A3	|\ 
   .waitForMessage				;			||
-	BIT $2300					;$0081A6	|| Wait for a response from the SA-1 chip.
+	BIT HW_SFR					;$0081A6	|| Wait for a response from the SA-1 chip.
 	BEQ .waitForMessage			;$0081A9	||  Then return to the routine that called it.
-	BIT $300A					;$0081AB	||
+	BIT Execute_on_SNES+2		;$0081AB	||
 	BMI .waitForMessage			;$0081AE	|/
 	RTL							;$0081B0	|
 base off
@@ -231,9 +230,9 @@ NMI_SNES:						;-----------| SNES NMI routine.
 	LDA #$81					;$0081CF	|\ Enable NMI/joypad read, but disable IRQ.
 	STA HW_NMITIMEN				;$0081D1	|/
 	REP #$20					;$0081D4	|
-	STZ $15						;$0081D6	|\ 
-	STZ $17						;$0081D8	|| Clear the VRAM DMA queue/buffer sizes.
-	STZ $1F						;$0081DA	|/
+	STZ.B VRAM_Buffer_StartIndex ;$0081D6	|\ 
+	STZ.B VRAM_Buffer_EndIndex	;$0081D8	|| Clear the VRAM DMA queue/buffer sizes.
+	STZ.B VRAM_DMA_Queue_Length	;$0081DA	|/
 	JMP .ForceBlank				;$0081DC	|
 
   .notForceBlank				;-----------| Not in force blank.
@@ -250,7 +249,7 @@ NMI_SNES:						;-----------| SNES NMI routine.
 	STA HW_DMAREG				;$0081F8	|||  (0x220 bytes from $30A4 -> $2104)
 	LDX #$0220					;$0081FB	|||
 	STX HW_DMACNT				;$0081FE	|||
-	LDX #$30A4					;$008201	|||
+	LDX #OAM_Table				;$008201	|||
 	STX HW_DMAADDR				;$008204	|||
 	LDA #$01					;$008207	|||
 	STA HW_MDMAEN				;$008209	|//
@@ -260,7 +259,7 @@ NMI_SNES:						;-----------| SNES NMI routine.
 	STZ HW_DMAPARAM				;$008211	|| Set up the base for a DMA to CGRAM ($2122).
 	LDA #$22					;$008214	||
 	STA HW_DMAREG				;$008216	|/
-	LDA $32DC					;$008219	|\ Branch if set to upload a special palette.
+	LDA UseAltPalette			;$008219	|\ Branch if set to upload a special palette.
 	BPL .altPalette				;$00821C	|/
 	LDX $9F						;$00821E	|\ Skip the CGRAM DMA completely if $9F is zero?
 	BEQ .noCgramDMA				;$008220	|/
@@ -276,7 +275,7 @@ NMI_SNES:						;-----------| SNES NMI routine.
 	
   .altPalette:					;-----------| Using one of the alternative palettes.
 	ASL A						;$008239	|\ 
-	ADC $32DC					;$00823A	|| Multiply index by 3.
+	ADC UseAltPalette			;$00823A	|| Multiply index by 3.
 	TAX							;$00823D	|/
 	LDY #$0500					;$00823E	|\\ 
 	STY HW_DMAADDR				;$008241	|||
@@ -326,7 +325,7 @@ NMI_SNES:						;-----------| SNES NMI routine.
 	STA HW_DMAPARAM				;$0082AF	|||
 	LDA #$00					;$0082B2	||| If there's an HDMA active on channel 0,
 	STA HW_DMAREG				;$0082B4	|||  set it to an indirect HDMA on channel 0
-	LDY #$841C					;$0082B7	|||  to HW_INIDISP (screen brightness) from $00841C.
+	LDY #Brightness_HDMA		;$0082B7	|||  to HW_INIDISP (screen brightness) from $00841C.
 	STY HW_DMAADDR				;$0082BA	|||
 	LDA #$00					;$0082BD	|||
 	STA $4304					;$0082BF	|||
@@ -335,70 +334,70 @@ NMI_SNES:						;-----------| SNES NMI routine.
 	TXA							;$0082C5	||
 	STA HW_HDMAEN				;$0082C6	|/
 	REP #$20					;$0082C9	|
-	LDA $5F						;$0082CB	|\ Screen brightness
-	STA HW_INIDISP				;$0082CD	|/  Sprite tile sizes, sprite GFX VRAM location
-	LDA $61						;$0082D0	|\ BG mode and character size
-	STA HW_BGMODE				;$0082D2	|/  Mosaic size
-	LDA $63						;$0082D5	|\\ BG1 tilemap VRAM address and size
-	STA HW_BG1SC				;$0082D7	||/ BG2 tilemap VRAM address and size
-	LDA $65						;$0082DA	||\ BG3 tilemap VRAM address and size
-	STA HW_BG3SC				;$0082DC	|// BG4 tilemap VRAM address and size
-	LDA $67						;$0082DF	|\ BG1/2 GFX VRAM address
-	STA HW_BG12NBA				;$0082E1	|/  BG3/4 GFX VRAM address
-	LDA $69						;$0082E4	|\ BG1/2 mask settings
-	STA HW_W12SEL				;$0082E6	|/  BG3/4 mask settings
-	LDA $6C						;$0082E9	|\ Window 1 left position
-	STA HW_WH0					;$0082EB	||  Window 1 right position
-	LDA $6E						;$0082EE	|| Window 2 left position
-	STA HW_WH2					;$0082F0	|/  Window 2 right position
-	LDA $70						;$0082F3	|\ Window mask logic (BGs)
-	STA HW_WBGLOG				;$0082F5	|/  Window mask logic (objects/color)
-	LDA $72						;$0082F8	|\ Main screen designation
-	STA HW_TM					;$0082FA	|/  Sub screen designation
-	LDA $74						;$0082FD	|\ Window designation for main screen
-	STA HW_TMW					;$0082FF	|/  Window designation for sub screen
-	LDA $76						;$008302	|\ Color addition select
-	STA HW_CGSWSEL				;$008304	|/  Color math designation
+	LDA.B $5F					;$0082CB	|\ Screen brightness
+	STA.W HW_INIDISP			;$0082CD	|/  Sprite tile sizes, sprite GFX VRAM location
+	LDA.B Background_Mode		;$0082D0	|\ BG mode and character size
+	STA.W HW_BGMODE				;$0082D2	|/  Mosaic size
+	LDA.B Layer_1_TilemapVramAddrSize	;$0082D5	|\\ BG1 tilemap VRAM address and size
+	STA.W HW_BG1SC				;$0082D7	||/ BG2 tilemap VRAM address and size
+	LDA.B Layer_3_TilemapVramAddrSize	;$0082DA	||\ BG3 tilemap VRAM address and size
+	STA.W HW_BG3SC				;$0082DC	|// BG4 tilemap VRAM address and size
+	LDA.B Layer12_Base_VramAddr	;$0082DF	|\ BG1/2 GFX VRAM address
+	STA.W HW_BG12NBA			;$0082E1	|/  BG3/4 GFX VRAM address
+	LDA.B Layer12_WindowMask	;$0082E4	|\ BG1/2 mask settings
+	STA.W HW_W12SEL				;$0082E6	|/  BG3/4 mask settings
+	LDA.B Window1_LeftPos		;$0082E9	|\ Window 1 left position
+	STA.W HW_WH0				;$0082EB	||  Window 1 right position
+	LDA.B Window2_LeftPos		;$0082EE	|| Window 2 left position
+	STA.W HW_WH2				;$0082F0	|/  Window 2 right position
+	LDA.B Layer_WindowMaskLogic	;$0082F3	|\ Window mask logic (BGs)
+	STA.W HW_WBGLOG				;$0082F5	|/  Window mask logic (objects/color)
+	LDA.B MainScreenDesignation	;$0082F8	|\ Main screen designation
+	STA.W HW_TM					;$0082FA	|/  Sub screen designation
+	LDA.B MainScreenWindowMaskDesignation	;$0082FD	|\ Window designation for main screen
+	STA.W HW_TMW				;$0082FF	|/  Window designation for sub screen
+	LDA.B ColorAddition_Settings ;$008302	|\ Color addition select
+	STA.W HW_CGSWSEL			;$008304	|/  Color math designation
 	SEP #$20					;$008307	|
-	LDA $72						;$008309	|\ Mirror the main screen designation.
-	STA $A3						;$00830B	|/
-	LDA $78						;$00830D	|\ 
-	STA HW_COLDATA				;$00830F	||
-	LDA $79						;$008312	|| Fixed background color
-	STA HW_COLDATA				;$008314	||
-	LDA $7A						;$008317	||
-	STA HW_COLDATA				;$008319	|/
-	LDA $91						;$00831C	|\ Interrupt enable 
-	STA HW_NMITIMEN				;$00831E	|/
-	LDA $6B						;$008321	|\ Obj/color mask settings
-	STA HW_WOBJSEL				;$008323	|/
-	LDA $7B						;$008326	|\ Mode 7 settings
-	STA HW_M7SEL				;$008328	|/
-	LDA $8B						;$00832B	|\ 
-	STA HW_M7X					;$00832D	|| Mode 7 center X
-	LDA $8C						;$008330	||
-	STA HW_M7X					;$008332	|/
-	LDA $8D						;$008335	|\ 
-	STA HW_M7Y					;$008337	|| Mode 7 center Y
-	LDA $8E						;$00833A	||
-	STA HW_M7Y					;$00833C	|/
-	LDA $83						;$00833F	|\ 
-	STA HW_M7A					;$008341	|| Mode 7 matrix A
-	LDA $84						;$008344	||
-	STA HW_M7A					;$008346	|/
-	LDA $85						;$008349	|\ 
-	STA HW_M7B					;$00834B	|| Mode 7 matrix B
-	LDA $86						;$00834E	||
-	STA HW_M7B					;$008350	|/
-	LDA $87						;$008353	|\ 
-	STA HW_M7C					;$008355	|| Mode 7 matrix C
-	LDA $88						;$008358	||
-	STA HW_M7C					;$00835A	|/
-	LDA $89						;$00835D	|\ 
-	STA HW_M7D					;$00835F	|| Mode 7 matrix D
-	LDA $8A						;$008362	||
-	STA HW_M7D					;$008364	|/
-	LDX $32DE					;$008367	|\ 
+	LDA.B MainScreenDesignation	;$008309	|\ Mirror the main screen designation.
+	STA.B MainScreenDesignation_Mirror	;$00830B	|/
+	LDA.B Background_Color		;$00830D	|\ 
+	STA.W HW_COLDATA			;$00830F	||
+	LDA.B Background_Color+1	;$008312	|| Fixed background color
+	STA.W HW_COLDATA			;$008314	||
+	LDA.B Background_Color+2	;$008317	||
+	STA.W HW_COLDATA			;$008319	|/
+	LDA.B InterruptEnableFlags	;$00831C	|\ Interrupt enable 
+	STA.W HW_NMITIMEN			;$00831E	|/
+	LDA.B Object_Color_WindowMask ;$008321	|\ Obj/color mask settings
+	STA.W HW_WOBJSEL			;$008323	|/
+	LDA.B Mode7_Settings		;$008326	|\ Mode 7 settings
+	STA.W HW_M7SEL				;$008328	|/
+	LDA.B Mode7_CenterX			;$00832B	|\ 
+	STA.W HW_M7X				;$00832D	|| Mode 7 center X
+	LDA.B Mode7_CenterX+1		;$008330	||
+	STA.W HW_M7X				;$008332	|/
+	LDA.B Mode7_CenterY			;$008335	|\ 
+	STA.W HW_M7Y				;$008337	|| Mode 7 center Y
+	LDA.B Mode7_CenterY+1		;$00833A	||
+	STA.W HW_M7Y				;$00833C	|/
+	LDA.B Mode7_MatrixA			;$00833F	|\ 
+	STA.W HW_M7A				;$008341	|| Mode 7 matrix A
+	LDA.B Mode7_MatrixA+1		;$008344	||
+	STA.W HW_M7A				;$008346	|/
+	LDA.B Mode7_MatrixB			;$008349	|\ 
+	STA.W HW_M7B				;$00834B	|| Mode 7 matrix B
+	LDA.B Mode7_MatrixB+1		;$00834E	||
+	STA.W HW_M7B				;$008350	|/
+	LDA.B Mode7_MatrixC			;$008353	|\ 
+	STA.W HW_M7C				;$008355	|| Mode 7 matrix C
+	LDA.B Mode7_MatrixC+1		;$008358	||
+	STA.W HW_M7C				;$00835A	|/
+	LDA.B Mode7_MatrixD			;$00835D	|\ 
+	STA.W HW_M7D				;$00835F	|| Mode 7 matrix D
+	LDA.B Mode7_MatrixD+1		;$008362	||
+	STA.W HW_M7D				;$008364	|/
+	LDX.W HDMA_Source_Index		;$008367	|\ 
 	BMI .noHDMA					;$00836A	||
 	LDA.w DATA_0083E6,X			;$00836C	||
 	STA $4372					;$00836F	|| If set to do so,
@@ -409,50 +408,50 @@ NMI_SNES:						;-----------| SNES NMI routine.
 	STA $4377					;$00837E	|/
   .noHDMA						;			|
 	SEP #$20					;$008381	|
-	LDA $4F						;$008383	|\ 
-	STA HW_BG1HOFS					;$008385	|| BG1 X position
-	LDA $50						;$008388	||
-	STA HW_BG1HOFS					;$00838A	|/
-	LDA $55						;$00838D	|\ 
-	STA HW_BG1VOFS					;$00838F	|| BG1 Y position
-	LDA $56						;$008382	||
-	STA HW_BG1VOFS					;$008384	|/
-	LDA $51						;$008387	|\ 
-	STA HW_BG2HOFS					;$008399	|| BG2 X position
-	LDA $52						;$00839C	||
-	STA HW_BG2HOFS					;$00839E	|/
-	LDA $57						;$0083A1	|\ 
-	STA HW_BG2VOFS					;$0083A3	|| BG2 Y position
-	LDA $58						;$0083A6	||
-	STA HW_BG2VOFS					;$0083A8	|/
-	LDA $53						;$0083AB	|\ 
-	STA HW_BG3HOFS					;$0083AD	|| BG3 X position
-	LDA $54						;$0083B0	||
-	STA HW_BG3HOFS					;$0083B2	|/
-	LDA $59						;$0083B5	|\ 
-	STA HW_BG3VOFS					;$0083B7	|| BG3 Y position
-	LDA $5A						;$0083BA	||
-	STA HW_BG3VOFS					;$0083BC	|/
+	LDA.B Layer_1_X				;$008383	|\ 
+	STA.W HW_BG1HOFS			;$008385	|| BG1 X position
+	LDA.B Layer_1_X+1			;$008388	||
+	STA.W HW_BG1HOFS			;$00838A	|/
+	LDA.B Layer_1_Y				;$00838D	|\ 
+	STA.W HW_BG1VOFS			;$00838F	|| BG1 Y position
+	LDA.B Layer_1_Y+1			;$008382	||
+	STA.W HW_BG1VOFS			;$008384	|/
+	LDA.B Layer_2_X				;$008387	|\ 
+	STA.W HW_BG2HOFS			;$008399	|| BG2 X position
+	LDA.B Layer_2_X+1			;$00839C	||
+	STA.W HW_BG2HOFS			;$00839E	|/
+	LDA.B Layer_2_Y				;$0083A1	|\ 
+	STA.W HW_BG2VOFS			;$0083A3	|| BG2 Y position
+	LDA.B Layer_2_Y+1			;$0083A6	||
+	STA.W HW_BG2VOFS			;$0083A8	|/
+	LDA.B Layer_3_X				;$0083AB	|\ 
+	STA.W HW_BG3HOFS			;$0083AD	|| BG3 X position
+	LDA.B Layer_3_X+1			;$0083B0	||
+	STA.W HW_BG3HOFS			;$0083B2	|/
+	LDA.B Layer_3_Y				;$0083B5	|\ 
+	STA.W HW_BG3VOFS			;$0083B7	|| BG3 Y position
+	LDA.B Layer_3_Y+1			;$0083BA	||
+	STA.W HW_BG3VOFS			;$0083BC	|/
 	REP #$20					;$0083BF	|
   .ForceBlank:					;-----------| If in force blank, that joins back here.
 	SEP #$10					;$0083C1	|
-	LDX #$FF					;$0083C3	|
-	DEC $33D1					;$0083C5	|\ 
+	LDX.B #$FF					;$0083C3	|
+	DEC.W InternalTimerA		;$0083C5	|\ 
 	BNE .noUnderflowA			;$0083C8	|| Handle timer 1.
-	STX $33CE					;$0083CA	|/
+	STX.W InternalTimerA_Underflow ;$0083CA	|/
   .noUnderflowA:				;			|
-	DEC $33D3					;$0083CD	|\ 
+	DEC.W InternalTimerB		;$0083CD	|\ 
 	BNE .noUnderflowB			;$0083D0	|| Handle timer 2.
-	STX $33CF					;$0083D2	|/
+	STX.W InternalTimerB_Underflow ;$0083D2	|/
   .noUnderflowB:				;			|
-	DEC $33D5					;$0083D5	|\ 
+	DEC.W InternalTimerC		;$0083D5	|\ 
 	BNE .noUnderflowC			;$0083D8	|| Handle timer 3.
-	STX $33D0					;$0083DA	|/
+	STX.W InternalTimerC_Underflow ;$0083DA	|/
   .noUnderflowC:				;			|
 	REP #$10					;$0083DD	|
-	LDA $99						;$0083DF	| 
+	LDA.B $99					;$0083DF	| 
 	BPL CODE_FL_00842C			;$0083E1	|
-	JMP [$3097]					;$0083E3	|
+	JMP.W [$3097]				;$0083E3	|
 	
 DATA_0083E6:					;$0083E6	| Table containing two interleaved HDMA source addresses. Needs to be researched more.
 	db $70,$F0,$71,$74,$7F,$7F				;  These equate to $7F7170 and $7F74F0 correspondingly.
