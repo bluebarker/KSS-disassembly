@@ -1934,14 +1934,14 @@ DATA8_07D5AD:
     LDX.W #$0000                  ;$07D5E2 |
     LDY.W #$3C00                  ;$07D5E5 |
     LDA.W Current_SubGame         ;$07D5E8 |
-    CMP.W !SubGame_GCO            ;$07D5EB |
+    CMP.W #!SubGame_GCO           ;$07D5EB |
     BNE CODE_87D5F8               ;$07D5EE |
     LDX.W #$0000                  ;$07D5F0 |
     LDY.W #$4000                  ;$07D5F3 |
     BRA CODE_87D603               ;$07D5F6 |
 
 CODE_87D5F8:
-    CMP.W !SubGame_MWW            ;$07D5F8 |
+    CMP.W #!SubGame_MWW           ;$07D5F8 |
     BNE CODE_87D603               ;$07D5FB |
     LDX.W #$0000                  ;$07D5FD |
     LDY.W #$4800                  ;$07D600 |
@@ -2004,14 +2004,14 @@ CODE_87D63F:
     LDA.W $7A89                   ;$07D697 |
     BNE CODE_87D6A5               ;$07D69A |
     LDA.W #$0000                  ;$07D69C |
-    JSL.L PlayMusic          ;$07D69F |
+    JSL.L PlayMusic               ;$07D69F |
     LDY.B $39                     ;$07D6A3 |
 
 CODE_87D6A5:
     LDA.W Current_SubGame         ;$07D6A5 |
-    CMP.W !SubGame_GCO            ;$07D6A8 |
+    CMP.W #!SubGame_GCO           ;$07D6A8 |
     BEQ CODE_87D6B5               ;$07D6AB |
-    CMP.W !SubGame_MWW            ;$07D6AD |
+    CMP.W #!SubGame_MWW           ;$07D6AD |
     BEQ CODE_87D6B5               ;$07D6B0 |
     STZ.W $7A89                   ;$07D6B2 |
 
@@ -2021,7 +2021,7 @@ CODE_87D6B5:
     STZ.W $7B27                   ;$07D6BF |
     STZ.W $7A31                   ;$07D6C2 |
     LDA.W Current_SubGame         ;$07D6C5 |
-    CMP.W !SubGame_SoundTest  ;$07D6C8 |
+    CMP.W #!SubGame_SoundTest     ;$07D6C8 |
 
 CODE_87D6CB:
     BCS CODE_87D6CB               ;$07D6CB |
@@ -2728,7 +2728,7 @@ CODE_87DE4D:
     LDA.W Obj_VAR3,Y              ;$07DE4D |
     BEQ CODE_87DE6D               ;$07DE50 |
     LDA.W Current_SubGame         ;$07DE52 |
-    CMP.W !SubGame_GCO            ;$07DE55 |
+    CMP.W #!SubGame_GCO           ;$07DE55 |
     BNE CODE_87DE6C               ;$07DE58 |
     LDA.W P1_Frame                ;$07DE5A |
     AND.W #$C0C0                  ;$07DE5D |
@@ -2791,7 +2791,7 @@ CODE_87DEC5:
     DEC.W $7B29                   ;$07DEC5 |
     BNE CODE_87DED8               ;$07DEC8 |
     LDA.W Current_SubGame         ;$07DECA |
-    CMP.W !SubGame_Arena          ;$07DECD |
+    CMP.W #!SubGame_Arena         ;$07DECD |
     BEQ CODE_87DED8               ;$07DED0 |
     LDA.W #$FFFF                  ;$07DED2 |
     STA.W ReloadRoom              ;$07DED5 |
@@ -2815,7 +2815,7 @@ CODE_87DEE0:
 
 CODE_87DEE7:
     LDA.W Current_SubGame         ;$07DEE7 |
-    CMP.W !SubGame_SoundTest  ;$07DEEA |
+    CMP.W #!SubGame_SoundTest     ;$07DEEA |
 
 CODE_87DEED:
     BCS CODE_87DEED               ;$07DEED |
@@ -3023,7 +3023,7 @@ CODE_07E098:
     JSR.W CODE_FN_07E235          ;$07E098 |
     LDY.B $39                     ;$07E09B |
     LDA.W Current_SubGame         ;$07E09D |
-    CMP.W !SubGame_SoundTest  ;$07E0A0 |
+    CMP.W #!SubGame_SoundTest     ;$07E0A0 |
 
 CODE_87E0A3:
     BCS CODE_87E0A3               ;$07E0A3 |
@@ -3387,7 +3387,7 @@ CODE_07E383:
     LDA.W #$A8BA                  ;$07E393 |
     STA.W Obj_TickLoopCallback,Y  ;$07E396 |
     LDA.W Current_SubGame         ;$07E399 |
-    CMP.W !SubGame_SoundTest  ;$07E39C |
+    CMP.W #!SubGame_SoundTest     ;$07E39C |
 
 CODE_87E39F:
     BCS CODE_87E39F               ;$07E39F |
@@ -3444,7 +3444,7 @@ CODE_07E403:
 
 CODE_07E407:
     LDA.W Current_SubGame         ;$07E407 |
-    CMP.W !SubGame_SoundTest  ;$07E40A |
+    CMP.W #!SubGame_SoundTest     ;$07E40A |
 
 CODE_87E40D:
     BCS CODE_87E40D               ;$07E40D |
@@ -3722,7 +3722,7 @@ CODE_FL_07E6A3:
     ASL A                         ;$07E6A6 |
     STA.B IdentifySNES            ;$07E6A7 |
     LDA.W Current_SubGame         ;$07E6A9 |
-    CMP.W !SubGame_SoundTest  ;$07E6AC |
+    CMP.W #!SubGame_SoundTest     ;$07E6AC |
 
 CODE_07E6AF:
     BCS CODE_07E6AF               ;$07E6AF |
