@@ -5440,13 +5440,13 @@ CODE_15D9AA:
     LDY.B $39                     ;$CAD9D1 |
     RTL                           ;$CAD9D3 |
 
-    LDA.W $738E                   ;$CAD9D4 |
+    LDA.W CurrentContinues                   ;$CAD9D4 |
     DEC A                         ;$CAD9D7 |
-    STA.W $738E                   ;$CAD9D8 |
+    STA.W CurrentContinues                   ;$CAD9D8 |
     LDA.W #$0001                  ;$CAD9DB |
     STA.W ReloadMapOnUnpause      ;$CAD9DE |
     LDA.W #$0003                  ;$CAD9E1 |
-    STA.W Lives                   ;$CAD9E4 |
+    STA.W CurrentLives                   ;$CAD9E4 |
     INC.W $75EF                   ;$CAD9E7 |
     JSL.L CODE_FL_0599E9          ;$CAD9EA |
     RTL                           ;$CAD9EE |
@@ -5516,13 +5516,13 @@ CODE_15DA70:
     LDA.W P1_Frame                ;$CADA7F |
     AND.W #$C0C0                  ;$CADA82 |
     BEQ CODE_15DAA6               ;$CADA85 |
-    LDA.W $738E                   ;$CADA87 |
+    LDA.W CurrentContinues                   ;$CADA87 |
     DEC A                         ;$CADA8A |
-    STA.W $738E                   ;$CADA8B |
+    STA.W CurrentContinues                   ;$CADA8B |
     LDA.W #$0000                  ;$CADA8E |
     STA.W ReloadMapOnUnpause      ;$CADA91 |
     LDA.W #$0003                  ;$CADA94 |
-    STA.W Lives                   ;$CADA97 |
+    STA.W CurrentLives                   ;$CADA97 |
     LDA.W #$D950                  ;$CADA9A |
     LDY.W #$00CA                  ;$CADA9D |
     LDX.B $39                     ;$CADAA0 |

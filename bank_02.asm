@@ -18,7 +18,7 @@ DATA8_028000:
     JML.L CODE_FL_03A53B          ;$028031 |
 
 CODE_028035:
-    LDA.W Lives,Y                 ;$028035 |
+    LDA.W CurrentLives,Y                 ;$028035 |
     CMP.W #$0011                  ;$028038 |
     BCS CODE_028044               ;$02803B |
     LDX.W #$0060                  ;$02803D |
@@ -1715,7 +1715,7 @@ CODE_029083:
     LDY.B $39                     ;$02908B |
     LDA.W $745D,Y                 ;$02908D |
     BNE CODE_0290AD               ;$029090 |
-    LDA.W Lives,Y                 ;$029092 |
+    LDA.W CurrentLives,Y                 ;$029092 |
     BEQ CODE_0290A7               ;$029095 |
     BMI CODE_0290A7               ;$029097 |
     LDA.W Obj_YPosition,Y         ;$029099 |
@@ -1740,7 +1740,7 @@ CODE_0290B1:
     LDX.W #$0012                  ;$0290B2 |
     JSL.L CODE_FL_05AC9C          ;$0290B5 |
     LDA.W #$0000                  ;$0290B9 |
-    STA.W Lives,Y                 ;$0290BC |
+    STA.W CurrentLives,Y                 ;$0290BC |
     JML.L CODE_JL_03866E          ;$0290BF |
 
 CODE_FN_0290C3:
@@ -4238,7 +4238,7 @@ CODE_02A6AF:
     PLX                           ;$02A6F1 |
     LDA.W #$A809                  ;$02A6F2 |
     STA.W Obj_TickCallbackAddr,Y  ;$02A6F5 |
-    LDA.W Lives,Y                 ;$02A6F8 |
+    LDA.W CurrentLives,Y                 ;$02A6F8 |
     BEQ CODE_02A70A               ;$02A6FB |
     BMI CODE_02A70A               ;$02A6FD |
     LDA.W $36C6,Y                 ;$02A6FF |
@@ -5271,7 +5271,7 @@ CODE_02B0D9:
     JMP.W CODE_JP_02B154          ;$02B0D9 |
 
 CODE_JP_02B0DC:
-    LDA.W Lives,Y                 ;$02B0DC |
+    LDA.W CurrentLives,Y                 ;$02B0DC |
     BEQ CODE_02B118               ;$02B0DF |
     LDA.W #$00D7                  ;$02B0E1 |
     JSL.L PlaySFX                 ;$02B0E4 |

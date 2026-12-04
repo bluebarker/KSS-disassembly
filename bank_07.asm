@@ -1925,6 +1925,7 @@ DATA8_07D5AD:
     db $E0,$06,$B7,$02,$E0,$5E,$40,$5E;$07D5BD |
     db $A5,$5D,$0A,$5D,$91,$58,$09,$34;$07D5C5 |
 
+CODE_87D5CD:
     JSL.L UpdateVramSprSize       ;$07D5CD |
     LDA.W #$0000                  ;$07D5D1 |
     LDX.W #$6000                  ;$07D5D4 |

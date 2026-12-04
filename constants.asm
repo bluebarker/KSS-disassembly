@@ -6,6 +6,9 @@
 !BottomLevelFade_Size   = $0C
 !StatusBar_Start        = $A8
 
+; Determine the maximum number of objects in the object list.
+; Default is 61
+!Max_Obj_Count = 61
 
 ; Bank 15
 ; Below are variables that will modify the X and Y positions of each corkboard panel

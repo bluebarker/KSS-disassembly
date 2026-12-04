@@ -1024,7 +1024,7 @@ CODE_05880D:
     SEP #$20                      ;$058811 |
     PLA                           ;$058813 |
     STA.B $16                     ;$058814 |
-    STA.W $602A                   ;$058816 |
+    STA.W CurrentScriptPointer+2                   ;$058816 |
     REP #$20                      ;$058819 |
     LDA.B [SNES_WaitForCommand_waitForMessage],Y;$05881B |
     STA.B SNES_WaitForCommand_waitForMessage;$05881D |
@@ -2590,7 +2590,7 @@ CODE_FL_0593D6:
     STA.B IdentifySNES            ;$0593D6 |
     JSL.L CODE_FL_0592B6          ;$0593D8 |
     STA.B DSP_P                   ;$0593DC |
-    LDA.W Lives,Y                 ;$0593DE |
+    LDA.W CurrentLives,Y                 ;$0593DE |
     STA.B DSP_SRCN                ;$0593E1 |
     LDA.W Current_SubGame         ;$0593E3 |
     CMP.W #$0002                  ;$0593E6 |
@@ -2608,7 +2608,7 @@ CODE_0593EF:
     LSR.B DSP_P                   ;$0593FF |
 
 CODE_059401:
-    LDA.W Lives,Y                 ;$059401 |
+    LDA.W CurrentLives,Y                 ;$059401 |
     LDX.W $7435,Y                 ;$059404 |
     BNE CODE_05940C               ;$059407 |
     STA.W $75EB                   ;$059409 |
@@ -2626,10 +2626,10 @@ CODE_059413:
     LDA.W #$0000                  ;$059418 |
 
 CODE_05941B:
-    STA.W Lives,Y                 ;$05941B |
+    STA.W CurrentLives,Y                 ;$05941B |
     LDA.W $7435,Y                 ;$05941E |
     BNE CODE_05943B               ;$059421 |
-    LDA.W Lives,Y                 ;$059423 |
+    LDA.W CurrentLives,Y                 ;$059423 |
     CMP.W #$0011                  ;$059426 |
     BCS CODE_05943B               ;$059429 |
     LDA.B DSP_SRCN                ;$05942B |
@@ -3206,7 +3206,7 @@ CODE_059808:
 CODE_05980B:
     STA.B $28                     ;$05980B |
     STA.W HelperHP,Y              ;$05980D |
-    CMP.W Lives,Y                 ;$059810 |
+    CMP.W CurrentLives,Y                 ;$059810 |
     BEQ CODE_059843               ;$059813 |
     LDA.W $7573                   ;$059815 |
     BNE CODE_05981E               ;$059818 |
@@ -3216,17 +3216,17 @@ CODE_05980B:
 CODE_05981E:
     STA.B $2A                     ;$05981E |
     CLC                           ;$059820 |
-    ADC.W Lives,Y                 ;$059821 |
+    ADC.W CurrentLives,Y                 ;$059821 |
     CMP.B $28                     ;$059824 |
     BMI CODE_059832               ;$059826 |
     LDA.B $28                     ;$059828 |
     SEC                           ;$05982A |
-    SBC.W Lives,Y                 ;$05982B |
+    SBC.W CurrentLives,Y                 ;$05982B |
     STA.B $2A                     ;$05982E |
     LDA.B $28                     ;$059830 |
 
 CODE_059832:
-    STA.W Lives,Y                 ;$059832 |
+    STA.W CurrentLives,Y                 ;$059832 |
     LDA.W $7435,Y                 ;$059835 |
     BNE CODE_059840               ;$059838 |
     LDA.B $2A                     ;$05983A |

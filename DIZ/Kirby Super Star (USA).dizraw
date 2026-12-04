@@ -1334,13 +1334,13 @@
           <Value exs:type="ns1:Label" Name="Obj_ScriptWorkRegister" Comment="" />
         </sys:Item>
         <sys:Item Key="29544">
-          <Value exs:type="ns1:Label" Name="CameraLock" Comment="" />
+          <Value exs:type="ns1:Label" Name="GamePaused" Comment="" />
         </sys:Item>
         <sys:Item Key="29558">
           <Value exs:type="ns1:Label" Name="PlayerScore" Comment="" />
         </sys:Item>
         <sys:Item Key="29562">
-          <Value exs:type="ns1:Label" Name="Lives" Comment="" />
+          <Value exs:type="ns1:Label" Name="CurrentLives" Comment="" />
         </sys:Item>
         <sys:Item Key="29564">
           <Value exs:type="ns1:Label" Name="KirbyHP" Comment="" />
@@ -1388,7 +1388,7 @@
           <Value exs:type="ns1:Label" Name="ReloadRoom" Comment="" />
         </sys:Item>
         <sys:Item Key="29588">
-          <Value exs:type="ns1:Label" Name="LoadSpecialWarpDest" Comment="" />
+          <Value exs:type="ns1:Label" Name="WarpType" Comment="" />
         </sys:Item>
         <sys:Item Key="29590">
           <Value exs:type="ns1:Label" Name="ReloadMapOnUnpause" Comment="" />

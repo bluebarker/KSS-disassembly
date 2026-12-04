@@ -1472,7 +1472,7 @@ skip $603C-$602B
 
 ; The following are all tables for every object currently being executed.
 ; The size of each table is dependent on the maximum number of objects.
-!Max_Obj_Count = 61
+; See constants.asm for object count
 
 ; === $00603C ===
 ; Next object in the linked list.
@@ -1711,8 +1711,9 @@ skip $7368-$72C4
 
 ; === $007368 ===
 ; 2 bytes
-; Locks the camera in place if set to anything greater than 0x0000
-CameraLock: skip 2
+; Set to 0x0001 if the game is paused. Whether it be the actual pause menu or the "quick pause".
+; Also locks the camera in place if set to anything greater than 0x0000
+GamePaused: skip 2
 
 ; Unidentified
 skip $7376-$736A
@@ -1725,7 +1726,7 @@ CurrentScore: skip 4
 ; === $00737A ===
 ; 2 bytes
 ; Current lives count
-Lives: skip 2
+CurrentLives: skip 2
 
 ; === $00737C - $00737E ===
 ; 2 bytes each
@@ -1804,8 +1805,12 @@ HelperAbilityTempPanelIndex: skip 1
 ; Same as above, except written to a frame after $738C has changed
 HelperAbilityTempPanelIndexUpdate: skip 1
 
-; Unidentified
-skip 2
+; === $00738E ===
+; 2 bytes
+; Seems to be an unused value for number of continues remaining.
+; Initialized to 0x0003, and decrements each time you continue from a Game Over.
+; This value will overflow to 0xFFFF past 0x0000.
+CurrentContinues: skip 2
 
 ; === $007390 ===
 ; 2 bytes
@@ -1842,7 +1847,7 @@ ReloadRoom: skip 2
 ; 02 - Game Over
 ; 03 - Dyna/MWW Goal
 ; 04 - Clear Subgame
-LoadSpecialWarpDest: skip 2
+WarpType: skip 2
 
 ; === $007396 ===
 ; 2 bytes
@@ -1895,11 +1900,22 @@ RoMK_Timer: skip 2
 ; Main RoMK timer slows down once it is below 0x00BF as noted at $00C278.
 RoMK_SlowTimer: skip 2
 
+; === $0073A4 ===
+; 2 bytes
+; Flag for if RoMK timer is active.
+; Set to 0x0000 to enable RoMK timer. Anything greater will set it to off.
+RoMK_TimerEnable: skip 2
+
+; === $0073A6 ===
+; 2 bytes
+; Flag for something to do with initializing Kirby or the game state?
+skip 2
+
 ; 744B 2b state when you are intangible to items/cant fully pause the game
 ; 744D 2b state above but for helper
 
 ; Unidentified
-skip $749D-$73A4
+skip $749D-$73A8
 
 ; === $00749D ===
 ; 2 bytes

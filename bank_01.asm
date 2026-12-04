@@ -2073,7 +2073,7 @@ CODE_8190B6:
 	JML.L WriteToDMABuffer        ;$0190D3	|
 	STZ.B $00                     ;$0190D7	|
 	INC.B $00                     ;$0190D9	|
-	LDA.W LoadSpecialWarpDest     ;$0190DB	|
+	LDA.W WarpType     ;$0190DB	|
 	CMP.W #$0000                  ;$0190DE	|
 	BNE CODE_819145               ;$0190E1	|
 	STZ.B $14                     ;$0190E3	|
@@ -2176,7 +2176,7 @@ CODE_819193:
 	STZ.W $3330                   ;$01919C	|
 	STZ.W $3332                   ;$01919F	|
 	STZ.W $3334                   ;$0191A2	|
-	STZ.W $73A4                   ;$0191A5	|
+	STZ.W RoMK_TimerEnable                   ;$0191A5	|
 	JSR.W CODE_FN_01A5B9          ;$0191A8	|
 	INC.W ReloadRoom                   ;$0191AB	|
 
@@ -2188,7 +2188,7 @@ CODE_8191AF:
 	BEQ CODE_8191BD               ;$0191B2	|
 	LDA.W #$000F                  ;$0191B4	|
 	STA.W $3334                   ;$0191B7	|
-	INC.W $73A4                   ;$0191BA	|
+	INC.W RoMK_TimerEnable                   ;$0191BA	|
 
 CODE_8191BD:
 	RTL                           ;$0191BD	|
@@ -2271,13 +2271,13 @@ CODE_81924B:
 	LDX.W #$0003                  ;$01924B	|
 
 CODE_81924E:
-	STX.W LoadSpecialWarpDest     ;$01924E	|
+	STX.W WarpType     ;$01924E	|
 	STA.W Current_Room           ;$019251	|
 
 CODE_819254:
 	LDA.W #$000F                  ;$019254	|
 	STA.W $3334                   ;$019257	|
-	INC.W $73A4                   ;$01925A	|
+	INC.W RoMK_TimerEnable                   ;$01925A	|
 	RTL                           ;$01925D	|
 
 CODE_FN_01925E:
@@ -2505,7 +2505,7 @@ CODE_8193F7:
 	RTL                           ;$0193FD	|
 
 CODE_8193FE:
-	LDA.W CameraLock                   ;$0193FE	|
+	LDA.W GamePaused                   ;$0193FE	|
 	BEQ CODE_819404               ;$019401	|
 	RTL                           ;$019403	|
 
@@ -4522,7 +4522,7 @@ CODE_81A287:
 CODE_81A288:
 	LDA.W $7A97                   ;$01A288	|
 	BNE CODE_81A298               ;$01A28B	|
-	LDA.W CameraLock                   ;$01A28D	|
+	LDA.W GamePaused                   ;$01A28D	|
 	BNE CODE_81A298               ;$01A290	|
 	JSR.W CODE_FN_01A2FD          ;$01A292	|
 	JSR.W CODE_FN_01A42F          ;$01A295	|
@@ -5565,7 +5565,7 @@ CODE_JP_01A9EB:
 	JMP.W CODE_JP_01AA9B          ;$01A9F2	|
 
 CODE_81A9F5:
-	LDA.W CameraLock                   ;$01A9F5	|
+	LDA.W GamePaused                   ;$01A9F5	|
 	BNE CODE_01AA36               ;$01A9F8	|
 	LDA.W $73E9,Y                 ;$01A9FA	|
 	LDX.W #$0000                  ;$01A9FD	|
@@ -5766,7 +5766,7 @@ DATA16_01AB65:
     dw $0108,$00F0,$00D8,$00C0    ;$01AB65 |
 
 CODE_JP_01AB6D:
-	LDA.W CameraLock                   ;$01AB6D	|
+	LDA.W GamePaused                   ;$01AB6D	|
 	BEQ CODE_81AB75               ;$01AB70	|
 	JMP.W CODE_81AC01             ;$01AB72	|
 
@@ -5892,7 +5892,7 @@ CODE_81AC68:
 	JMP.W CODE_JP_01B619          ;$01AC68	|
 
 CODE_01AC6B:
-	LDA.W CameraLock                   ;$01AC6B	|
+	LDA.W GamePaused                   ;$01AC6B	|
 	BNE CODE_81AC55               ;$01AC6E	|
 	LDA.B $00                     ;$01AC70	|
 	AND.W #$1FFF                  ;$01AC72	|
@@ -6922,7 +6922,7 @@ CODE_01B61C:
 	STA.W $3031                   ;$01B64A	|
 	LDA.W #$0001                  ;$01B64D	|
 	JSL.L CODE_FL_00AD79          ;$01B650	|
-	LDA.W CameraLock                   ;$01B654	|
+	LDA.W GamePaused                   ;$01B654	|
 	BNE CODE_JP_01B66F            ;$01B657	|
 	LDA.B $00                     ;$01B659	|
 	AND.W #$FFFC                  ;$01B65B	|
@@ -8395,7 +8395,7 @@ CODE_01C1F4:
 	RTS                           ;$01C216	|
 
 CODE_FN_01C217:
-	LDA.W CameraLock                   ;$01C217	|
+	LDA.W GamePaused                   ;$01C217	|
 	BNE CODE_81C239               ;$01C21A	|
 	LDA.W $3324                   ;$01C21C	|
 	BMI CODE_81C239               ;$01C21F	|
@@ -15029,11 +15029,11 @@ CODE_FL_01F8B6:					;			|
 
 
 CODE_FL_01F8B7:					;-----------| Subroutine to write the player's life count into the status bar. X = address to write to4.
-	LDA Lives					;$01F8B7	|
+	LDA CurrentLives					;$01F8B7	|
 	CMP #$0064					;$01F8BA	|
 	BCC CODE_FL_01F8C5			;$01F8BD	|
 	LDA #$0063					;$01F8BF	|
-	STA Lives					;$01F8C2	|
+	STA CurrentLives					;$01F8C2	|
 CODE_FL_01F8C5:					;			|
 	CMP $00B9					;$01F8C5	|
 	BEQ CODE_FL_01F8ED			;$01F8C8	|
