@@ -248,10 +248,10 @@ CODE_JP_018215:
 	LDA.B [$14],Y                 ;$018236	|
 	CLC                           ;$018238	|
 	ADC.B $00                     ;$018239	|
-	STA.W CameraX_TileMirror      ;$01823B	|
+	STA.W Screen_TilePosX      ;$01823B	|
 	LDY.W #$000F                  ;$01823E	|
 	LDA.B [$14],Y                 ;$018241	|
-	STA.W CameraY_TileMirror      ;$018243	|
+	STA.W Screen_TilePosY      ;$018243	|
 	LDA.W #$0018                  ;$018246	|
 	STA.W ObjSlotMinimum                   ;$018249	|
 	LDA.W #$0040                  ;$01824C	|
@@ -639,16 +639,16 @@ CODE_FN_018531:
 	STA.B $32                     ;$01854F	|
 	LDA.W #$007E                  ;$018551	|
 	STA.B $36                     ;$018554	|
-	STX.B CameraX_TileMirror                     ;$018556	|
+	STX.B Screen_TilePosX                     ;$018556	|
 	JSL.L WriteToDMABuffer     ;$018558	|
 	LDA.B $34                     ;$01855C	|
 	CLC                           ;$01855E	|
 	ADC.W #$0200                  ;$01855F	|
 	STA.B $34                     ;$018562	|
-	LDA.B CameraX_TileMirror                     ;$018564	|
+	LDA.B Screen_TilePosX                     ;$018564	|
 	CLC                           ;$018566	|
 	ADC.W #$0100                  ;$018567	|
-	STA.B CameraX_TileMirror                     ;$01856A	|
+	STA.B Screen_TilePosX                     ;$01856A	|
 	JSL.L WriteToDMABuffer     ;$01856C	|
 	RTS                           ;$018570	|
 
@@ -1575,9 +1575,9 @@ CODE_FN_018C74:
 	STZ.W $333A                   ;$018C83	|
 	STZ.W $333C                   ;$018C86	|
 	STZ.W $32E2                   ;$018C89	|
-	LDA.W #CameraX_TileMirror                  ;$018C8C	|
+	LDA.W #Screen_TilePosX                  ;$018C8C	|
 	STA.W $735A                   ;$018C8F	|
-	LDA.W #CameraY_TileMirror                  ;$018C92	|
+	LDA.W #Screen_TilePosY                  ;$018C92	|
 	STA.W $735C                   ;$018C95	|
 	LDA.W #$FF00                  ;$018C98	|
 	STA.W $7384                   ;$018C9B	|
@@ -1802,7 +1802,7 @@ CODE_818E81:
 CODE_FN_018E99:
 	LDA.W #$0001                  ;$018E99	|
 	STA.W $2250                   ;$018E9C	|
-	LDA.W CameraY_TileMirror                   ;$018E9F	|
+	LDA.W Screen_TilePosY                   ;$018E9F	|
 	LSR A                         ;$018EA2	|
 	LSR A                         ;$018EA3	|
 	LSR A                         ;$018EA4	|
@@ -1812,7 +1812,7 @@ CODE_FN_018E99:
 	ASL A                         ;$018EAE	|
 	AND.W #$003E                  ;$018EAF	|
 	STA.W $3380                   ;$018EB2	|
-	LDA.W CameraY_TileMirror                   ;$018EB5	|
+	LDA.W Screen_TilePosY                   ;$018EB5	|
 	STA.W $335C                   ;$018EB8	|
 	ASL A                         ;$018EBB	|
 	ASL A                         ;$018EBC	|
@@ -1827,13 +1827,13 @@ CODE_FN_018E99:
 	STA.W HW_MA                   ;$018ED1	|
 	LDA.B $57                     ;$018ED4	|
 	STA.W HW_MB                   ;$018ED6	|
-	LDA.W CameraX_TileMirror                   ;$018ED9	|
+	LDA.W Screen_TilePosX                   ;$018ED9	|
 	CLC                           ;$018EDC	|
 	ADC.W #$0010                  ;$018EDD	|
 	STA.W $3358                   ;$018EE0	|
 	LDA.W $2308                   ;$018EE3	|
 	STA.W $3376                   ;$018EE6	|
-	LDA.W CameraX_TileMirror                   ;$018EE9	|
+	LDA.W Screen_TilePosX                   ;$018EE9	|
 	LSR A                         ;$018EEC	|
 	LSR A                         ;$018EED	|
 	LSR A                         ;$018EEE	|
@@ -1901,7 +1901,7 @@ CODE_818F67:
 	PLB                           ;$018F8C	|
 
 CODE_818F8D:
-	LDA.B CameraX_TileMirror                     ;$018F8D	|
+	LDA.B Screen_TilePosX                     ;$018F8D	|
 	CLC                           ;$018F8F	|
 	ADC.B $06                     ;$018F90	|
 	CMP.W #$2000                  ;$018F92	|
@@ -1949,14 +1949,14 @@ CODE_818FC6:
 	LDA.W #$0040                  ;$018FD9	|
 	STA.B $32                     ;$018FDC	|
 	LDA.B $00                     ;$018FDE	|
-	STA.B CameraX_TileMirror                     ;$018FE0	|
+	STA.B Screen_TilePosX                     ;$018FE0	|
 	JSL.L WriteToDMABuffer     ;$018FE2	|
 	LDA.B $34                     ;$018FE6	|
 	CLC                           ;$018FE8	|
 	ADC.W #$0040                  ;$018FE9	|
 	STA.B $34                     ;$018FEC	|
 	LDA.W #$0400                  ;$018FEE	|
-	TSB.B CameraX_TileMirror                     ;$018FF1	|
+	TSB.B Screen_TilePosX                     ;$018FF1	|
 	JML.L WriteToDMABuffer     ;$018FF3	|
 
 CODE_FL_018FF7:
@@ -1988,7 +1988,7 @@ CODE_819012:
 	LDA.W #$0028                  ;$019026	|
 	STA.B $28                     ;$019029	|
 	LDA.W HW_MR                   ;$01902B	|
-	STA.B CameraX_TileMirror                     ;$01902E	|
+	STA.B Screen_TilePosX                     ;$01902E	|
 	RTL                           ;$019030	|
 
 CODE_FL_019031:
@@ -2069,7 +2069,7 @@ CODE_8190B6:
 	LDA.W #$0040                  ;$0190CA	|
 	STA.B $32                     ;$0190CD	|
 	LDA.B $00                     ;$0190CF	|
-	STA.B CameraX_TileMirror                     ;$0190D1	|
+	STA.B Screen_TilePosX                     ;$0190D1	|
 	JML.L WriteToDMABuffer        ;$0190D3	|
 	STZ.B $00                     ;$0190D7	|
 	INC.B $00                     ;$0190D9	|
@@ -2288,26 +2288,26 @@ CODE_819261:
 	DEX                           ;$019264	|
 	DEX                           ;$019265	|
 	BPL CODE_819261               ;$019266	|
-	LDA.W CameraX_TileMirror                   ;$019268	|
+	LDA.W Screen_TilePosX                   ;$019268	|
 	SEC                           ;$01926B	|
 	SBC.W #$0020                  ;$01926C	|
 	TAX                           ;$01926F	|
 	JSR.W CODE_FN_01936F          ;$019270	|
 	STX.B $00                     ;$019273	|
 	STA.B $08                     ;$019275	|
-	LDA.W CameraX_TileMirror                   ;$019277	|
+	LDA.W Screen_TilePosX                   ;$019277	|
 	CLC                           ;$01927A	|
 	ADC.W #$0120                  ;$01927B	|
 	TAX                           ;$01927E	|
 	JSR.W CODE_FN_01936F          ;$01927F	|
 	STX.B $02                     ;$019282	|
-	LDA.W CameraY_TileMirror                   ;$019284	|
+	LDA.W Screen_TilePosY                   ;$019284	|
 	SEC                           ;$019287	|
 	SBC.W #$0020                  ;$019288	|
 	TAX                           ;$01928B	|
 	JSR.W CODE_FN_0193D9          ;$01928C	|
 	STX.B $04                     ;$01928F	|
-	LDA.W CameraY_TileMirror                   ;$019291	|
+	LDA.W Screen_TilePosY                   ;$019291	|
 	CLC                           ;$019294	|
 	ADC.W #$00C8                  ;$019295	|
 	TAX                           ;$019298	|
@@ -2318,9 +2318,9 @@ CODE_819261:
 	JSL.L SA1_ExecuteSNES              ;$0192A4	|
 	JSL.L CODE_FL_D02337          ;$0192A8	|
 	STZ.W $7A14                   ;$0192AC	|
-	LDA.W CameraX_TileMirror                   ;$0192AF	|
+	LDA.W Screen_TilePosX                   ;$0192AF	|
 	STA.W $333E                   ;$0192B2	|
-	LDA.W CameraY_TileMirror                   ;$0192B5	|
+	LDA.W Screen_TilePosY                   ;$0192B5	|
 	STA.W $3340                   ;$0192B8	|
 	RTS                           ;$0192BB	|
 
@@ -2334,13 +2334,13 @@ CODE_8192C6:
 	RTS                           ;$0192C6	|
 
 CODE_8192C7:
-	LDA.W CameraX_TileMirror                   ;$0192C7	|
+	LDA.W Screen_TilePosX                   ;$0192C7	|
 	SEC                           ;$0192CA	|
 	SBC.W $333E                   ;$0192CB	|
 	BPL CODE_8192E7               ;$0192CE	|
 	CMP.W #$FFF6                  ;$0192D0	|
 	BCS CODE_8192FE               ;$0192D3	|
-	LDA.W CameraX_TileMirror                   ;$0192D5	|
+	LDA.W Screen_TilePosX                   ;$0192D5	|
 	SEC                           ;$0192D8	|
 	SBC.W #$0020                  ;$0192D9	|
 	TAY                           ;$0192DC	|
@@ -2356,19 +2356,19 @@ CODE_8192E7:
 	CLC                           ;$0192EF	|
 	ADC.W #$0120                  ;$0192F0	|
 	TAY                           ;$0192F3	|
-	LDA.W CameraX_TileMirror                   ;$0192F4	|
+	LDA.W Screen_TilePosX                   ;$0192F4	|
 	CLC                           ;$0192F7	|
 	ADC.W #$0120                  ;$0192F8	|
 	JMP.W CODE_JP_019336          ;$0192FB	|
 
 CODE_8192FE:
-	LDA.W CameraY_TileMirror                   ;$0192FE	|
+	LDA.W Screen_TilePosY                   ;$0192FE	|
 	SEC                           ;$019301	|
 	SBC.W $3340                   ;$019302	|
 	BPL CODE_81931E               ;$019305	|
 	CMP.W #$FFF6                  ;$019307	|
 	BCS CODE_819335               ;$01930A	|
-	LDA.W CameraY_TileMirror                   ;$01930C	|
+	LDA.W Screen_TilePosY                   ;$01930C	|
 	SEC                           ;$01930F	|
 	SBC.W #$0020                  ;$019310	|
 	TAY                           ;$019313	|
@@ -2384,7 +2384,7 @@ CODE_81931E:
 	CLC                           ;$019326	|
 	ADC.W #$00C0                  ;$019327	|
 	TAY                           ;$01932A	|
-	LDA.W CameraY_TileMirror                   ;$01932B	|
+	LDA.W Screen_TilePosY                   ;$01932B	|
 	CLC                           ;$01932E	|
 	ADC.W #$00C8                  ;$01932F	|
 	JMP.W CODE_JP_0193A0          ;$019332	|
@@ -2415,7 +2415,7 @@ CODE_JP_019336:
 	LDA.W #$93F4                  ;$01935E	|
 	LDX.W #$0001                  ;$019361	|
 	JSL.L SA1_ExecuteSNES              ;$019364	|
-	LDA.W CameraX_TileMirror                   ;$019368	|
+	LDA.W Screen_TilePosX                   ;$019368	|
 	STA.W $333E                   ;$01936B	|
 	RTS                           ;$01936E	|
 
@@ -2472,7 +2472,7 @@ CODE_JP_0193A0:
 	LDA.W #$93F4                  ;$0193C8	|
 	LDX.W #$0001                  ;$0193CB	|
 	JSL.L SA1_ExecuteSNES              ;$0193CE	|
-	LDA.W CameraY_TileMirror                   ;$0193D2	|
+	LDA.W Screen_TilePosY                   ;$0193D2	|
 	STA.W $3340                   ;$0193D5	|
 	RTS                           ;$0193D8	|
 
@@ -2624,10 +2624,10 @@ CODE_0194CA:
 	DEX                           ;$0194CA	|
 	DEX                           ;$0194CB	|
 	BPL CODE_0194A7               ;$0194CC	|
-	LDA.W CameraX_TileMirror      ;$0194CE	|
+	LDA.W Screen_TilePosX      ;$0194CE	|
 	CLC                           ;$0194D1	|
 	ADC.B $00                     ;$0194D2	|
-	STA.W CameraX_TileMirror      ;$0194D4	|
+	STA.W Screen_TilePosX      ;$0194D4	|
 	LDA.W $3358                   ;$0194D7	|
 	CLC                           ;$0194DA	|
 	ADC.B $00                     ;$0194DB	|
@@ -2708,7 +2708,7 @@ CODE_FN_01956D:
 	BPL CODE_819595               ;$019570	|
 	LDA.B $55                     ;$019572	|
 	ASL A                         ;$019574	|
-	CMP.W CameraX_TileMirror                   ;$019575	|
+	CMP.W Screen_TilePosX                   ;$019575	|
 	BCC CODE_019581               ;$019578	|
 	LDA.B $5B                     ;$01957A	|
 	JSR.W CODE_FN_0194A2          ;$01957C	|
@@ -2718,7 +2718,7 @@ CODE_019581:
 	LDA.W #$8000                  ;$019581	|
 	SEC                           ;$019584	|
 	SBC.B $55                     ;$019585	|
-	CMP.W CameraX_TileMirror                   ;$019587	|
+	CMP.W Screen_TilePosX                   ;$019587	|
 	BCS CODE_819595               ;$01958A	|
 	LDA.B $5B                     ;$01958C	|
 	EOR.W #$FFFF                  ;$01958E	|
@@ -2755,7 +2755,7 @@ CODE_8195C1:
 	JMP.W CODE_8197EE             ;$0195C5	|
 
 CODE_8195C8:
-	LDA.W CameraX_TileMirror                   ;$0195C8	|
+	LDA.W Screen_TilePosX                   ;$0195C8	|
 	SEC                           ;$0195CB	|
 	SBC.W $3358                   ;$0195CC	|
 	BCS CODE_8195D5               ;$0195CF	|
@@ -2764,7 +2764,7 @@ CODE_8195C8:
 
 CODE_8195D5:
 	STA.B $02                     ;$0195D5	|
-	LDA.W CameraY_TileMirror                   ;$0195D7	|
+	LDA.W Screen_TilePosY                   ;$0195D7	|
 	SEC                           ;$0195DA	|
 	SBC.W $335C                   ;$0195DB	|
 	BCS CODE_8195E6               ;$0195DE	|
@@ -2788,7 +2788,7 @@ CODE_8195F9:
 	RTS                           ;$0195F9	|
 
 CODE_8195FA:
-	LDA.W CameraX_TileMirror                   ;$0195FA	|
+	LDA.W Screen_TilePosX                   ;$0195FA	|
 	SEC                           ;$0195FD	|
 	SBC.W $3358                   ;$0195FE	|
 	BPL CODE_819606               ;$019601	|
@@ -2935,7 +2935,7 @@ CODE_8196F8:
 	JMP.W CODE_8195FA             ;$019706	|
 
 CODE_JP_019709:
-	LDA.W CameraY_TileMirror                   ;$019709	|
+	LDA.W Screen_TilePosY                   ;$019709	|
 	SEC                           ;$01970C	|
 	SBC.W $335C                   ;$01970D	|
 	BMI CODE_81978C               ;$019710	|
@@ -3144,7 +3144,7 @@ CODE_FN_019888:
 	ASL A                         ;$0198A8	|
 	ASL A                         ;$0198A9	|
 	ORA.W #$5400                  ;$0198AA	|
-	STA.B CameraX_TileMirror                     ;$0198AD	|
+	STA.B Screen_TilePosX                     ;$0198AD	|
 	LDA.W #$0001                  ;$0198AF	|
 	STA.W $2250                   ;$0198B2	|
 	TXA                           ;$0198B5	|
@@ -3251,7 +3251,7 @@ CODE_FN_019941:
 	STX.W HW_MB                   ;$01996D	|
 	AND.W #$001F                  ;$019970	|
 	ORA.W #$5400                  ;$019973	|
-	STA.B CameraX_TileMirror                     ;$019976	|
+	STA.B Screen_TilePosX                     ;$019976	|
 	LDA.W $2308                   ;$019978	|
 	ASL A                         ;$01997B	|
 	STA.B $00                     ;$01997C	|
@@ -4890,9 +4890,9 @@ CODE_81A500:
 	BRA CODE_81A51C               ;$01A50C	|
 
 CODE_01A50E:
-	LDA.W CameraX_TileMirror      ;$01A50E	|
+	LDA.W Screen_TilePosX      ;$01A50E	|
 	STA.W $3350                   ;$01A511	|
-	LDA.W CameraY_TileMirror      ;$01A514	|
+	LDA.W Screen_TilePosY      ;$01A514	|
 	STA.W $3354                   ;$01A517	|
 	BRA CODE_81A530               ;$01A51A	|
 
@@ -4901,9 +4901,9 @@ CODE_81A51C:
 	AND.W #$0001                  ;$01A51F	|
 	BEQ CODE_81A530               ;$01A522	|
 	LDA.W $3350                   ;$01A524	|
-	STA.W CameraX_TileMirror      ;$01A527	|
+	STA.W Screen_TilePosX      ;$01A527	|
 	LDA.W $3354                   ;$01A52A	|
-	STA.W CameraY_TileMirror      ;$01A52D	|
+	STA.W Screen_TilePosY      ;$01A52D	|
 
 CODE_81A530:
 	LDA.W $332E                   ;$01A530	|
@@ -5781,25 +5781,25 @@ CODE_JP_01AB78:
 	LDA.B $00                     ;$01AB84	|
 	BMI CODE_81AC01               ;$01AB86	|
 	BNE CODE_01ABF5               ;$01AB88	|
-	LDA.W CameraX_TileMirror                   ;$01AB8A	|
+	LDA.W Screen_TilePosX                   ;$01AB8A	|
 	SBC.W #$0080                  ;$01AB8D	|
 	BCC CODE_01AB96               ;$01AB90	|
 	CMP.B $04                     ;$01AB92	|
 	BCS CODE_01ABF5               ;$01AB94	|
 
 CODE_01AB96:
-	LDA.W CameraX_TileMirror                   ;$01AB96	|
+	LDA.W Screen_TilePosX                   ;$01AB96	|
 	ADC.W #$0180                  ;$01AB99	|
 	CMP.B $04                     ;$01AB9C	|
 	BCC CODE_01ABF5               ;$01AB9E	|
-	LDA.W CameraY_TileMirror                   ;$01ABA0	|
+	LDA.W Screen_TilePosY                   ;$01ABA0	|
 	SBC.W #$0080                  ;$01ABA3	|
 	BCC CODE_01ABAC               ;$01ABA6	|
 	CMP.B $06                     ;$01ABA8	|
 	BCS CODE_01ABF5               ;$01ABAA	|
 
 CODE_01ABAC:
-	LDA.W CameraY_TileMirror                   ;$01ABAC	|
+	LDA.W Screen_TilePosY                   ;$01ABAC	|
 	ADC.W #$0128                  ;$01ABAF	|
 	CMP.B $06                     ;$01ABB2	|
 	BCC CODE_01ABF5               ;$01ABB4	|
@@ -8419,7 +8419,7 @@ DATA16_01C23A:
 CODE_FL_01C240:
 	STY.B $76                     ;$01C240	|
 	ADC.B $76                     ;$01C242	|
-	SBC.W CameraY_TileMirror                   ;$01C244	|
+	SBC.W Screen_TilePosY                   ;$01C244	|
 	STA.B $76                     ;$01C247	|
 	LDA.W #$0100                  ;$01C249	|
 	SBC.B $76                     ;$01C24C	|
@@ -11822,7 +11822,7 @@ CODE_FL_01DEA7:					;```````````| Should now be running on the SNES.
 	LDA #$0001					;$01DF20	||
 	STA $36						;$01DF23	||
 	LDA $004F					;$01DF25	||
-	STA.B CameraX_TileMirror	;$01DF28	||
+	STA.B Screen_TilePosX	;$01DF28	||
 	JSL WriteToDMABuffer		;$01DF2A	|/
 	LDA $4B						;$01DF2E	|\ Branch if the tilemap is not supposed to be cleared.
 	BNE CODE_FL_01DF53			;$01DF30	|/
@@ -11831,7 +11831,7 @@ CODE_FL_01DEA7:					;```````````| Should now be running on the SNES.
 	LDA #$0400					;$01DF37	||
 	STA $32						;$01DF3A	|| Set up two 0x400 fixed-transfer DMAs from
 	LDA $004B					;$01DF3C	||  $01DF94 (00,20) to the BG3 tilemap.
-	STA.B CameraX_TileMirror						;$01DF3F	|| The first transfer does the low bytes (00 - tile number),
+	STA.B Screen_TilePosX						;$01DF3F	|| The first transfer does the low bytes (00 - tile number),
 	JSL WriteToDMABuffer		;$01DF41	||  while the second does the high bytes (20 - yxppccct).
 	SEP #$20					;$01DF45	||
 	LDA #$12					;$01DF47	|| In other words, this clears out the tilemap.
@@ -12413,7 +12413,7 @@ CODE_FL_01E386: 				;-----------| Text command 01 - Wait $XX frames
 	STA $36						;$01E3C9	|
 	LDA $004F					;$01E3CB	|
 	ADC #$0008					;$01E3CE	|
-	STA.B CameraX_TileMirror						;$01E3D1	|
+	STA.B Screen_TilePosX						;$01E3D1	|
 	JSL WriteToDMABuffer		;$01E3D3	|
 	SEP #$20					;$01E3D7	|
 	LDA #$12					;$01E3D9	|
@@ -12477,7 +12477,7 @@ CODE_FL_01E434:					;			|
 	LDA $004F					;$01E456	|
 	CLC							;$01E459	|
 	ADC #$0010					;$01E45A	|
-	STA.B CameraX_TileMirror						;$01E45D	|
+	STA.B Screen_TilePosX						;$01E45D	|
 	JSL WriteToDMABuffer		;$01E45F	|
 	JSR CODE_FL_01E756			;$01E463	|
 	JSR CODE_FL_01E737			;$01E466	|
@@ -12914,16 +12914,16 @@ CODE_FL_01E756: 				;-----------| Text subroutine to ???
 	LDA #$007F					;$01E770	||
 	STA $36						;$01E773	||
 	LDA $004D					;$01E775	||
-	STA.B CameraX_TileMirror						;$01E778	|/
+	STA.B Screen_TilePosX						;$01E778	|/
 CODE_FL_01E77A: 				;			|
 	JSL WriteToDMABuffer		;$01E77A	|\ 
 	LDA $34						;$01E77E	||
 	CLC							;$01E780	||
 	ADC #$0040					;$01E781	||
 	STA $34						;$01E784	|| Perform each DMA, incrementing the source by 0x40 each time and destination by 0x20.
-	LDA.B CameraX_TileMirror						;$01E786	||
+	LDA.B Screen_TilePosX						;$01E786	||
 	ADC #$0020					;$01E788	||
-	STA.B CameraX_TileMirror						;$01E78B	||
+	STA.B Screen_TilePosX						;$01E78B	||
 	DEC $2E						;$01E78D	||
 	BNE CODE_FL_01E77A			;$01E78F	|/
 	STZ $0071					;$01E791	|
@@ -12974,7 +12974,7 @@ CODE_FL_01E79B:
 	ASL A						;$01E7DC	|| Set the DMA destionation based on $0075 * 8 + $004F.
 	ASL A						;$01E7DD	||
 	ADC $004F					;$01E7DE	||
-	STA.B CameraX_TileMirror						;$01E7E1	|/
+	STA.B Screen_TilePosX						;$01E7E1	|/
 	JSL WriteToDMABuffer		;$01E7E3	|] Execute the DMA.
 	LDA $0059					;$01E7E7	|\ 
 	AND #$3FF8					;$01E7EA	||
@@ -13030,12 +13030,12 @@ CODE_FL_01E82F:					;-----------|
 	LDA #$0001					;$01E843	||
 	STA $36						;$01E846	||
 	LDA $004D					;$01E848	||
-	STA.B CameraX_TileMirror						;$01E84B	|/
+	STA.B Screen_TilePosX						;$01E84B	|/
 CODE_FL_01E84D:					;			|
 	JSL WriteToDMABuffer		;$01E84D	|\ 
-	LDA.B CameraX_TileMirror						;$01E851	||
+	LDA.B Screen_TilePosX						;$01E851	||
 	ADC #$0020					;$01E853	||
-	STA.B CameraX_TileMirror						;$01E856	||
+	STA.B Screen_TilePosX						;$01E856	||
 	DEC $2E						;$01E858	||
 	BNE CODE_FL_01E84D			;$01E85A	|/
 	STZ $006B					;$01E85C	|
@@ -13617,7 +13617,7 @@ CODE_FL_01EDD4: 				;			|
 	STY $34						;$01EDE4	|
 	LDA #$0000					;$01EDE6	|
 	STA $36						;$01EDE9	|
-	STX.B CameraX_TileMirror	;$01EDEB	|
+	STX.B Screen_TilePosX	;$01EDEB	|
 	SEP #$30					;$01EDED	|
 	LDA #$F2					;$01EDEF	|
 	LDY #$02					;$01EDF1	|
@@ -13771,7 +13771,7 @@ CODE_FL_01EEFB: 				;			|
 	LDA #$0080					;$01EF12	||
 	STA $32						;$01EF15	||
 	LDA.l DATA_01EF26,X			;$01EF17	||
-	STA.B CameraX_TileMirror	;$01EF1B	||
+	STA.B Screen_TilePosX	;$01EF1B	||
 	PHX							;$01EF1D	||
 	JSL WriteToDMABuffer		;$01EF1E	|/
 	PLX							;$01EF22	|
@@ -13799,7 +13799,7 @@ CODE_FL_01EF32:					;-----------| Gourmet Race subroutine.
 	LDA #$0000					;$01EF41	||
 	STA $36						;$01EF44	||
 	LDA #$58AD					;$01EF46	||
-	STA.B CameraX_TileMirror	;$01EF49	|/
+	STA.B Screen_TilePosX	;$01EF49	|/
 	SEP #$30					;$01EF4B	|
 	LDA #$F2					;$01EF4D	|
 	LDY #$02					;$01EF4F	|
@@ -13877,16 +13877,16 @@ CODE_FL_01EFA8:					;			|
 	STA $32						;$01EFC3	|
 	LDA #$00E7					;$01EFC5	|
 	STA $36						;$01EFC8	|
-	STX.B CameraX_TileMirror	;$01EFCA	|
+	STX.B Screen_TilePosX	;$01EFCA	|
 	JSL WriteToDMABuffer		;$01EFCC	|
 	LDA $2E						;$01EFD0	|
 	XBA							;$01EFD2	|
 	LSR A						;$01EFD3	|
 	ADC #$62D2					;$01EFD4	|
 	STA $34						;$01EFD7	|
-	LDA.B CameraX_TileMirror	;$01EFD9	|
+	LDA.B Screen_TilePosX	;$01EFD9	|
 	ADC #$0040					;$01EFDB	|
-	STA.B CameraX_TileMirror	;$01EFDE	|
+	STA.B Screen_TilePosX	;$01EFDE	|
 	JSL WriteToDMABuffer		;$01EFE0	|
 	PLA							;$01EFE4	|
 	SEC							;$01EFE5	|
@@ -14306,7 +14306,7 @@ CODE_FL_01F2ED:					;			|
 	LDA #$007E					;$01F355	||
 	STA $36						;$01F358	||
 	LDA #$58E0					;$01F35A	||\ ...to $58E0.
-	STA.B CameraX_TileMirror						;$01F35D	||/
+	STA.B Screen_TilePosX						;$01F35D	||/
 	JSL WriteToDMABuffer		;$01F35F	|/
 	BRA CODE_FL_01F371			;$01F363	|
 
@@ -14602,7 +14602,7 @@ CODE_FL_01F55F:					;-----------| Subroutine to get the planet name for the stat
 	LDA #$007E					;$01F593	||
 	STA $36						;$01F596	||
 	LDA #$5C20					;$01F598	||
-	STA.B CameraX_TileMirror	;$01F59B	||
+	STA.B Screen_TilePosX	;$01F59B	||
 	JSL WriteToDMABuffer		;$01F59D	|/
 	RTS							;$01F5A1	|
 
@@ -14675,7 +14675,7 @@ CODE_FL_01F604:					;			|
 	LDA #$007E					;$01F635	|
 	STA $36						;$01F638	|
 	LDA #$5B60					;$01F63A	|
-	STA.B CameraX_TileMirror						;$01F63D	|
+	STA.B Screen_TilePosX						;$01F63D	|
 	JSL WriteToDMABuffer		;$01F63F	|
 CODE_FL_01F643:					;			|
 	LDX $00B3					;$01F643	|
@@ -15335,7 +15335,7 @@ CODE_FL_01FA81:					;```````````| All icons join back up to actually draw it. A 
 	LDA #$007E					;$01FAE4	||
 	STA $36						;$01FAE7	||
 	LDA #$58E0					;$01FAE9	||\ Destination is $58E0.
-	STA.B CameraX_TileMirror						;$01FAEC	||/
+	STA.B Screen_TilePosX						;$01FAEC	||/
 	JSL WriteToDMABuffer		;$01FAEE	|/
 	RTS							;$01FAF2	|
 
@@ -15426,7 +15426,7 @@ CODE_FL_01FB34:					;```````````| Partner image is not white.
 	LDA #$007E					;$01FBA2	||
 	STA $36						;$01FBA5	||
 	LDA #$5A20					;$01FBA7	||
-	STA.B CameraX_TileMirror						;$01FBAA	||
+	STA.B Screen_TilePosX						;$01FBAA	||
 	JSL WriteToDMABuffer		;$01FBAC	|/
 	RTS							;$01FBB0	|
 

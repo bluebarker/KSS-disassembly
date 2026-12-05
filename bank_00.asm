@@ -931,7 +931,7 @@ LoadDMATable:					;-----------| Routine to write DMA data from a table in A/X to
 	INY							;$008708	||
 	INY							;$008709	||
 	LDA [$2E],Y					;$00870A	||
-	STA.B CameraX_TileMirror						;$00870C	||
+	STA.B Screen_TilePosX						;$00870C	||
 	INY							;$00870E	||
 	INY							;$00870F	|/
 	PHY							;$008710	|
@@ -1021,7 +1021,7 @@ WriteToDMABuffer:				;-----------| Routine to add $3731-$3738 into the circular 
 	STA $0102,X					;$0087BD	|| Write bytes directly to the VRAM DMA circular buffer.
 	LDA $35						;$0087C0	||
 	STA $0104,X					;$0087C2	||
-	LDA.B CameraX_TileMirror	;$0087C5	||
+	LDA.B Screen_TilePosX	;$0087C5	||
 	STA $0106,X					;$0087C7	|/
 	RTL							;$0087CA	|
 
@@ -1045,7 +1045,7 @@ WriteToDMABuffer:				;-----------| Routine to add $3731-$3738 into the circular 
 	STX $4314					;$0087F1	|/
 	LDA $32						;$0087F4	|\ Write the length.
 	STA $4315					;$0087F6	|/
-	LDA.B CameraX_TileMirror						;$0087F9	|\ Write the destination VRAM address.
+	LDA.B Screen_TilePosX						;$0087F9	|\ Write the destination VRAM address.
 	STA HW_VMADD				;$0087FB	|/
 	LDX #$02					;$0087FE	|\ Enable DMA.
 	STX HW_MDMAEN				;$008800	|/
@@ -1384,7 +1384,7 @@ UpdtLyrsCtrl:					;-----------| Routine to update layer positions and fetch cont
 	PHD							;$008A0C	|
 	LDA #$3000					;$008A0D	|\ Set DP to $30xx.
 	TCD							;$008A10	|/
-	LDA.B CameraX_TileMirror	;$008A11	|
+	LDA.B Screen_TilePosX	;$008A11	|
 	SEC							;$008A13	|
 	SBC $5B						;$008A14	|
 	STA $4F						;$008A16	|
@@ -1765,7 +1765,7 @@ WriteToDMAQueue:				;-----------| Subroutine to write $31-$38 into the VRAM DMA 
 	STA $0902,X					;$008D29	|| Write the data to the queue.
 	LDA $35						;$008D2C	||
 	STA $0904,X					;$008D2E	||
-	LDA.B CameraX_TileMirror	;$008D31	||
+	LDA.B Screen_TilePosX	;$008D31	||
 	STA $0906,X					;$008D33	|/
 	RTL							;$008D36	|
 
@@ -1837,9 +1837,9 @@ InitializeObjects:				;-----------|
 	STA $6024					;$008D94	|
 	LDA #CODE_FL_00A96A			;$008D97	|
 	STA $6026					;$008D9A	|
-	LDA #CameraX_TileMirror		;$008D9D	|
+	LDA #Screen_TilePosX		;$008D9D	|
 	STA $735A					;$008DA0	|
-	LDA #CameraY_TileMirror		;$008DA3	|
+	LDA #Screen_TilePosY		;$008DA3	|
 	STA $735C					;$008DA6	|
 	LDX.W #!Max_Obj_Count*2		;$008DA9	|
 	STX $6138					;$008DAC	|
@@ -1895,11 +1895,11 @@ CODE_FL_008E24:					;			|
 	LDX #$0006					;$008E3A	|
 CODE_FL_008E3D:					;			|
 	STZ $3043,X					;$008E3D	|
-	STZ.W CameraX_TileMirror,X	;$008E40	|
+	STZ.W Screen_TilePosX,X	;$008E40	|
 	STZ $734A,X					;$008E43	|
 	STZ $733A,X					;$008E46	|
 	STZ $3049,X					;$008E49	|
-	STZ.W CameraY_TileMirror,X	;$008E4C	|
+	STZ.W Screen_TilePosY,X	;$008E4C	|
 	STZ $7352,X					;$008E4F	|
 	STZ $7342,X					;$008E52	|
 	DEX							;$008E55	|
@@ -1992,7 +1992,7 @@ InitializeNewObject:			; X = Object slot
 	STA.W Obj_Table61BC,X		;$008F27	|
 	JSR CODE_FL_009180			;$008F2A	|
 	JSR CODE_FL_0091AC			;$008F2D	|
-	LDY.B ObjCurrent						;$008F30	|
+	LDY.B ObjCurrent			;$008F30	|
 	TXA							;$008F32	|
 	CLC							;$008F33	|
 	RTL							;$008F34	|
@@ -2360,7 +2360,7 @@ CODE_FL_009198:					;			|
 
 
 CODE_FL_0091AC:
-	LDY.B ObjCurrent						;$0091AC	|
+	LDY.B ObjCurrent			;$0091AC	|
 	BMI CODE_FL_0091DE			;$0091AE	|
 	LDA.W Obj_Table61BC,X		;$0091B0	|
 	CMP $601E					;$0091B3	|
@@ -3310,7 +3310,7 @@ AS_SetLayerXOffset:			;-----------| ActionScript instruction 2A
 	TAX							;$009794	|
 	INC.B AS_PC					;$009795	|
 	LDA.B [AS_PC]				;$009797	|
-	STA.W CameraX_TileMirror,X	;$009799	|
+	STA.W Screen_TilePosX,X	;$009799	|
 	STZ $3043,X					;$00979C	|
 	INC.B AS_PC					;$00979F	|
 	INC.B AS_PC					;$0097A1	|
@@ -3324,7 +3324,7 @@ AS_SetLayerYOffset:						;-----------| ActionScript instruction 2B
 	TAX							;$0097AC	|
 	INC.B AS_PC					;$0097AD	|
 	LDA.B [AS_PC]				;$0097AF	|
-	STA.W CameraY_TileMirror,X	;$0097B1	|
+	STA.W Screen_TilePosY,X	;$0097B1	|
 	STZ $3049,X					;$0097B4	|
 	INC.B AS_PC					;$0097B7	|
 	INC.B AS_PC					;$0097B9	|
@@ -3339,8 +3339,8 @@ AS_AddLayerXOffset:						;-----------| ActionScript instruction 2C
 	INC.B AS_PC					;$0097C5	|
 	LDA.B [AS_PC]				;$0097C7	|
 	CLC							;$0097C9	|
-	ADC.W CameraX_TileMirror,X	;$0097CA	|
-	STA.W CameraX_TileMirror,X	;$0097CD	|
+	ADC.W Screen_TilePosX,X	;$0097CA	|
+	STA.W Screen_TilePosX,X	;$0097CD	|
 	INC.B AS_PC					;$0097D0	|
 	INC.B AS_PC					;$0097D2	|
 	RTS							;$0097D4	|
@@ -3354,8 +3354,8 @@ AS_AddLayerYOffset:						;-----------| ActionScript instruction 2D
 	INC.B AS_PC					;$0097DE	|
 	LDA.B [AS_PC]				;$0097E0	|
 	CLC							;$0097E2	|
-	ADC.W CameraY_TileMirror,X	;$0097E3	|
-	STA.W CameraY_TileMirror,X	;$0097E6	|
+	ADC.W Screen_TilePosY,X	;$0097E3	|
+	STA.W Screen_TilePosY,X	;$0097E6	|
 	INC.B AS_PC					;$0097E9	|
 	INC.B AS_PC					;$0097EB	|
 	RTS							;$0097ED	|
@@ -4045,7 +4045,7 @@ CODE_FL_009C78:					;-----------|
 	JSR AS_ReadByte				;$009C87	|
 	STA $36						;$009C8A	|
 	JSR AS_ReadWord				;$009C8C	|
-	STA.B CameraX_TileMirror	;$009C8F	|
+	STA.B Screen_TilePosX	;$009C8F	|
 	JMP WriteToDMABuffer		;$009C91	|
 
 CODE_FL_009C94:					;-----------|
@@ -4132,9 +4132,9 @@ CODE_FL_009D13:					;			|
 	ASL A						;$009D16	|
 	TAX							;$009D17	|
 	LDA.w DATA_009D2C,X			;$009D18	|
-	STA.W CameraX_TileMirror,Y	;$009D1B	|
+	STA.W Screen_TilePosX,Y	;$009D1B	|
 	LDA.w DATA_009D34,X			;$009D1E	|
-	STA.W CameraY_TileMirror,Y	;$009D21	|
+	STA.W Screen_TilePosY,Y	;$009D21	|
 	INY							;$009D24	|
 	INY							;$009D25	|
 	CPY #$0008					;$009D26	|
@@ -5320,9 +5320,9 @@ CODE_FL_00A510:					;-----------|
 	STA.W Obj_VAR0,Y			;$00A513	|
 	TAX							;$00A516	|
 	JSR AS_ReadWord				;$00A517	|
-	STA.W CameraX_TileMirror,X	;$00A51A	|
+	STA.W Screen_TilePosX,X	;$00A51A	|
 	JSR AS_ReadWord				;$00A51D	|
-	STA.W CameraY_TileMirror,X	;$00A520	|
+	STA.W Screen_TilePosY,X	;$00A520	|
 	RTL							;$00A523	|
 
 CODE_FL_00A524:					;-----------|
@@ -5838,15 +5838,15 @@ CODE_FL_00A8D2:					;-----------|
 	CLC							;$00A8D5	|
 	ADC $734A,X					;$00A8D6	|
 	STA $3043,X					;$00A8D9	|
-	LDA.W CameraX_TileMirror,X	;$00A8DC	|
+	LDA.W Screen_TilePosX,X	;$00A8DC	|
 	ADC $733A,X					;$00A8DF	|
-	STA.W CameraX_TileMirror,X	;$00A8E2	|
+	STA.W Screen_TilePosX,X	;$00A8E2	|
 	LDA $3049,X					;$00A8E5	|
 	ADC $7352,X					;$00A8E8	|
 	STA $3049,X					;$00A8EB	|
-	LDA.W CameraY_TileMirror,X	;$00A8EE	|
+	LDA.W Screen_TilePosY,X	;$00A8EE	|
 	ADC $7342,X					;$00A8F1	|
-	STA.W CameraY_TileMirror,X	;$00A8F4	|
+	STA.W Screen_TilePosY,X	;$00A8F4	|
 	RTL							;$00A8F7	|
 
 CODE_FL_00A8F8:					;-----------|
@@ -5854,16 +5854,16 @@ CODE_FL_00A8F8:					;-----------|
 	RTL							;$00A8FB	|
 CODE_FL_00A8FC:					;			|
 	LDY.B ObjCurrent						;$00A8FC	|
-	LDA.W CameraX_TileMirror	;$00A8FE	|
+	LDA.W Screen_TilePosX	;$00A8FE	|
 	STA Obj_XPosition,Y					;$00A901	|
-	LDA.W CameraY_TileMirror	;$00A904	|
+	LDA.W Screen_TilePosY	;$00A904	|
 	STA Obj_YPosition,Y					;$00A907	|
 	JSR UpdateObjectSpeed		;$00A90A	|
 	JSR CODE_FL_00A7DA			;$00A90D	|
 	LDA Obj_XPosition,Y					;$00A910	|
-	STA.W CameraX_TileMirror	;$00A913	|
+	STA.W Screen_TilePosX	;$00A913	|
 	LDA Obj_YPosition,Y					;$00A916	|
-	STA.W CameraY_TileMirror	;$00A919	|
+	STA.W Screen_TilePosY	;$00A919	|
 	RTS							;$00A91C	|
 
 CODE_FL_00A91D:					;-----------|
@@ -5872,17 +5872,17 @@ CODE_FL_00A91D:					;-----------|
 CODE_FL_00A921:					;			|
 	PHX							;$00A921	|
 	LDY.B ObjCurrent						;$00A922	|
-	LDA.W CameraX_TileMirror,X	;$00A924	|
+	LDA.W Screen_TilePosX,X	;$00A924	|
 	STA Obj_XPosition,Y					;$00A927	|
-	LDA.W CameraY_TileMirror,X	;$00A92A	|
+	LDA.W Screen_TilePosY,X	;$00A92A	|
 	STA Obj_YPosition,Y					;$00A92D	|
 	JSR UpdateObjectSpeed		;$00A930	|
 	JSR CODE_FL_00A7DA			;$00A933	|
 	PLX							;$00A936	|
 	LDA Obj_XPosition,Y					;$00A937	|
-	STA.W CameraX_TileMirror,X	;$00A93A	|
+	STA.W Screen_TilePosX,X	;$00A93A	|
 	LDA Obj_YPosition,Y					;$00A93D	|
-	STA.W CameraY_TileMirror,X	;$00A940	|
+	STA.W Screen_TilePosY,X	;$00A940	|
 	RTS							;$00A943	|
 
 CODE_FL_00A944:					;-----------|
@@ -11517,8 +11517,8 @@ CODE_FL_00D883:					;			|
 	STA HDMA_Source_Index		;$00D8CD	|
 	LDX #$0004					;$00D8D0	|
 CODE_FL_00D8D3:					;			|
-	STZ.W CameraX_TileMirror,X	;$00D8D3	|
-	STZ.W CameraY_TileMirror,X	;$00D8D6	|
+	STZ.W Screen_TilePosX,X	;$00D8D3	|
+	STZ.W Screen_TilePosY,X	;$00D8D6	|
 	DEX							;$00D8D9	|
 	DEX							;$00D8DA	|
 	BPL CODE_FL_00D8D3			;$00D8DB	|
@@ -11932,8 +11932,8 @@ Reset_SNES_Debug:				;-----------| Alternative SNES reset vector, used for the d
 	STA Screen_Brightness_Mirror_PrevFrame	;$00DC5A	|/
 	STZ HDMA_Enable				;$00DC5D	| Disable all HDMA channels.
 	REP #$20					;$00DC60	|
-	STZ.W CameraX_TileMirror	;$00DC62	|
-	STZ.W CameraY_TileMirror	;$00DC65	|
+	STZ.W Screen_TilePosX	;$00DC62	|
+	STZ.W Screen_TilePosY	;$00DC65	|
 	STZ $303B					;$00DC68	|
 	STZ $3041					;$00DC6B	|
 	LDA $20						;$00DC6E	|\ 
@@ -11988,19 +11988,19 @@ Reset_SNES_Debug:				;-----------| Alternative SNES reset vector, used for the d
 	TAY							;$00DCC1	||
 	AND #!BTN_UP				;$00DCC2	||
 	BEQ .notUp					;$00DCC5	|| If up is held, move the page down.
-	LDA.W CameraY_TileMirror	;$00DCC7	||
+	LDA.W Screen_TilePosY	;$00DCC7	||
 	CLC							;$00DCCA	||
 	ADC #$0004					;$00DCCB	||
-	STA.W CameraY_TileMirror	;$00DCCE	||
+	STA.W Screen_TilePosY	;$00DCCE	||
 	STA $3041					;$00DCD1	|/
   .notUp:						;			|
 	TYA							;$00DCD4	|\ 
 	AND #!BTN_DOWN				;$00DCD5	|| 
 	BEQ .notDown				;$00DCD8	||
-	LDA.W CameraY_TileMirror	;$00DCDA	|| If down is held, mvoe the page up.
+	LDA.W Screen_TilePosY	;$00DCDA	|| If down is held, mvoe the page up.
 	SEC							;$00DCDD	||
 	SBC #$0004					;$00DCDE	||
-	STA.W CameraY_TileMirror	;$00DCE1	||
+	STA.W Screen_TilePosY	;$00DCE1	||
 	STA $3041					;$00DCE4	|/
   .notDown:						;			|
 	JMP .updatePosition			;$00DCE7	|
@@ -13392,14 +13392,14 @@ CODE_FL_00E687:
 
 CODE_FL_00E692:
 	CLC							;$00E692	|
-	ADC.W CameraX_TileMirror	;$00E693	|
-	STA.W CameraX_TileMirror	;$00E696	|
+	ADC.W Screen_TilePosX	;$00E693	|
+	STA.W Screen_TilePosX	;$00E696	|
 	RTL							;$00E699	|
 
 CODE_FL_00E69A:
 	CLC							;$00E69A	|
-	ADC.W CameraY_TileMirror	;$00E69B	|
-	STA.W CameraY_TileMirror	;$00E69E	|
+	ADC.W Screen_TilePosY	;$00E69B	|
+	STA.W Screen_TilePosY	;$00E69E	|
 	RTL							;$00E6A1	|
 
 CODE_FL_00E6A2:

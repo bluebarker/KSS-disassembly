@@ -529,7 +529,7 @@ skip $3037-$3020
 ; 2 bytes
 ; Mirror of address $3350, which is the current camera X position.
 ; Used for calculating tile positions on screen.
-CameraX_TileMirror: skip 2
+Screen_TilePosX: skip 2
 
 ; Unidentified
 skip $303D-$3039
@@ -538,7 +538,7 @@ skip $303D-$3039
 ; 2 bytes
 ; Mirror of address $3354, which is the current camera Y position.
 ; Used for calculating tile positions on screen.
-CameraY_TileMirror: skip 2
+Screen_TilePosY: skip 2
 
 ; Unidentified
 skip $304F-$303F
@@ -1719,20 +1719,60 @@ Obj_ScriptWorkRegister: skip 48
 ; === $00727A ===
 ; Each entry is three bytes long and does not correlate with object slots, rather the LoopIndex table.
 ; First two bytes are the start address of the loop to return back to when the loop reaches the end.
-; Also contains the amount of iterations left in the room in the third byte.
-Obj_LoopInfo: skip 48
+; The third byte is the amount of iterations left in the loop.
+; Size of table is uncertain.
+Obj_LoopInfo: skip 224
 
-; Unidentified
-skip $7368-$72AA
+; === $00735A - $00735C ===
+; 2 bytes each
+; The RAM addresses to use to calculate the object positions on screen.
+; These are written to usually point to $3037 and $303D, the addresses used to calculate the tile positions.
+Screen_ObjPosTileRefX: skip 2
+Screen_ObjPosTileRefY: skip 2
+
+; === $00735E - $007364 ===
+; 2 bytes each
+; Mirrors of the values of the addresses in $735A and $735C
+; "Enemy" refers to Kirby, Helper, Enemies, anything that "moves" with logic.
+; "Entity" refers to static objects such as Copy Essences, Food, particles, projectiles, etc.
+Screen_EntityPosX: skip 2
+Screen_EntityPosY: skip 2
+Screen_EnemyPosX: skip 2
+Screen_EnemyPosY: skip 2
+
+; === $007366 ===
+; 2 bytes
+; Screen shake type.
+Screen_Shake: skip 2
 
 ; === $007368 ===
 ; 2 bytes
 ; Set to 0x0001 if the game is paused. Whether it be the actual pause menu or the "quick pause".
-; Also locks the camera in place if set to anything greater than 0x0000
+; This also includes during cutscenes and during the boss defeat screen flash.
+; Will lock the camera in place if set to anything greater than 0x0000
 GamePaused: skip 2
 
-; Unidentified
-skip $7376-$736A
+; Unused
+skip 4
+
+; === $00736E ===
+; 2 bytes
+; Mirror of the current object but never actually read from?
+; Only interacted with a single time in the entire ROM at $009014 where it is written to.
+ObjCurrent_Mirror: skip 2
+
+; === $007370 ===
+; 2 bytes
+; Last object that a script was ran from?
+; Written to at the end of RunObjectScript.
+; Seems to be the same as the above where it is never actually read from.
+ObjLastScript: skip 2
+
+; === $007372 ===
+; 2 bytes
+; Mirror of the current score?
+; Unsure of its usage, needs more research.
+CurrentScore_Mirror: skip 4
 
 ; === $007376 ===
 ; 4 bytes

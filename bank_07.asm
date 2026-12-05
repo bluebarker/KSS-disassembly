@@ -844,7 +844,7 @@ CODE_87901B:
     ASL A                         ;$079041 |
     TAX                           ;$079042 |
     LDA.L DATA8_0790D1,X          ;$079043 |
-    STA.B CameraX_TileMirror      ;$079047 |
+    STA.B Screen_TilePosX      ;$079047 |
     %LoadLongToAX(CODE_879053)
     JML.L SA1_ExecuteSNES         ;$07904F |
 CODE_879053:
@@ -898,10 +898,10 @@ CODE_879069:
     CLC                                             ;$0790BF |
     ADC.W #$0006                                    ;$0790C0 |
     STA.B $34                                       ;$0790C3 |
-    LDA.B CameraX_TileMirror                        ;$0790C5 |
+    LDA.B Screen_TilePosX                        ;$0790C5 |
     CLC                                             ;$0790C7 |
     ADC.W #$0020                                    ;$0790C8 |
-    STA.B CameraX_TileMirror                        ;$0790CB |
+    STA.B Screen_TilePosX                        ;$0790CB |
     JML.L WriteToDMABuffer                          ;$0790CD |
 
 DATA8_0790D1:
@@ -927,7 +927,7 @@ CODE_079103:
     JSL.L CODE_FL_00A8D2          ;$079103 |
     LDA.W #$2200                  ;$079107 |
     SEC                           ;$07910A |
-    SBC.W CameraY_TileMirror      ;$07910B |
+    SBC.W Screen_TilePosY      ;$07910B |
     LDX.W #$0012                  ;$07910E |
   .loop:
     STA.W $7BD4,X                 ;$079111 |
@@ -987,7 +987,7 @@ CODE_07917D:
     STA.B IdentifySNES            ;$079186 |
     LDA.L DATA16_0791E7,X         ;$079188 |
     STA.W Obj_XPositionMirror,Y   ;$07918C |
-    LDA.W CameraY_TileMirror      ;$07918F |
+    LDA.W Screen_TilePosY      ;$07918F |
     CPX.W #$0002                  ;$079192 |
     BEQ CODE_87919B               ;$079195 |
     EOR.W #$FFFF                  ;$079197 |
@@ -3417,7 +3417,7 @@ CODE_07E3C3:
     LDA.W #$0100                  ;$07E3C3 |
     STA.W $303B                   ;$07E3C6 |
     STA.W $3041                   ;$07E3C9 |
-    STA.W CameraY_TileMirror                   ;$07E3CC |
+    STA.W Screen_TilePosY                   ;$07E3CC |
     LDA.W #$0010                  ;$07E3CF |
     STA.W $733E                   ;$07E3D2 |
     LDA.W #$FFF0                  ;$07E3D5 |
@@ -3427,7 +3427,7 @@ CODE_07E3C3:
     STZ.W $733E                   ;$07E3E0 |
     STZ.W $7346                   ;$07E3E3 |
     JSL.L CODE_FL_00E0BB          ;$07E3E6 |
-    STZ.W CameraY_TileMirror                   ;$07E3EA |
+    STZ.W Screen_TilePosY                   ;$07E3EA |
     JML.L DestroyUsedObject       ;$07E3ED |
 
 CODE_07E3F1:
@@ -3878,7 +3878,7 @@ CODE_07E7E7:
     STZ.W ColorAddition_Settings  ;$07E7F5 |
     STZ.W CGADSUB_Settings        ;$07E7F8 |
     REP #$20                      ;$07E7FB |
-    STZ.W CameraY_TileMirror      ;$07E7FD |
+    STZ.W Screen_TilePosY      ;$07E7FD |
     LDA.W #$0100                  ;$07E800 |
     STA.W $303F                   ;$07E803 |
     JMP.W CODE_JP_07D94D          ;$07E806 |
@@ -4228,7 +4228,7 @@ CODE_07EBAE:
     STZ.W ColorAddition_Settings  ;$07EBBC |
     STZ.W CGADSUB_Settings        ;$07EBBF |
     REP #$20                      ;$07EBC2 |
-    STZ.W CameraY_TileMirror      ;$07EBC4 |
+    STZ.W Screen_TilePosY      ;$07EBC4 |
     STZ.W $303F                   ;$07EBC7 |
     JMP.W CODE_JP_07DAE7          ;$07EBCA |
 
@@ -5508,7 +5508,7 @@ CODE_07F89A:
     TYX                           ;$07F8BA |
     STZ.W Obj_VAR0,X              ;$07F8BB |
     LDA.W #$0AF8                  ;$07F8BE |
-    STA.W CameraY_TileMirror                   ;$07F8C1 |
+    STA.W Screen_TilePosY                   ;$07F8C1 |
     STA.W $303F                   ;$07F8C4 |
     LDX.W #$05EA                  ;$07F8C7 |
     LDA.W #$000E                  ;$07F8CA |
@@ -5550,7 +5550,7 @@ CODE_JP_07F90A:
     JMP.W CODE_JP_07F90A          ;$07F92D |
 
 CODE_07F930:
-    STZ.W CameraY_TileMirror      ;$07F930 |
+    STZ.W Screen_TilePosY      ;$07F930 |
     STZ.W $7342                   ;$07F933 |
     STZ.W $7352                   ;$07F936 |
     %LoadLongToAX(DMA_07FA7F)

@@ -3397,7 +3397,7 @@ CODE_95B396:
     STA.B P1_ResetRepeat          ;$CAB3A9 |
     REP #$20                      ;$CAB3AB |
     LDA.B DSP_SRCN                ;$CAB3AD |
-    STA.B CameraX_TileMirror                     ;$CAB3AF |
+    STA.B Screen_TilePosX                     ;$CAB3AF |
     JSL.L WriteToDMABuffer     ;$CAB3B1 |
     LDA.B DSP_SRCN                ;$CAB3B5 |
     CLC                           ;$CAB3B7 |
@@ -4054,7 +4054,7 @@ CODE_15B8E1:
     LDA.W #$7000                  ;$CAB91C |
     STA.B $34                     ;$CAB91F |
     LDA.W #$5C00                  ;$CAB921 |
-    STA.B CameraX_TileMirror                     ;$CAB924 |
+    STA.B Screen_TilePosX                     ;$CAB924 |
     JML.L WriteToDMABuffer     ;$CAB926 |
 
 CODE_FN_15B92A:
@@ -5595,10 +5595,10 @@ CODE_15DABB:
     db $00,$F8,$B0,$20,$00,$02,$40,$00;$CADC19 |
     LDY.B $39                     ;$CADC21 |
     LDA.W Obj_YPosition,Y         ;$CADC23 |
-    STA.W CameraY_TileMirror                   ;$CADC26 |
+    STA.W Screen_TilePosY                   ;$CADC26 |
     LDA.W Obj_VAR3,Y              ;$CADC29 |
     BNE CODE_15DC48               ;$CADC2C |
-    LDA.W CameraY_TileMirror                   ;$CADC2E |
+    LDA.W Screen_TilePosY                   ;$CADC2E |
     CMP.W #$FF00                  ;$CADC31 |
     BPL CODE_15DC48               ;$CADC34 |
     LDA.W #$DCCC                  ;$CADC36 |
@@ -6301,9 +6301,9 @@ CODE_95E457:
     LDX.W #$0007                  ;$CAE48F |
     JSL.L CODE_FL_00A49D          ;$CAE492 |
     RTL                           ;$CAE496 |
-    LDA.W CameraX_TileMirror                   ;$CAE497 |
+    LDA.W Screen_TilePosX                   ;$CAE497 |
     STA.W Mode7_CenterX           ;$CAE49A |
-    LDA.W CameraY_TileMirror                   ;$CAE49D |
+    LDA.W Screen_TilePosY                   ;$CAE49D |
     STA.W Mode7_CenterY           ;$CAE4A0 |
     JSR.W CODE_FN_15E5B3          ;$CAE4A3 |
     LDA.W $307F                   ;$CAE4A6 |
@@ -6319,11 +6319,11 @@ CODE_95E457:
     LDA.W $307D                   ;$CAE4BC |
     JML.L CODE_FL_00A66C          ;$CAE4BF |
     JSR.W CODE_FN_15E5B3          ;$CAE4C3 |
-    LDA.W CameraX_TileMirror                   ;$CAE4C6 |
+    LDA.W Screen_TilePosX                   ;$CAE4C6 |
     CLC                           ;$CAE4C9 |
     ADC.W #$0080                  ;$CAE4CA |
     STA.W Mode7_CenterX           ;$CAE4CD |
-    LDA.W CameraY_TileMirror                   ;$CAE4D0 |
+    LDA.W Screen_TilePosY                   ;$CAE4D0 |
     CLC                           ;$CAE4D3 |
     ADC.W #$00E0                  ;$CAE4D4 |
     STA.W Mode7_CenterY           ;$CAE4D7 |
@@ -7437,11 +7437,11 @@ CODE_95F1B7:
     JML.L DestroyUsedObject       ;$CAF1B7 |
     LDA.W Obj_XPosition,Y         ;$CAF1BB |
     SEC                           ;$CAF1BE |
-    SBC.W CameraX_TileMirror                   ;$CAF1BF |
+    SBC.W Screen_TilePosX                   ;$CAF1BF |
     STA.W Obj_XPositionMirror,Y   ;$CAF1C2 |
     LDA.W Obj_YPosition,Y         ;$CAF1C5 |
     SEC                           ;$CAF1C8 |
-    SBC.W CameraY_TileMirror                   ;$CAF1C9 |
+    SBC.W Screen_TilePosY                   ;$CAF1C9 |
     STA.W Obj_YPositionMirror,Y   ;$CAF1CC |
     RTL                           ;$CAF1CF |
     LDX.W #$01C0                  ;$CAF1D0 |
@@ -7585,8 +7585,8 @@ CODE_95F325:
     JML.L DestroyUsedObject       ;$CAF356 |
 
 CODE_FN_15F35A:
-    STA.W CameraX_TileMirror                   ;$CAF35A |
-    STX.W CameraY_TileMirror                   ;$CAF35D |
+    STA.W Screen_TilePosX                   ;$CAF35A |
+    STX.W Screen_TilePosY                   ;$CAF35D |
     RTS                           ;$CAF360 |
 
 CODE_FN_15F361:

@@ -668,10 +668,10 @@
           <Value exs:type="ns1:Label" Name="VRAM_DMA_Queue_Length" Comment="" />
         </sys:Item>
         <sys:Item Key="12343">
-          <Value exs:type="ns1:Label" Name="CameraX_TileMirror" Comment="" />
+          <Value exs:type="ns1:Label" Name="Screen_TilePosX" Comment="" />
         </sys:Item>
         <sys:Item Key="12349">
-          <Value exs:type="ns1:Label" Name="CameraY_TileMirror" Comment="" />
+          <Value exs:type="ns1:Label" Name="Screen_TilePosY" Comment="" />
         </sys:Item>
         <sys:Item Key="12367">
           <Value exs:type="ns1:Label" Name="Layer_1_X" Comment="" />
