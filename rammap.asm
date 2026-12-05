@@ -1365,18 +1365,24 @@ skip $3731-$3720
 ; $3737 - 16-bit destination VRAM address
 DMA_Buffer_TempStorage: skip 8
 
-; Undefined
-skip 4
+; === $003739 ===
+; 2 bytes
+; The current object slot that is being processed in the queue.
+ObjCurrent: skip 2
 
-; 3739 is labeled as "Track" in the music debug text thing.
+; === $00373B ===
+AS_LoopIndex: skip 2
 
 ; === $00373D ===
-; 3 bytes
+; 4 bytes
 ; Current location of the program counter for executing ActionScript
-AS_PC: skip 3
+; Also includes the script execution mode at $3740
+AS_PC: skip 4
 
-; Unidentified
-skip 3
+; === $003741 ===
+; 2 bytes
+; Stores the last instruction written by the alternative ActionScript interpreter
+AS_LastAltInstr: skip 2
 
 ; === $003743 ===
 ; 2 bytes
@@ -1387,7 +1393,10 @@ Current_RNG: skip 2
 ; 10 bytes
 ; Scratch RAM.
 ; $3749, $374B, and $374D are often used for storing arguments from A/X/Y passed into function calls.
-SA1_Scratch_AXY: skip 10
+SA1_Scratch: skip 4
+Stash_A: skip 2
+Stash_X: skip 2
+Stash_Y: skip 2
 
 ; Unidentified
 skip $379C-$374F
@@ -1700,15 +1709,18 @@ Obj_VAR8: skip !Max_Obj_Count*2
 Obj_VAR9: skip !Max_Obj_Count*2
 
 ; === $00721A ===
-; Unidentified table?
-Obj_Table721A: skip 48
+; The index of the LoopInfo table entry that this object is using.
+Obj_LoopIndex: skip 48
 
 ; === $00724A ===
+; Used for various ActionScript routines, such as JSL, JSR, ASMCall, or anything that uses REG.
 Obj_ScriptWorkRegister: skip 48
 
 ; === $00727A ===
-; Table used at $0094A2
-Obj_Table727A: skip 48
+; Each entry is three bytes long and does not correlate with object slots, rather the LoopIndex table.
+; First two bytes are the start address of the loop to return back to when the loop reaches the end.
+; Also contains the amount of iterations left in the room in the third byte.
+Obj_LoopInfo: skip 48
 
 ; Unidentified
 skip $7368-$72AA

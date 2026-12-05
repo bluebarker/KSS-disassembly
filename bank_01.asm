@@ -737,7 +737,7 @@ CODE_0185FF:
 	RTS                           ;$01860F	|
 
     dw $0003,$0004,$7E20,$7400    ;$018610 |
-    dw $C003,$0008,$7E24,$6A00    ;$018618 |
+    dw $C003,$0008,$7E24,Obj_YPosition    ;$018618 |
     dw $03FF,$0400,$2000,$007E    ;$018620 |
     dw $0370,$0400,$2800,$007E    ;$018628 |
     dw $FF72,$0003,$0004,$7E24    ;$018630 |
@@ -2162,7 +2162,7 @@ CODE_819177:
 	ASL A                         ;$01917E	|
 	ASL A                         ;$01917F	|
 	JSL.L CODE_FL_00CE67          ;$019180	|
-	LDA.W $33CC                   ;$019184	|
+	LDA.W CurrentVolume                   ;$019184	|
 	AND.W #$00FF                  ;$019187	|
 	BNE CODE_819193               ;$01918A	|
 	LDA.W #$0000                  ;$01918C	|
@@ -8039,8 +8039,8 @@ CODE_01BED0:
     INC.W $6436,X                 ;$01BEF3 |
     JSL.L CODE_FL_00E0A3          ;$01BEF6 |
     JML.L DestroyUsedObject          ;$01BEFA |
-    LDX.W $6986,Y                 ;$01BEFE |
-    LDA.W $6A00,Y                 ;$01BF01 |
+    LDX.W Obj_XPosition,Y                 ;$01BEFE |
+    LDA.W Obj_YPosition,Y                 ;$01BF01 |
     CMP.W #Room_Size_Y                  ;$01BF04 |
     BCC CODE_01BF0E               ;$01BF07 |
     TYX                           ;$01BF09 |
@@ -8115,13 +8115,13 @@ CODE_01BF8A:
 	LDA.W $623C,X                 ;$01BF8E	|
 	CMP.W #$0009                  ;$01BF91	|
 	BNE CODE_01BFB5               ;$01BF94	|
-	LDA.W $6986,Y                 ;$01BF96	|
+	LDA.W Obj_XPosition,Y                 ;$01BF96	|
 	CLC                           ;$01BF99	|
 	ADC.W #$000C                  ;$01BF9A	|
 	SBC.W Obj_XPositionMirror,X                 ;$01BF9D	|
 	CMP.W #$0018                  ;$01BFA0	|
 	BCS CODE_01BFB5               ;$01BFA3	|
-	LDA.W $6A00,Y                 ;$01BFA5	|
+	LDA.W Obj_YPosition,Y                 ;$01BFA5	|
 	ADC.W #$000C                  ;$01BFA8	|
 	SBC.W Obj_YPositionMirror,X                 ;$01BFAB	|
 	CMP.W #$0018                  ;$01BFAE	|
@@ -8150,8 +8150,8 @@ CODE_01BFCD:
     JSL.L CODE_FL_00E74F          ;$01BFDD |
     JSL.L CODE_FL_D023E8          ;$01BFE1 |
     JMP.W CODE_JP_01C01B          ;$01BFE5 |
-    LDX.W $6986,Y                 ;$01BFE8 |
-    LDA.W $6A00,Y                 ;$01BFEB |
+    LDX.W Obj_XPosition,Y                 ;$01BFE8 |
+    LDA.W Obj_YPosition,Y                 ;$01BFEB |
     CMP.W #Room_Size_Y                  ;$01BFEE |
     BCC CODE_01BFF8               ;$01BFF1 |
     TYX                           ;$01BFF3 |
@@ -8167,8 +8167,8 @@ CODE_01BFF8:
 	BPL CODE_JP_01C01B            ;$01C006	|
 	LDY.B $39                     ;$01C008	|
 	CLC                           ;$01C00A	|
-	ADC.W $6A00,Y                 ;$01C00B	|
-	STA.W $6A00,Y                 ;$01C00E	|
+	ADC.W Obj_YPosition,Y                 ;$01C00B	|
+	STA.W Obj_YPosition,Y                 ;$01C00E	|
 	BRA CODE_JP_01C01B            ;$01C011	|
 
 CODE_JP_01C013:
@@ -8178,9 +8178,9 @@ CODE_JP_01C013:
 
 CODE_JP_01C01B:
 	LDY.B $39                     ;$01C01B	|
-	LDA.W $6986,Y                 ;$01C01D	|
+	LDA.W Obj_XPosition,Y                 ;$01C01D	|
 	STA.W $6892,Y                 ;$01C020	|
-	LDA.W $6A00,Y                 ;$01C023	|
+	LDA.W Obj_YPosition,Y                 ;$01C023	|
 	STA.W $690C,Y                 ;$01C026	|
 	RTL                           ;$01C029	|
 
@@ -8195,14 +8195,14 @@ CODE_01C039:
 	LDY.B $39                     ;$01C039	|
 	LDA.W #$0001                  ;$01C03B	|
 	STA.W $2250                   ;$01C03E	|
-	LDA.W $6A00,Y                 ;$01C041	|
+	LDA.W Obj_YPosition,Y                 ;$01C041	|
 	STA.W HW_MA                   ;$01C044	|
 	LDX.W #$0018                  ;$01C047	|
 	STX.W HW_MB                   ;$01C04A	|
 	SEC                           ;$01C04D	|
 	SBC.W $2308                   ;$01C04E	|
 	ADC.W #$0008                  ;$01C051	|
-	STA.W $6A00,Y                 ;$01C054	|
+	STA.W Obj_YPosition,Y                 ;$01C054	|
 	RTL                           ;$01C057	|
 
 CODE_FL_01C058:
@@ -8211,14 +8211,14 @@ CODE_FL_01C058:
 	LDA.W $3358                   ;$01C05C	|
 	SBC.W #$0024                  ;$01C05F	|
 	BCC CODE_01C06B               ;$01C062	|
-	CMP.W $6986,Y                 ;$01C064	|
+	CMP.W Obj_XPosition,Y                 ;$01C064	|
 	BCC CODE_01C06B               ;$01C067	|
 	INC.B $28                     ;$01C069	|
 
 CODE_01C06B:
 	LDA.W $3358                   ;$01C06B	|
 	ADC.W #$012C                  ;$01C06E	|
-	CMP.W $6986,Y                 ;$01C071	|
+	CMP.W Obj_XPosition,Y                 ;$01C071	|
 	BCS CODE_01C078               ;$01C074	|
 	INC.B $28                     ;$01C076	|
 
@@ -8226,20 +8226,20 @@ CODE_01C078:
 	LDA.W $335C                   ;$01C078	|
 	SBC.W #$0024                  ;$01C07B	|
 	BCC CODE_01C087               ;$01C07E	|
-	CMP.W $6A00,Y                 ;$01C080	|
+	CMP.W Obj_YPosition,Y                 ;$01C080	|
 	BCC CODE_01C087               ;$01C083	|
 	INC.B $28                     ;$01C085	|
 
 CODE_01C087:
 	LDA.W $335C                   ;$01C087	|
 	ADC.W #$00E4                  ;$01C08A	|
-	CMP.W $6A00,Y                 ;$01C08D	|
+	CMP.W Obj_YPosition,Y                 ;$01C08D	|
 	BCS CODE_01C094               ;$01C090	|
 	INC.B $28                     ;$01C092	|
 
 CODE_01C094:
-	LDX.W $6986,Y                 ;$01C094	|
-	LDA.W $6A00,Y                 ;$01C097	|
+	LDX.W Obj_XPosition,Y                 ;$01C094	|
+	LDA.W Obj_YPosition,Y                 ;$01C097	|
 	TAY                           ;$01C09A	|
 	JSL.L CODE_FL_01CE46          ;$01C09B	|
 	LDA.W #$C0A9                  ;$01C09F	|
@@ -10429,8 +10429,8 @@ TileDamageProperties_LUT:
 CODE_01D18E:
     STA.B $00                     ;$01D18E |
     STZ.B $02                     ;$01D190 |
-    LDX.W $6986,Y                 ;$01D192 |
-    LDA.W $6A00,Y                 ;$01D195 |
+    LDX.W Obj_XPosition,Y                 ;$01D192 |
+    LDA.W Obj_YPosition,Y                 ;$01D195 |
     TAY                           ;$01D198 |
     JSL.L CODE_FL_01CE46          ;$01D199 |
     LDA.W #$D1AD                  ;$01D19D |
@@ -10843,9 +10843,9 @@ CODE_81D46C:
     LDX.B $00                     ;$01D474 |
     LDY.B $02                     ;$01D476 |
     LDA.L DATA16_01DA07,X         ;$01D478 |
-    LDX.W $6986,Y                 ;$01D47C |
+    LDX.W Obj_XPosition,Y                 ;$01D47C |
     CLC                           ;$01D47F |
-    ADC.W $6A00,Y                 ;$01D480 |
+    ADC.W Obj_YPosition,Y                 ;$01D480 |
     TAY                           ;$01D483 |
     JSL.L CODE_FL_01C365          ;$01D484 |
     TYX                           ;$01D488 |
@@ -10972,8 +10972,8 @@ CODE_81D565:
     BMI CODE_81D590               ;$01D567 |
     BEQ CODE_81D590               ;$01D569 |
     LDY.B $02                     ;$01D56B |
-    LDX.W $6986,Y                 ;$01D56D |
-    LDA.W $6A00,Y                 ;$01D570 |
+    LDX.W Obj_XPosition,Y                 ;$01D56D |
+    LDA.W Obj_YPosition,Y                 ;$01D570 |
     CLC                           ;$01D573 |
     ADC.W #$0018                  ;$01D574 |
     TAY                           ;$01D577 |
@@ -11107,8 +11107,8 @@ CODE_81D683:
     LDA.B $00                     ;$01D688 |
     CMP.W #$0002                  ;$01D68A |
     BNE CODE_81D6DE               ;$01D68D |
-    LDX.W $6986,Y                 ;$01D68F |
-    LDA.W $6A00,Y                 ;$01D692 |
+    LDX.W Obj_XPosition,Y                 ;$01D68F |
+    LDA.W Obj_YPosition,Y                 ;$01D692 |
     INC A                         ;$01D695 |
     INC A                         ;$01D696 |
     SBC.L DATA16_01DA09           ;$01D697 |
@@ -11119,8 +11119,8 @@ CODE_81D683:
     TAY                           ;$01D6A5 |
     BMI CODE_81D6DE               ;$01D6A6 |
     LDY.B $02                     ;$01D6A8 |
-    LDX.W $6986,Y                 ;$01D6AA |
-    LDA.W $6A00,Y                 ;$01D6AD |
+    LDX.W Obj_XPosition,Y                 ;$01D6AA |
+    LDA.W Obj_YPosition,Y                 ;$01D6AD |
     INC A                         ;$01D6B0 |
     INC A                         ;$01D6B1 |
     CLC                           ;$01D6B2 |
@@ -11138,8 +11138,8 @@ CODE_01D6C6:
     STX.W $33C2                   ;$01D6C9 |
     LDY.B $02                     ;$01D6CC |
     CLC                           ;$01D6CE |
-    ADC.W $6A00,Y                 ;$01D6CF |
-    STA.W $6A00,Y                 ;$01D6D2 |
+    ADC.W Obj_YPosition,Y                 ;$01D6CF |
+    STA.W Obj_YPosition,Y                 ;$01D6D2 |
     STA.W $3384,Y                 ;$01D6D5 |
     INC.W $33C4                   ;$01D6D8 |
     JMP.W CODE_81D9F1             ;$01D6DB |
@@ -11160,7 +11160,7 @@ CODE_81D6F2:
     LDX.B $00                     ;$01D6FC |
     LDY.B $02                     ;$01D6FE |
     STZ.W $33B0                   ;$01D700 |
-    LDA.W $6A00,Y                 ;$01D703 |
+    LDA.W Obj_YPosition,Y                 ;$01D703 |
     INC A                         ;$01D706 |
     INC A                         ;$01D707 |
     SEC                           ;$01D708 |
@@ -11170,7 +11170,7 @@ CODE_81D6F2:
 
 CODE_81D712:
     PHA                           ;$01D712 |
-    LDA.W $6986,Y                 ;$01D713 |
+    LDA.W Obj_XPosition,Y                 ;$01D713 |
     SEC                           ;$01D716 |
     SBC.L DATA16_01DA0D,X         ;$01D717 |
     INC A                         ;$01D71B |
@@ -11199,7 +11199,7 @@ CODE_81D741:
     STA.W $33A8                   ;$01D741 |
     LDX.B $00                     ;$01D744 |
     LDY.B $02                     ;$01D746 |
-    LDA.W $6A00,Y                 ;$01D748 |
+    LDA.W Obj_YPosition,Y                 ;$01D748 |
     INC A                         ;$01D74B |
     INC A                         ;$01D74C |
     SEC                           ;$01D74D |
@@ -11209,7 +11209,7 @@ CODE_81D741:
 
 CODE_81D757:
     PHA                           ;$01D757 |
-    LDA.W $6986,Y                 ;$01D758 |
+    LDA.W Obj_XPosition,Y                 ;$01D758 |
     CLC                           ;$01D75B |
     ADC.L DATA16_01DA0D,X         ;$01D75C |
     DEC A                         ;$01D760 |
@@ -11250,13 +11250,13 @@ CODE_JP_01D789:
     STA.W $33B0                   ;$01D79C |
     PHA                           ;$01D79F |
     LDY.B $02                     ;$01D7A0 |
-    LDA.W $6A00,Y                 ;$01D7A2 |
+    LDA.W Obj_YPosition,Y                 ;$01D7A2 |
     INC A                         ;$01D7A5 |
     INC A                         ;$01D7A6 |
     CLC                           ;$01D7A7 |
     ADC.L DATA16_01DA07,X         ;$01D7A8 |
     PHA                           ;$01D7AC |
-    LDA.W $6986,Y                 ;$01D7AD |
+    LDA.W Obj_XPosition,Y                 ;$01D7AD |
     SEC                           ;$01D7B0 |
     SBC.L DATA16_01DA0D,X         ;$01D7B1 |
     INC A                         ;$01D7B5 |
@@ -11301,13 +11301,13 @@ CODE_81D7FA:
     STA.W $33B0                   ;$01D800 |
     LDX.B $00                     ;$01D803 |
     LDY.B $02                     ;$01D805 |
-    LDA.W $6A00,Y                 ;$01D807 |
+    LDA.W Obj_YPosition,Y                 ;$01D807 |
     INC A                         ;$01D80A |
     INC A                         ;$01D80B |
     CLC                           ;$01D80C |
     ADC.L DATA16_01DA07,X         ;$01D80D |
     PHA                           ;$01D811 |
-    LDA.W $6986,Y                 ;$01D812 |
+    LDA.W Obj_XPosition,Y                 ;$01D812 |
     CLC                           ;$01D815 |
     ADC.L DATA16_01DA0D,X         ;$01D816 |
     DEC A                         ;$01D81A |
@@ -11352,7 +11352,7 @@ CODE_JP_01D861:
     STZ.W $33B2                   ;$01D861 |
     LDX.B $00                     ;$01D864 |
     LDY.B $02                     ;$01D866 |
-    LDA.W $6986,Y                 ;$01D868 |
+    LDA.W Obj_XPosition,Y                 ;$01D868 |
     CMP.W $3380,Y                 ;$01D86B |
     BNE CODE_81D879               ;$01D86E |
     STZ.W $338A                   ;$01D870 |
@@ -11364,7 +11364,7 @@ CODE_81D879:
     JMP.W CODE_JP_01D93C          ;$01D87B |
 
 CODE_81D87E:
-    LDA.W $6A00,Y                 ;$01D87E |
+    LDA.W Obj_YPosition,Y                 ;$01D87E |
     CLC                           ;$01D881 |
     ADC.W #$0003                  ;$01D882 |
     SEC                           ;$01D885 |
@@ -11374,7 +11374,7 @@ CODE_81D87E:
 
 CODE_81D88F:
     PHA                           ;$01D88F |
-    LDA.W $6986,Y                 ;$01D890 |
+    LDA.W Obj_XPosition,Y                 ;$01D890 |
     CLC                           ;$01D893 |
     ADC.L DATA16_01DA0D,X         ;$01D894 |
     TAX                           ;$01D898 |
@@ -11400,7 +11400,7 @@ CODE_81D8B6:
     STY.W $338A                   ;$01D8B9 |
     LDX.B $00                     ;$01D8BC |
     LDY.B $02                     ;$01D8BE |
-    LDA.W $6A00,Y                 ;$01D8C0 |
+    LDA.W Obj_YPosition,Y                 ;$01D8C0 |
     DEC A                         ;$01D8C3 |
     CLC                           ;$01D8C4 |
     ADC.L DATA16_01DA07,X         ;$01D8C5 |
@@ -11409,7 +11409,7 @@ CODE_81D8B6:
 
 CODE_81D8CE:
     PHA                           ;$01D8CE |
-    LDA.W $6986,Y                 ;$01D8CF |
+    LDA.W Obj_XPosition,Y                 ;$01D8CF |
     CLC                           ;$01D8D2 |
     ADC.L DATA16_01DA0D,X         ;$01D8D3 |
     TAX                           ;$01D8D7 |
@@ -11437,13 +11437,13 @@ CODE_81D8F5:
     CPX.W #$0002                  ;$01D8FD |
     BNE CODE_81D939               ;$01D900 |
     LDY.B $02                     ;$01D902 |
-    LDA.W $6A00,Y                 ;$01D904 |
+    LDA.W Obj_YPosition,Y                 ;$01D904 |
     BPL CODE_01D90C               ;$01D907 |
     LDA.W #$0000                  ;$01D909 |
 
 CODE_01D90C:
     PHA                           ;$01D90C |
-    LDA.W $6986,Y                 ;$01D90D |
+    LDA.W Obj_XPosition,Y                 ;$01D90D |
     CLC                           ;$01D910 |
     ADC.L DATA16_01DA0D,X         ;$01D911 |
     TAX                           ;$01D915 |
@@ -11472,7 +11472,7 @@ CODE_81D939:
     JMP.W CODE_81D9F1             ;$01D939 |
 
 CODE_JP_01D93C:
-    LDA.W $6A00,Y                 ;$01D93C |
+    LDA.W Obj_YPosition,Y                 ;$01D93C |
     CLC                           ;$01D93F |
     ADC.W #$0003                  ;$01D940 |
     SEC                           ;$01D943 |
@@ -11482,7 +11482,7 @@ CODE_JP_01D93C:
 
 CODE_81D94D:
     PHA                           ;$01D94D |
-    LDA.W $6986,Y                 ;$01D94E |
+    LDA.W Obj_XPosition,Y                 ;$01D94E |
     SEC                           ;$01D951 |
     SBC.L DATA16_01DA0D,X         ;$01D952 |
     INC A                         ;$01D956 |
@@ -11507,7 +11507,7 @@ CODE_81D972:
     STY.W $338A                   ;$01D975 |
     LDX.B $00                     ;$01D978 |
     LDY.B $02                     ;$01D97A |
-    LDA.W $6A00,Y                 ;$01D97C |
+    LDA.W Obj_YPosition,Y                 ;$01D97C |
     DEC A                         ;$01D97F |
     CLC                           ;$01D980 |
     ADC.L DATA16_01DA07,X         ;$01D981 |
@@ -11516,7 +11516,7 @@ CODE_81D972:
 
 CODE_81D98A:
     PHA                           ;$01D98A |
-    LDA.W $6986,Y                 ;$01D98B |
+    LDA.W Obj_XPosition,Y                 ;$01D98B |
     SEC                           ;$01D98E |
     SBC.L DATA16_01DA0D,X         ;$01D98F |
     INC A                         ;$01D993 |
@@ -11543,13 +11543,13 @@ CODE_81D9AF:
     CPX.W #$0002                  ;$01D9B7 |
     BNE CODE_81D9F1               ;$01D9BA |
     LDY.B $02                     ;$01D9BC |
-    LDA.W $6A00,Y                 ;$01D9BE |
+    LDA.W Obj_YPosition,Y                 ;$01D9BE |
     BPL CODE_01D9C6               ;$01D9C1 |
     LDA.W #$0000                  ;$01D9C3 |
 
 CODE_01D9C6:
     PHA                           ;$01D9C6 |
-    LDA.W $6986,Y                 ;$01D9C7 |
+    LDA.W Obj_XPosition,Y                 ;$01D9C7 |
     SEC                           ;$01D9CA |
     SBC.L DATA16_01DA0D,X         ;$01D9CB |
     INC A                         ;$01D9CF |
@@ -11613,8 +11613,8 @@ DATA16_01DA43:
 
 CODE_FL_01DA73:
     LDY.B $39                     ;$01DA73 |
-    LDX.W $6986,Y                 ;$01DA75 |
-    LDA.W $6A00,Y                 ;$01DA78 |
+    LDX.W Obj_XPosition,Y                 ;$01DA75 |
+    LDA.W Obj_YPosition,Y                 ;$01DA78 |
     TAY                           ;$01DA7B |
 
 CODE_FL_01DA7C:

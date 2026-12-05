@@ -103,7 +103,7 @@ AS_FileDeletePrompt:
     %AS_JEQ(AS_FileSelectMainLoop)
     %AS_ASMCall(ReadPlaySFX, $00)
         db $46
-    %AS_OnTickCallback(CODE_FL_008F63)
+    %AS_OnTickCallback(InitializeObjectScript_End)
     %AS_SetPose_imm8($FF, $00)
     %AS_ASMCall(CODE_878F80, $00)
     %AS_ASMCall(CODE_878F38, $00)
