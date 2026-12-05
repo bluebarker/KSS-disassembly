@@ -2124,7 +2124,7 @@ CODE_FL_008FDF:
 	
 ProcessObjects:
 	LDA #$2000					;$008FF2	|
-	STA DecompressedDataDest					;$008FF5	|
+	STA DecompressedDataDest	;$008FF5	|
 	PEA CODE_FL_008FFE-1		;$008FF8	|
 	JMP ($6020)					;$008FFB	|
 CODE_FL_008FFE:					;			|
@@ -2132,9 +2132,9 @@ CODE_FL_008FFE:					;			|
 	STA $6336					;$009001	|
 	STA $6338					;$009004	|
 	STA $633A					;$009007	|
-	LDX ObjLinkedListStart					;$00900A	|
+	LDX ObjLinkedListStart		;$00900A	|
 CODE_FL_00900D:					;			|
-	STX.B ObjCurrent						;$00900D	|
+	STX.B ObjCurrent			;$00900D	|
 CODE_FL_00900F:					;			|
 	CPX #$0080					;$00900F	|
 	BCS CODE_FL_00900F			;$009012	|
@@ -2149,7 +2149,7 @@ CODE_FL_00900F:					;			|
 	LDA $6018					;$00902B	|
 	PHA							;$00902E	|
 CODE_FL_00902F:					;			|
-	STX.B ObjCurrent						;$00902F	|
+	STX.B ObjCurrent			;$00902F	|
 	LDA.W Obj_Table613C,X		;$009031	|
 	STA $6018					;$009034	|
 	LDA #$FFFF					;$009037	|
@@ -2164,7 +2164,7 @@ CODE_FL_00902F:					;			|
 CODE_FL_00904F:					;			|
 	LDX $6018					;$00904F	|
 	BPL CODE_FL_00900D			;$009052	|
-	STX.B ObjCurrent						;$009054	|
+	STX.B ObjCurrent			;$009054	|
 	LDA $32E2					;$009056	|
 	BEQ CODE_FL_00905F			;$009059	|
 	JSL $05EBC9					;$00905B	|
@@ -2178,11 +2178,11 @@ CODE_FL_009069:					;			|
 	JMP ($6024)					;$009070	|
 CODE_FL_009073:					;			|
 	LDA #$FFFF					;$009073	|
-	STA.B ObjCurrent						;$009076	|
+	STA.B ObjCurrent			;$009076	|
 	PEA.w CODE_FL_00907E-1		;$009078	|
 	JMP ($6022)					;$00907B	|
 CODE_FL_00907E:					;			|
-	LDY ObjLinkedListStart					;$00907E	|
+	LDY ObjLinkedListStart		;$00907E	|
 CODE_FL_009081:					;			|
 	TYX							;$009081	|
 	LDA.W Obj_Table62BC,X		;$009082	|
@@ -2195,76 +2195,72 @@ CODE_FL_009081:					;			|
 RunObjectScript:
 	LDA #$2000					;$009091	|
 	BIT.W Obj_Table62BC,X		;$009094	|
-	BPL CODE_FL_00909C			;$009097	|
-	JMP CODE_FL_00911B			;$009099	|
-CODE_FL_00909C:					;			|
-	BVS CODE_FL_009110			;$00909C	|
-	BNE CODE_FL_0090E7			;$00909E	|
-	BIT.W Obj_ScriptBank,X	;$0090A0	|
-	BMI CODE_FL_0090E2			;$0090A3	|
-	BVS CODE_FL_0090BB			;$0090A5	|
-	BEQ CODE_FL_0090B5			;$0090A7	|
+	BPL .CODE_FL_00909C			;$009097	| If $62BC+0x2000 is negative, skip all script processing.
+	JMP .CODE_FL_00911B			;$009099	|
+  .CODE_FL_00909C:				;			|
+	BVS .afterScriptRun			;$00909C	|
+	BNE .CODE_FL_0090E7			;$00909E	|
+	BIT.W Obj_ScriptBank,X		;$0090A0	|
+	BMI .runTickLoopCallback	;$0090A3	|
+	BVS .CODE_FL_0090BB			;$0090A5	|
+	BEQ .CODE_FL_0090B5			;$0090A7	|
 	%LoadLongToAX(AS_Interpret)
 	JSL SA1_ExecuteSNES			;$0090AF	|
-	BRA CODE_FL_0090E2			;$0090B3	|
-
-CODE_FL_0090B5:
+	BRA .runTickLoopCallback	;$0090B3	|
+  .CODE_FL_0090B5:
 	JSL AS_Interpret			;$0090B5	|
-	BRA CODE_FL_0090E2			;$0090B9	|
-
-CODE_FL_0090BB:
+	BRA .runTickLoopCallback	;$0090B9	|
+  .CODE_FL_0090BB:
 	DEC.W Obj_ScriptTimer,X		;$0090BB	|
-	BPL CODE_FL_0090E2			;$0090BE	|
+	BPL .runTickLoopCallback	;$0090BE	|
 	LDA.W Obj_ScriptAddress,X	;$0090C0	|
 	STA CurrentScriptPointer	;$0090C3	|
 	LDA.W Obj_ScriptBank,X		;$0090C6	|
 	STA CurrentScriptPointer+2	;$0090C9	|
 	AND #$2000					;$0090CC	|
-	BEQ CODE_FL_0090DD			;$0090CF	|
-	%LoadLongToAX(CODE_FL_009126)
+	BEQ .CODE_FL_0090DD			;$0090CF	|
+	%LoadLongToAX(.onSNES)
 	JSL SA1_ExecuteSNES			;$0090D7	|
-	BRA CODE_FL_0090E2			;$0090DB	|
-
-CODE_FL_0090DD:
+	BRA .runTickLoopCallback	;$0090DB	|
+  .CODE_FL_0090DD:
 	TXY							;$0090DD	|
 	JSL.L JumpToScript			;$0090DE	|
-CODE_FL_0090E2:					;			|
+  .runTickLoopCallback:			;			|
 	LDX.B ObjCurrent			;$0090E2	|
-	JSR ($66AA,X)				;$0090E4	|
-CODE_FL_0090E7:					;			|
+	JSR.W (Obj_TickLoopCallback,X) ;$0090E4	|
+  .CODE_FL_0090E7:				;			|
 	LDX.B ObjCurrent			;$0090E7	|
 	LDA.W Obj_TickCallbackBank,X ;$0090E9	|
-	BMI CODE_FL_009110			;$0090EC	|
+	BMI .afterScriptRun			;$0090EC	| Check if the tick callback is 0x8000 to skip
 	STA.W CurrentScriptPointer+2 ;$0090EE	|
 	LDA.W Obj_TickCallbackAddr,X ;$0090F1	|
 	STA.W CurrentScriptPointer	;$0090F4	|
 	LDA.W Obj_ScriptBank,X		;$0090F7	|
-	AND.W #$2000				;$0090FA	|
-	BEQ CODE_FL_00910B			;$0090FD	|
-	%LoadLongToAX(CODE_FL_009126)
-	JSL SA1_ExecuteSNES			;$009105	|
-	BRA CODE_FL_009110			;$009109	|
-
-CODE_FL_00910B:
+	AND.W #$2000				;$0090FA	| Check the high byte in the program bank to see if this should run on the S-CPU.
+	BEQ .scriptOnSA1			;$0090FD	|
+	%LoadLongToAX(.onSNES)
+	JSL.L SA1_ExecuteSNES		;$009105	|
+	BRA .afterScriptRun			;$009109	|
+  .scriptOnSA1:
 	TXY							;$00910B	|
-	JSL JumpToScript			;$00910C	|
-CODE_FL_009110:					;			|
+	JSL.L JumpToScript			;$00910C	|
+  .afterScriptRun:				;			|
 	LDX.B ObjCurrent			;$009110	|
 	LDA.W Obj_Table62BC,X		;$009112	|
-	ORA #$8000					;$009115	|
+	ORA.W #$8000				;$009115	|
 	STA.W Obj_Table62BC,X		;$009118	|
-CODE_FL_00911B:					;			|
+  .CODE_FL_00911B:				;			|
 	LDX.B ObjCurrent			;$00911B	|
-CODE_FL_00911D:					;			|
-	CPX #$0080					;$00911D	|
-	BCS CODE_FL_00911D			;$009120	|
-	STX $7370					;$009122	|
+  .checkObjSlot:				;			|
+	CPX.W #$0080				;$00911D	|
+	BCS .checkObjSlot			;$009120	| Lock the game if the current object slot is above 0x80
+	STX.W ObjLastScript			;$009122	|
 	RTS							;$009125	|
-CODE_FL_009126:
+  .onSNES:
 	LDX.B ObjCurrent			;$009126	|
 	TXY							;$009128	|
-	JMP [CurrentScriptPointer]	;$009129	|
-	JSR FindFreeObjectSlot		;$00912C	|
+	JMP.W [CurrentScriptPointer] ;$009129	|
+	JSR.W FindFreeObjectSlot	;$00912C	|
 	RTL							;$00912F	|
 
 
@@ -6001,7 +5997,7 @@ CODE_00AA04:
 	LDA [$14]					;$00AA16	|
 	TAY							;$00AA18	|
 	LDA $16						;$00AA19	|
-	JSR ($6630,X)				;$00AA1B	|
+	JSR (Obj_DrawCallback,X)	;$00AA1B	|
 CODE_FL_00AA1E:					;			|
 	INX							;$00AA1E	|
 	INX							;$00AA1F	|
@@ -6014,7 +6010,7 @@ CODE_FL_00AA26:
 	LDX #$0000					;$00AA29	|
 	TXA							;$00AA2C	|
 CODE_FL_00AA2D:					;			|
-	BIT.W Obj_ID,x		;$00AA2D	|
+	BIT.W Obj_ID,x				;$00AA2D	|
 	BMI CODE_FL_00AA60			;$00AA30	|
 	BIT.W Obj_SpriteMapBank,x	;$00AA32	|
 	BMI CODE_FL_00AA60			;$00AA35	|
@@ -12852,7 +12848,7 @@ CODE_FL_00E333:					;			|
 	LDA #CODE_FL_00A744			;$00E335	|
 	BRA CODE_FL_00E33A			;$00E338	|
 CODE_FL_00E33A:					;			|
-	STA.W Obj_TickLoopCallback,Y;$00E33A	|
+	STA.W Obj_TickLoopCallback,Y ;$00E33A	|
 	RTL							;$00E33D	|
 
 CODE_FL_00E33E:
@@ -12864,7 +12860,7 @@ CODE_FL_00E33E:
 	PLA							;$00E346	|
 	STA $16						;$00E347	|
 	REP #$20					;$00E349	|
-	LDX.B ObjCurrent						;$00E34B	|
+	LDX.B ObjCurrent			;$00E34B	|
 	LDY #$0000					;$00E34D	|
 	LDA [$14],Y					;$00E350	|
 	STA $7846,X					;$00E352	|
@@ -13415,7 +13411,7 @@ CODE_FL_00E6AA:
 	RTL							;$00E6B1	|
 
 DestroyUsedObject:				;			| Destroy an objects instance if it has been "used" in a prior instance (essentially making it not spawn)
-	LDX.B ObjCurrent						;$00E6B2	| e.g. food was already eaten, boss was already defeated, etc.
+	LDX.B ObjCurrent			;$00E6B2	| e.g. food was already eaten, boss was already defeated, etc.
 	LDA.W #EndScript			;$00E6B4	|
 	STA.W Obj_TickLoopCallback,X ;$00E6B7	|
 	JSL RemoveTickCallback_L	;$00E6BA	|

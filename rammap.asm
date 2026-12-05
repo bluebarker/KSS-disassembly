@@ -1473,11 +1473,11 @@ skip $6028-$601A
 ; 3 bytes
 ; Scratch RAM for pointing to script addresses to be jumped to at $009258
 ; Used for the JumpToScript subroutine.
-CurrentScriptPointer: skip 3
+CurrentScriptPointer: skip 4
 
 
 ; Unidentified
-skip $603C-$602B
+skip $603C-$602C
 
 ; The following are all tables for every object currently being executed.
 ; The size of each table is dependent on the maximum number of objects.
