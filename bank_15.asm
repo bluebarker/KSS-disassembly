@@ -4848,9 +4848,9 @@ CODE_15CC74:
     STA.W Obj_VAR1,Y              ;$CACD1A |
     LDX.W Obj_VAR4,Y              ;$CACD1D |
     JSL.L CODE_FL_059CC6          ;$CACD20 |
-    STA.W $6B6E,Y                 ;$CACD24 |
+    STA.W Obj_XSpeed,Y                 ;$CACD24 |
     TXA                           ;$CACD27 |
-    STA.W $6BE8,Y                 ;$CACD28 |
+    STA.W Obj_YSpeed,Y                 ;$CACD28 |
     RTL                           ;$CACD2B |
     JSL.L AS_ReadWord_L           ;$CACD2C |
     TAX                           ;$CACD30 |
@@ -5440,13 +5440,13 @@ CODE_15D9AA:
     LDY.B $39                     ;$CAD9D1 |
     RTL                           ;$CAD9D3 |
 
-    LDA.W CurrentContinues                   ;$CAD9D4 |
+    LDA.W Current_Continues                   ;$CAD9D4 |
     DEC A                         ;$CAD9D7 |
-    STA.W CurrentContinues                   ;$CAD9D8 |
+    STA.W Current_Continues                   ;$CAD9D8 |
     LDA.W #$0001                  ;$CAD9DB |
     STA.W ReloadMapOnUnpause      ;$CAD9DE |
     LDA.W #$0003                  ;$CAD9E1 |
-    STA.W CurrentLives                   ;$CAD9E4 |
+    STA.W Current_Lives                   ;$CAD9E4 |
     INC.W $75EF                   ;$CAD9E7 |
     JSL.L CODE_FL_0599E9          ;$CAD9EA |
     RTL                           ;$CAD9EE |
@@ -5516,13 +5516,13 @@ CODE_15DA70:
     LDA.W P1_Frame                ;$CADA7F |
     AND.W #$C0C0                  ;$CADA82 |
     BEQ CODE_15DAA6               ;$CADA85 |
-    LDA.W CurrentContinues                   ;$CADA87 |
+    LDA.W Current_Continues                   ;$CADA87 |
     DEC A                         ;$CADA8A |
-    STA.W CurrentContinues                   ;$CADA8B |
+    STA.W Current_Continues                   ;$CADA8B |
     LDA.W #$0000                  ;$CADA8E |
     STA.W ReloadMapOnUnpause      ;$CADA91 |
     LDA.W #$0003                  ;$CADA94 |
-    STA.W CurrentLives                   ;$CADA97 |
+    STA.W Current_Lives                   ;$CADA97 |
     LDA.W #$D950                  ;$CADA9A |
     LDY.W #$00CA                  ;$CADA9D |
     LDX.B $39                     ;$CADAA0 |
@@ -6253,7 +6253,7 @@ CODE_95E39C:
     JSR.W CODE_FN_15F3A6          ;$CAE407 |
     JSL.L CODE_FL_00E0A3          ;$CAE40A |
     LDA.W #$F700                  ;$CAE40E |
-    STA.W $6B6E,Y                 ;$CAE411 |
+    STA.W Obj_XSpeed,Y                 ;$CAE411 |
     TYX                           ;$CAE414 |
     STZ.W Obj_YAcceleration,X                 ;$CAE415 |
     LDA.W #$0080                  ;$CAE418 |
@@ -6552,7 +6552,7 @@ CODE_95E817:
     LDA.W #$000C                  ;$CAE831 |
     STA.W Obj_Pose,Y              ;$CAE834 |
     LDA.W #$FFF0                  ;$CAE837 |
-    STA.W $6B6E,Y                 ;$CAE83A |
+    STA.W Obj_XSpeed,Y                 ;$CAE83A |
 
 CODE_95E83D:
     JSL.L CODE_FL_00E091          ;$CAE83D |
@@ -6566,7 +6566,7 @@ CODE_95E83D:
     LDA.W #$000D                  ;$CAE857 |
     STA.W Obj_Pose,Y              ;$CAE85A |
     LDA.W #$FFF8                  ;$CAE85D |
-    STA.W $6B6E,Y                 ;$CAE860 |
+    STA.W Obj_XSpeed,Y                 ;$CAE860 |
 
 CODE_95E863:
     JSL.L CODE_FL_00E091          ;$CAE863 |
@@ -7069,7 +7069,7 @@ CODE_95ED67:
     LDX.W #$001E                  ;$CAEDA7 |
     JSL.L CODE_FL_00E55E          ;$CAEDAA |
     LDA.W #$0080                  ;$CAEDAE |
-    STA.W $6CDC,Y                 ;$CAEDB1 |
+    STA.W Obj_YAcceleration,Y                 ;$CAEDB1 |
     LDA.W #$F700                  ;$CAEDB4 |
     LDX.W #$0030                  ;$CAEDB7 |
     JSL.L CODE_FL_00E55E          ;$CAEDBA |

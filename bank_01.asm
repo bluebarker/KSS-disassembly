@@ -720,7 +720,7 @@ CODE_8185B3:
 	JSL.L DecompressData          ;$0185E9	|
 	PLB                           ;$0185ED	|
 	LDA.W #$8621                  ;$0185EE	|
-	LDX.W $32EE                   ;$0185F1	|
+	LDX.W Current_Level                   ;$0185F1	|
 	BEQ CODE_0185FF               ;$0185F4	|
 	LDA.W #$8632                  ;$0185F6	|
 	DEX                           ;$0185F9	|
@@ -753,7 +753,7 @@ CODE_JP_018654:
 	RTS                           ;$01865E	|
 
 CODE_JP_01865F:
-	LDA.W $32EE                   ;$01865F	|
+	LDA.W Current_Level                   ;$01865F	|
 	CMP.W #$0007                  ;$018662	|
 	BNE CODE_018673               ;$018665	|
 	LDA.W Current_Room                   ;$018667	|
@@ -1591,7 +1591,7 @@ CODE_FN_018C74:
 	LDA.W $32EA                   ;$018CB3	|
 	ASL A                         ;$018CB6	|
 	STA.W $32EC                   ;$018CB7	|
-	LDA.W $32EE                   ;$018CBA	|
+	LDA.W Current_Level                   ;$018CBA	|
 	ASL A                         ;$018CBD	|
 	STA.W $32F0                   ;$018CBE	|
 	LDA.W Current_Room            ;$018CC1	|
@@ -2086,8 +2086,8 @@ CODE_8190B6:
 	TAY                           ;$0190F4	|
 	LDA.B [$14],Y                 ;$0190F5	|
 	CLC                           ;$0190F7	|
-	ADC.W $32EE                   ;$0190F8	|
-	ADC.W $32EE                   ;$0190FB	|
+	ADC.W Current_Level                   ;$0190F8	|
+	ADC.W Current_Level                   ;$0190FB	|
 	TAY                           ;$0190FE	|
 	LDA.B [$14],Y                 ;$0190FF	|
 	CLC                           ;$019101	|
@@ -2176,9 +2176,9 @@ CODE_819193:
 	STZ.W $3330                   ;$01919C	|
 	STZ.W $3332                   ;$01919F	|
 	STZ.W $3334                   ;$0191A2	|
-	STZ.W RoMK_TimerEnable                   ;$0191A5	|
+	STZ.W RoMK_TimerEnable        ;$0191A5	|
 	JSR.W CODE_FN_01A5B9          ;$0191A8	|
-	INC.W ReloadRoom                   ;$0191AB	|
+	INC.W ReloadRoom              ;$0191AB	|
 
 CODE_8191AE:
 	RTL                           ;$0191AE	|
@@ -2188,7 +2188,7 @@ CODE_8191AF:
 	BEQ CODE_8191BD               ;$0191B2	|
 	LDA.W #$000F                  ;$0191B4	|
 	STA.W $3334                   ;$0191B7	|
-	INC.W RoMK_TimerEnable                   ;$0191BA	|
+	INC.W RoMK_TimerEnable        ;$0191BA	|
 
 CODE_8191BD:
 	RTL                           ;$0191BD	|
@@ -2207,7 +2207,7 @@ CODE_0191C6:
 	STA.B $16                     ;$0191CE	|
 	LDA.W #$0001                  ;$0191D0	|
 	STA.W $2250                   ;$0191D3	|
-	LDA.W Obj_XPositionMirror,X                 ;$0191D6	|
+	LDA.W Obj_XPositionMirror,X   ;$0191D6	|
 	STA.W HW_MA                   ;$0191D9	|
 	LDA.B $55                     ;$0191DC	|
 	STA.W HW_MB                   ;$0191DE	|
@@ -2215,10 +2215,10 @@ CODE_0191C6:
 CODE_JP_0191E1:
 	LDY.W #$0006                  ;$0191E1	|
 	LDA.B [$14],Y                 ;$0191E4	|
-	STA.W Kirby_X_Respawn        ;$0191E6	|
+	STA.W Kirby_X_Respawn         ;$0191E6	|
 	LDY.W #$0008                  ;$0191E9	|
 	LDA.B [$14],Y                 ;$0191EC	|
-	STA.W Kirby_Y_Respawn        ;$0191EE	|
+	STA.W Kirby_Y_Respawn         ;$0191EE	|
 	LDA.B [$14]                   ;$0191F1	|
 	BMI CODE_819254               ;$0191F3	|
 	LDY.W #$0002                  ;$0191F5	|
@@ -2236,7 +2236,7 @@ CODE_819201:
 	LDA.B [$14],Y                 ;$01920D	|
 	DEC A                         ;$01920F	|
 	DEC A                         ;$019210	|
-	CMP.W Obj_YPositionMirror,X                 ;$019211	|
+	CMP.W Obj_YPositionMirror,X   ;$019211	|
 	BEQ CODE_819218               ;$019214	|
 	BCS CODE_819223               ;$019216	|
 
@@ -13806,7 +13806,7 @@ CODE_FL_01EF32:					;-----------| Gourmet Race subroutine.
 	STA [$34],Y					;$01EF51	|
 	LDY #$05					;$01EF53	|
 	STA [$34],Y					;$01EF55	|
-	LDA $32EE					;$01EF57	|
+	LDA Current_Level					;$01EF57	|
 	ASL A						;$01EF5A	|
 	ASL A						;$01EF5B	|
 	TAX							;$01EF5C	|
@@ -14577,9 +14577,9 @@ CODE_FL_01F556:					;			|
 
 
 CODE_FL_01F55F:					;-----------| Subroutine to get the planet name for the status bar in Milky Way Wishes.
-	LDA $32EE					;$01F55F	|\ 
+	LDA Current_Level					;$01F55F	|\ 
 	ASL A						;$01F562	||
-	ADC $32EE					;$01F563	||
+	ADC Current_Level					;$01F563	||
 	TAX							;$01F566	|| Get pointer to the logo.
 	LDA.l DATA_01F5A2,X			;$01F567	||
 	TAY							;$01F56B	||
@@ -15029,11 +15029,11 @@ CODE_FL_01F8B6:					;			|
 
 
 CODE_FL_01F8B7:					;-----------| Subroutine to write the player's life count into the status bar. X = address to write to4.
-	LDA CurrentLives					;$01F8B7	|
+	LDA Current_Lives					;$01F8B7	|
 	CMP #$0064					;$01F8BA	|
 	BCC CODE_FL_01F8C5			;$01F8BD	|
 	LDA #$0063					;$01F8BF	|
-	STA CurrentLives					;$01F8C2	|
+	STA Current_Lives					;$01F8C2	|
 CODE_FL_01F8C5:					;			|
 	CMP $00B9					;$01F8C5	|
 	BEQ CODE_FL_01F8ED			;$01F8C8	|

@@ -1017,7 +1017,7 @@ Current_Level: skip 2
 
 ; === $0032F0 ===
 ; 2 bytes
-; Written as a double of $32EE whenever a room is being loaded
+; Written as a double of Current_Level whenever a room is being loaded
 ; Used to calculate offsets for loading room data
 Current_Level_x2: skip 2
 
@@ -1704,10 +1704,14 @@ Obj_VAR9: skip !Max_Obj_Count*2
 Obj_Table721A: skip 48
 
 ; === $00724A ===
-Obj_ScriptWorkRegister: skip !Max_Obj_Count*2
+Obj_ScriptWorkRegister: skip 48
+
+; === $00727A ===
+; Table used at $0094A2
+Obj_Table727A: skip 48
 
 ; Unidentified
-skip $7368-$72C4
+skip $7368-$72AA
 
 ; === $007368 ===
 ; 2 bytes
@@ -1721,12 +1725,12 @@ skip $7376-$736A
 ; === $007376 ===
 ; 4 bytes
 ; Current score
-CurrentScore: skip 4
+Current_Score: skip 4
 
 ; === $00737A ===
 ; 2 bytes
 ; Current lives count
-CurrentLives: skip 2
+Current_Lives: skip 2
 
 ; === $00737C - $00737E ===
 ; 2 bytes each
@@ -1810,7 +1814,7 @@ HelperAbilityTempPanelIndexUpdate: skip 1
 ; Seems to be an unused value for number of continues remaining.
 ; Initialized to 0x0003, and decrements each time you continue from a Game Over.
 ; This value will overflow to 0xFFFF past 0x0000.
-CurrentContinues: skip 2
+Current_Continues: skip 2
 
 ; === $007390 ===
 ; 2 bytes

@@ -282,9 +282,9 @@ CODE_078A77:
     LDA.W #$00B8                  ;$078A97 |
     STA.W Obj_YPosition,Y         ;$078A9A |
     LDA.L DATA16_078B31,X         ;$078A9D |
-    STA.W $6B6E,Y                 ;$078AA1 |
+    STA.W Obj_XSpeed,Y                 ;$078AA1 |
     LDA.W #$FA00                  ;$078AA4 |
-    STA.W $6BE8,Y                 ;$078AA7 |
+    STA.W Obj_YSpeed,Y                 ;$078AA7 |
     LDA.W #$0206                  ;$078AAA |
     JSL.L CODE_FL_00E169          ;$078AAD |
     TYX                           ;$078AB1 |
@@ -342,13 +342,13 @@ CODE_078B43:
     JSL.L CODE_FL_00E1CC          ;$078B55 |
     LDX.W Obj_VAR0,Y              ;$078B59 |
     LDA.L DATA16_078B9A,X         ;$078B5C |
-    STA.W $6B6E,Y                 ;$078B60 |
+    STA.W Obj_XSpeed,Y                 ;$078B60 |
     LDA.L DATA16_078BA2,X         ;$078B63 |
-    STA.W $6BE8,Y                 ;$078B67 |
+    STA.W Obj_YSpeed,Y                 ;$078B67 |
     LDA.L DATA16_078BAA,X         ;$078B6A |
-    STA.W $6C62,Y                 ;$078B6E |
+    STA.W Obj_XAcceleration,Y                 ;$078B6E |
     LDA.L DATA16_078BB2,X         ;$078B71 |
-    STA.W $6CDC,Y                 ;$078B75 |
+    STA.W Obj_YAcceleration,Y                 ;$078B75 |
     LDA.W #$0203                  ;$078B78 |
     JSL.L CODE_FL_00E169          ;$078B7B |
     TYX                           ;$078B7F |
@@ -440,7 +440,7 @@ CODE_078C77:
     INC.W Obj_Pose,X              ;$078C95 |
     JSL.L CODE_FL_00E097          ;$078C98 |
     LDA.W #$FA00                  ;$078C9C |
-    STA.W $6B6E,Y                 ;$078C9F |
+    STA.W Obj_XSpeed,Y                 ;$078C9F |
     LDA.W #$0122                  ;$078CA2 |
     JSL.L CODE_FL_00E169          ;$078CA5 |
     TYX                           ;$078CA9 |
@@ -509,13 +509,13 @@ CODE_078D4F:
     JSL.L CODE_FL_00E1CC          ;$078D61 |
     LDX.W Obj_VAR0,Y              ;$078D65 |
     LDA.L DATA16_078DB6,X         ;$078D68 |
-    STA.W $6B6E,Y                 ;$078D6C |
+    STA.W Obj_XSpeed,Y                 ;$078D6C |
     LDA.L DATA16_078DC6,X         ;$078D6F |
-    STA.W $6BE8,Y                 ;$078D73 |
+    STA.W Obj_YSpeed,Y                 ;$078D73 |
     LDA.L DATA16_078DD6,X         ;$078D76 |
-    STA.W $6C62,Y                 ;$078D7A |
+    STA.W Obj_XAcceleration,Y                 ;$078D7A |
     LDA.L DATA16_078DE6,X         ;$078D7D |
-    STA.W $6CDC,Y                 ;$078D81 |
+    STA.W Obj_YAcceleration,Y                 ;$078D81 |
     LDA.W #$0002                  ;$078D84 |
     STA.W Obj_VAR8,Y              ;$078D87 |
 
@@ -3963,7 +3963,7 @@ CODE_07E883:
     LDX.W #$0040                  ;$07E8AF |
     JSL.L CODE_FL_00E55E          ;$07E8B2 |
     LDA.W #$0000                  ;$07E8B6 |
-    STA.W $6BE8,Y                 ;$07E8B9 |
+    STA.W Obj_YSpeed,Y                 ;$07E8B9 |
 
 CODE_07E8BC:
     JSL.L CODE_FL_00E091          ;$07E8BC |	Softlock?
@@ -4489,7 +4489,7 @@ CODE_07EE36:
     LDA.W #$0B20                  ;$07EE4D |
     JSL.L CODE_FL_00E298          ;$07EE50 |
     LDA.W #$0060                  ;$07EE54 |
-    STA.W $6BE8,Y                 ;$07EE57 |
+    STA.W Obj_YSpeed,Y                 ;$07EE57 |
     LDA.W #$3CFF                  ;$07EE5A |
     JSL.L CODE_FL_00E169          ;$07EE5D |
     LDA.W #$3C00                  ;$07EE61 |
@@ -4557,7 +4557,7 @@ CODE_07EED4:
     LDX.W #$0004                  ;$07EF08 |
     JSL.L CODE_FL_00E193          ;$07EF0B |
     LDA.W #$FF80                  ;$07EF0F |
-    STA.W $6B6E,Y                 ;$07EF12 |
+    STA.W Obj_XSpeed,Y                 ;$07EF12 |
     LDA.W #$FB00                  ;$07EF15 |
     LDX.W #$0024                  ;$07EF18 |
     LDY.W #$0041                  ;$07EF1B |
@@ -4591,7 +4591,7 @@ CODE_07EED4:
     JSL.L CODE_FL_00E55E          ;$07EF77 |
     JSL.L CODE_FL_00E465          ;$07EF7B |
     LDA.W #$04C0                  ;$07EF7F |
-    STA.W $6B6E,Y                 ;$07EF82 |
+    STA.W Obj_XSpeed,Y                 ;$07EF82 |
     LDA.W #$FF80                  ;$07EF85 |
     LDX.W #$FFF0                  ;$07EF88 |
     LDY.W #$002A                  ;$07EF8B |

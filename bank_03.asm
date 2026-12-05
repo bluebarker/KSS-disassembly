@@ -715,7 +715,7 @@ CODE_038719:
     TAX                           ;$03871E |
     LDA.W $7AC1                   ;$03871F |
     BEQ CODE_03872B               ;$038722 |
-    LDA.W CurrentLives,X                 ;$038724 |
+    LDA.W Current_Lives,X                 ;$038724 |
     BEQ CODE_03872B               ;$038727 |
     BPL CODE_038734               ;$038729 |
 
@@ -789,9 +789,9 @@ CODE_0387AB:
     db $DB,$87,$1B,$94,$73,$02,$00,$C0;$0387D4 |
     db $F4,$87,$03,$1B,$92,$73,$01,$00;$0387DC |
     db $01                        ;$0387E4 |
-    DEC.W CurrentLives                   ;$0387E5 |
+    DEC.W Current_Lives                   ;$0387E5 |
     LDA.W #$0001                  ;$0387E8 |
-    LDX.W CurrentLives                   ;$0387EB |
+    LDX.W Current_Lives                   ;$0387EB |
     BPL CODE_0387F3               ;$0387EE |
     LDA.W #$0000                  ;$0387F0 |
 
@@ -1419,7 +1419,7 @@ CODE_FL_038D42:
     STA.W $7445,X                 ;$038D85 |
     RTL                           ;$038D88 |
     LDY.B $39                     ;$038D89 |
-    LDX.W CurrentLives,Y                 ;$038D8B |
+    LDX.W Current_Lives,Y                 ;$038D8B |
     LDA.W #$FFF9                  ;$038D8E |
     CPX.W #$0014                  ;$038D91 |
     BCS CODE_038DA6               ;$038D94 |
@@ -1432,8 +1432,8 @@ CODE_FL_038D42:
 
 CODE_038DA6:
     CLC                           ;$038DA6 |
-    ADC.W CurrentLives,Y                 ;$038DA7 |
-    STA.W CurrentLives,Y                 ;$038DAA |
+    ADC.W Current_Lives,Y                 ;$038DA7 |
+    STA.W Current_Lives,Y                 ;$038DAA |
 
 CODE_038DAD:
     RTL                           ;$038DAD |
@@ -1584,12 +1584,12 @@ CODE_038F29:
     STA.W $75D7,Y                 ;$038F44 |
     LDA.W #$FFFF                  ;$038F47 |
     STA.W $75D3,Y                 ;$038F4A |
-    LDX.W CurrentLives,Y                 ;$038F4D |
+    LDX.W Current_Lives,Y                 ;$038F4D |
     BEQ CODE_038F54               ;$038F50 |
     BPL CODE_038F57               ;$038F52 |
 
 CODE_038F54:
-    STA.W CurrentLives,Y                 ;$038F54 |
+    STA.W Current_Lives,Y                 ;$038F54 |
 
 CODE_038F57:
     LDA.W #$0000                  ;$038F57 |
@@ -3809,7 +3809,7 @@ CODE_FL_03A259:
     LDX.W AbilityTable,Y          ;$03A263 |
     LDA.L UNREACH_C4E1C5,X        ;$03A266 |
     AND.W #$00FF                  ;$03A26A |
-    STA.W CurrentLives,Y                 ;$03A26D |
+    STA.W Current_Lives,Y                 ;$03A26D |
     STA.W HelperHP,Y              ;$03A270 |
 
 CODE_03A273:
@@ -3817,7 +3817,7 @@ CODE_03A273:
 
 CODE_03A274:
     LDA.W #$0046                  ;$03A274 |
-    STA.W CurrentLives,Y                 ;$03A277 |
+    STA.W Current_Lives,Y                 ;$03A277 |
     STA.W HelperHP,Y              ;$03A27A |
     RTL                           ;$03A27D |
 
@@ -7987,10 +7987,10 @@ CODE_03C16B:
     TYX                           ;$03C16B |
     DEC.W $75CF,X                 ;$03C16C |
     BNE CODE_03C191               ;$03C16F |
-    LDA.W CurrentLives,Y                 ;$03C171 |
+    LDA.W Current_Lives,Y                 ;$03C171 |
     BEQ CODE_03C17B               ;$03C174 |
     BMI CODE_03C17B               ;$03C176 |
-    DEC.W CurrentLives,X                 ;$03C178 |
+    DEC.W Current_Lives,X                 ;$03C178 |
 
 CODE_03C17B:
     LDA.W #$0006                  ;$03C17B |
@@ -8016,7 +8016,7 @@ CODE_03C19F:
     LDA.L DATA8_03C286,X          ;$03C1AB |
     STA.B DSP_SRCN                ;$03C1AF |
     LDX.W #$0000                  ;$03C1B1 |
-    LDA.W CurrentLives,Y                 ;$03C1B4 |
+    LDA.W Current_Lives,Y                 ;$03C1B4 |
     BEQ CODE_03C1BB               ;$03C1B7 |
     BPL CODE_03C1E0               ;$03C1B9 |
 
@@ -8373,7 +8373,7 @@ CODE_03C442:
     LDA.W #$FFFF                  ;$03C44B |
     STA.W $7501,X                 ;$03C44E |
     RTL                           ;$03C451 |
-    LDA.W CurrentLives,Y                 ;$03C452 |
+    LDA.W Current_Lives,Y                 ;$03C452 |
     BEQ CODE_03C47B               ;$03C455 |
     BMI CODE_03C47B               ;$03C457 |
     LDA.W Wheelie_Rider           ;$03C459 |
@@ -10107,12 +10107,12 @@ CODE_03D017:
     BNE CODE_03D039               ;$03D01B |
     LDA.W $7435,Y                 ;$03D01D |
     BEQ CODE_03D02A               ;$03D020 |
-    LDA.W CurrentLives,Y                 ;$03D022 |
+    LDA.W Current_Lives,Y                 ;$03D022 |
     CMP.W #$0030                  ;$03D025 |
     BEQ CODE_03D032               ;$03D028 |
 
 CODE_03D02A:
-    LDA.W CurrentLives,Y                 ;$03D02A |
+    LDA.W Current_Lives,Y                 ;$03D02A |
     CMP.W #$0046                  ;$03D02D |
     BNE CODE_03D039               ;$03D030 |
 
@@ -13961,7 +13961,7 @@ CODE_03EEF2:
     PLA                           ;$03EEF9 |
     PLA                           ;$03EEFA |
     JML.L CODE_JL_04836E          ;$03EEFB |
-    LDA.W CurrentLives,Y                 ;$03EEFF |
+    LDA.W Current_Lives,Y                 ;$03EEFF |
     BEQ CODE_03EF11               ;$03EF02 |
     BMI CODE_03EF11               ;$03EF04 |
     LDA.W $368E,Y                 ;$03EF06 |
@@ -14081,7 +14081,7 @@ CODE_FL_03EFED:
     LDA.W AbilityTable,Y          ;$03EFF4 |
     CMP.W #$000D                  ;$03EFF7 |
     BNE CODE_03F03C               ;$03EFFA |
-    LDA.W CurrentLives,Y                 ;$03EFFC |
+    LDA.W Current_Lives,Y                 ;$03EFFC |
     CMP.W #$0001                  ;$03EFFF |
     BMI CODE_03F03C               ;$03F002 |
     LDA.W $36EA,X                 ;$03F004 |
@@ -14751,7 +14751,7 @@ CODE_03F4EE:
 
 CODE_FL_03F4FA:
     LDY.B $39                     ;$03F4FA |
-    LDA.W CurrentLives,Y                 ;$03F4FC |
+    LDA.W Current_Lives,Y                 ;$03F4FC |
     BEQ CODE_03F51F               ;$03F4FF |
     BMI CODE_03F51F               ;$03F501 |
     LDA.W $36C6,Y                 ;$03F503 |
@@ -14773,7 +14773,7 @@ CODE_03F520:
     RTL                           ;$03F520 |
 
 CODE_FL_03F521:
-    LDA.W CurrentLives,Y                 ;$03F521 |
+    LDA.W Current_Lives,Y                 ;$03F521 |
     BEQ CODE_03F555               ;$03F524 |
     BMI CODE_03F555               ;$03F526 |
     LDA.W $36C6,Y                 ;$03F528 |
@@ -14821,7 +14821,7 @@ CODE_03F57D:
     RTL                           ;$03F583 |
 
 CODE_03F584:
-    LDA.W CurrentLives,Y                 ;$03F584 |
+    LDA.W Current_Lives,Y                 ;$03F584 |
     BEQ CODE_03F57C               ;$03F587 |
     BMI CODE_03F57C               ;$03F589 |
     LDA.W $36C6,Y                 ;$03F58B |
@@ -15031,9 +15031,9 @@ CODE_FL_03F731:
 CODE_03F763:
     RTL                           ;$03F763 |
     LDA.W #$000A                  ;$03F764 |
-    STA.W CurrentLives,X                 ;$03F767 |
+    STA.W Current_Lives,X                 ;$03F767 |
     STA.W HelperHP,X              ;$03F76A |
-    LDA.W CurrentLives,Y                 ;$03F76D |
+    LDA.W Current_Lives,Y                 ;$03F76D |
     CMP.W #$000F                  ;$03F770 |
     LDA.W #$0005                  ;$03F773 |
     BCS CODE_03F77B               ;$03F776 |
@@ -15041,10 +15041,10 @@ CODE_03F763:
 
 CODE_03F77B:
     STA.B IdentifySNES            ;$03F77B |
-    LDA.W CurrentLives,Y                 ;$03F77D |
+    LDA.W Current_Lives,Y                 ;$03F77D |
     SEC                           ;$03F780 |
     SBC.B IdentifySNES            ;$03F781 |
-    STA.W CurrentLives,Y                 ;$03F783 |
+    STA.W Current_Lives,Y                 ;$03F783 |
     RTL                           ;$03F786 |
 
 CODE_FL_03F787:

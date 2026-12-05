@@ -1340,7 +1340,7 @@
           <Value exs:type="ns1:Label" Name="PlayerScore" Comment="" />
         </sys:Item>
         <sys:Item Key="29562">
-          <Value exs:type="ns1:Label" Name="CurrentLives" Comment="" />
+          <Value exs:type="ns1:Label" Name="Current_Lives" Comment="" />
         </sys:Item>
         <sys:Item Key="29564">
           <Value exs:type="ns1:Label" Name="KirbyHP" Comment="" />
@@ -2195,7 +2195,7 @@
           <Value exs:type="ns1:Label" Name="AS_ReadWord_L" Comment="" />
         </sys:Item>
         <sys:Item Key="37464">
-          <Value exs:type="ns1:Label" Name="LongCall_6028" Comment="" />
+          <Value exs:type="ns1:Label" Name="JumpToScript" Comment="" />
         </sys:Item>
         <sys:Item Key="37467">
           <Value exs:type="ns1:Label" Name="RemoveTickCallback_L" Comment="" />

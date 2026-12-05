@@ -2227,7 +2227,7 @@ CODE_FL_0090BB:
 
 CODE_FL_0090DD:
 	TXY							;$0090DD	|
-	JSL.L LongCall_6028			;$0090DE	|
+	JSL.L JumpToScript			;$0090DE	|
 CODE_FL_0090E2:					;			|
 	LDX.B $39					;$0090E2	|
 	JSR ($66AA,X)				;$0090E4	|
@@ -2247,7 +2247,7 @@ CODE_FL_0090E7:					;			|
 
 CODE_FL_00910B:
 	TXY							;$00910B	|
-	JSL LongCall_6028			;$00910C	|
+	JSL JumpToScript			;$00910C	|
 CODE_FL_009110:					;			|
 	LDX $39						;$009110	|
 	LDA.W Obj_Table62BC,X		;$009112	|
@@ -2483,8 +2483,8 @@ AS_ReadWord_L:
 	RTL							;$009257	|
 
 
-LongCall_6028:
-	JMP [CurrentScriptPointer]					;$009258	| - Seems to be used to jump to one of the entry points at $00DE6B.
+JumpToScript:
+	JMP [CurrentScriptPointer]	;$009258	| - Seems to be used to jump to one of the entry points at $00DE6B.
 ; For when there is an ASMCall in an ActionScript
 
 RemoveTickCallback_L:
@@ -3581,7 +3581,7 @@ AS_AsmCall:						;-----------| ActionScript instruction Cx
 CODE_FL_009973:					;			|
 	TYX							;$009973	|
 	LDA.W Obj_ScriptWorkRegister,Y					;$009974	|
-	JSL LongCall_6028			;$009977	|
+	JSL JumpToScript			;$009977	|
 	LDY $39						;$00997B	|
 	STA.W Obj_ScriptWorkRegister,Y					;$00997D	|
 	INC.B AS_PC					;$009980	|
@@ -3653,7 +3653,7 @@ AS_StopAccel:					;-----------| ActionScript instruction 25
 AS_SetXSpeed:					;-----------| ActionScript instruction 8x
 	INC.B AS_PC					;$0099F1	|
 	LDA.B [AS_PC]				;$0099F3	|
-	STA $6B6E,Y					;$0099F5	|
+	STA Obj_XSpeed,Y					;$0099F5	|
 	INC.B AS_PC					;$0099F8	|
 	INC.B AS_PC					;$0099FA	|
 	RTS							;$0099FC	|
@@ -3661,7 +3661,7 @@ AS_SetXSpeed:					;-----------| ActionScript instruction 8x
 AS_SetYSpeed:					;-----------| ActionScript instruction 9x
 	INC.B AS_PC					;$0099FD	|
 	LDA.B [AS_PC]				;$0099FF	|
-	STA $6BE8,Y					;$009A01	|
+	STA Obj_YSpeed,Y					;$009A01	|
 	INC.B AS_PC					;$009A04	|
 	INC.B AS_PC					;$009A06	|
 	RTS							;$009A08	|
@@ -3669,7 +3669,7 @@ AS_SetYSpeed:					;-----------| ActionScript instruction 9x
 AS_SetXAccel:					;-----------| ActionScript instruction Ax
 	INC.B AS_PC					;$009A09	|
 	LDA.B [AS_PC]				;$009A0B	|
-	STA $6C62,Y					;$009A0D	|
+	STA Obj_XAcceleration,Y					;$009A0D	|
 	INC.B AS_PC					;$009A10	|
 	INC.B AS_PC					;$009A12	|
 	RTS							;$009A14	|
@@ -3677,7 +3677,7 @@ AS_SetXAccel:					;-----------| ActionScript instruction Ax
 AS_SetYAccel:					;-----------| ActionScript instruction Bx
 	INC.B AS_PC					;$009A15	|
 	LDA.B [AS_PC]				;$009A17	|
-	STA $6CDC,Y					;$009A19	|
+	STA Obj_YAcceleration,Y					;$009A19	|
 	INC.B AS_PC					;$009A1C	|
 	INC.B AS_PC					;$009A1E	|
 	RTS							;$009A20	|
@@ -3790,8 +3790,8 @@ CODE_FL_009AC5:					;-----------|
 	INC.B AS_PC					;$009AC5	|
 	LDA.B [AS_PC]				;$009AC7	|
 	CLC							;$009AC9	|
-	ADC $6BE8,Y					;$009ACA	|
-	STA $6BE8,Y					;$009ACD	|
+	ADC Obj_YSpeed,Y					;$009ACA	|
+	STA Obj_YSpeed,Y					;$009ACD	|
 	INC.B AS_PC					;$009AD0	|
 	INC.B AS_PC					;$009AD2	|
 	RTS							;$009AD4	|
@@ -5229,9 +5229,9 @@ CODE_FL_00A446:					;-----------|
 CODE_FL_00A44F:					;-----------|
 	LDY $39						;$00A44F	|
 	JSL AS_ReadWord_L			;$00A451	|
-	STA $6C62,Y					;$00A455	|
+	STA Obj_XAcceleration,Y					;$00A455	|
 	JSL AS_ReadWord_L			;$00A458	|
-	STA $6CDC,Y					;$00A45C	|
+	STA Obj_YAcceleration,Y					;$00A45C	|
 	RTL							;$00A45F	|
 
 CODE_FL_00A460:					;-----------|
@@ -5541,7 +5541,7 @@ CODE_FL_00A6C9:					;-----------|
 	BRA CODE_FL_00A6E0			;$00A6D6	|
 CODE_FL_00A6D8:					;			|
 	TAX							;$00A6D8	|
-	LDA $05EE8B,X				;$00A6D9	|
+	LDA DATA8_05EE8B,X			;$00A6D9	|
 	AND #$00FF					;$00A6DD	|
 CODE_FL_00A6E0:					;			|
 	PLX							;$00A6E0	|
@@ -5557,7 +5557,6 @@ EndScript_L:					;-----------| Subroutine called when an ActionScript ends.
 	RTL							;$00A6EB	|
 EndScript:						;			|
 	RTS							;$00A6EC	|
-
 
 CODE_FL_00A6ED:					;-----------|
 	JSR CODE_FL_00A6F1			;$00A6ED	|
@@ -5622,7 +5621,7 @@ CODE_FL_00A744:					;			|
 	JSR CODE_FL_00A7B8			;$00A747	|
 	LDY $39						;$00A74A	|
 	LDX.W Obj_VAR2,Y			;$00A74C	|
-	LDA Obj_XSpeed,X					;$00A74F	|
+	LDA Obj_XSpeed,X			;$00A74F	|
 	JSR CODE_FL_00A802			;$00A752	|
 	STA $6892,Y					;$00A755	|
 	LDA $6A00,Y					;$00A758	|
@@ -5637,11 +5636,11 @@ CODE_FL_00A763:					;			|
 	JSR CODE_FL_00A7B8			;$00A766	|
 	LDY $39						;$00A769	|
 	LDX.W Obj_VAR2,Y			;$00A76B	|
-	LDA Obj_XSpeed,X					;$00A76E	|
+	LDA Obj_XSpeed,X			;$00A76E	|
 	JSR CODE_FL_00A802			;$00A771	|
 	STA $6892,Y					;$00A774	|
 	LDX.W Obj_VAR2,Y			;$00A777	|
-	LDA Obj_YSpeed,X					;$00A77A	|
+	LDA Obj_YSpeed,X			;$00A77A	|
 	JSR CODE_FL_00A7ED			;$00A77D	|
 	STA $690C,Y					;$00A780	|
 	RTS							;$00A783	|
@@ -5679,9 +5678,9 @@ CODE_FL_00A7B4:					;-----------|
 	RTL							;$00A7B7	|
 CODE_FL_00A7B8:					;			|
 	LDY $39						;$00A7B8	|
-	LDA $6B6E,Y					;$00A7BA	|
+	LDA Obj_XSpeed,Y			;$00A7BA	|
 	JSR CODE_FL_00A802			;$00A7BD	|
-	LDA $6BE8,Y					;$00A7C0	|
+	LDA Obj_YSpeed,Y			;$00A7C0	|
 	BRA CODE_FL_00A7ED			;$00A7C3	|
 
 CODE_FL_00A7C5:					;-----------|
@@ -5689,20 +5688,20 @@ CODE_FL_00A7C5:					;-----------|
 	RTL							;$00A7C8	|
 CODE_FL_00A7C9:					;			|
 	LDY $39						;$00A7C9	|
-	LDA $6B6E,Y					;$00A7CB	|
+	LDA Obj_XSpeed,Y			;$00A7CB	|
 	EOR #$FFFF					;$00A7CE	|
 	INC A						;$00A7D1	|
 	JSR CODE_FL_00A802			;$00A7D2	|
-	LDA $6BE8,Y					;$00A7D5	|
+	LDA Obj_YSpeed,Y			;$00A7D5	|
 	BRA CODE_FL_00A7ED			;$00A7D8	|
 
 CODE_FL_00A7DA:					;-----------|
 	LDY $39						;$00A7DA	|
-	LDA $6B6E,Y					;$00A7DC	|
+	LDA Obj_XSpeed,Y			;$00A7DC	|
 	EOR #$FFFF					;$00A7DF	|
 	INC A						;$00A7E2	|
 	JSR CODE_FL_00A802			;$00A7E3	|
-	LDA $6BE8,Y					;$00A7E6	|
+	LDA Obj_YSpeed,Y			;$00A7E6	|
 	EOR #$FFFF					;$00A7E9	|
 	INC A						;$00A7EC	|
 CODE_FL_00A7ED:					;			|
@@ -5734,20 +5733,20 @@ CODE_FL_00A817:
 
 UpdateObjectSpeed:				;-----------|
 	LDY $39						;$00A81B	|
-	LDA $6C62,Y					;$00A81D	|
+	LDA Obj_XAcceleration,Y					;$00A81D	|
 	CLC							;$00A820	|
-	ADC $6B6E,Y					;$00A821	|
-	STA $6B6E,Y					;$00A824	|
-	LDA $6CDC,Y					;$00A827	|
+	ADC Obj_XSpeed,Y			;$00A821	|
+	STA Obj_XSpeed,Y			;$00A824	|
+	LDA Obj_YAcceleration,Y					;$00A827	|
 	CLC							;$00A82A	|
-	ADC $6BE8,Y					;$00A82B	|
-	STA $6BE8,Y					;$00A82E	|
+	ADC Obj_YSpeed,Y			;$00A82B	|
+	STA Obj_YSpeed,Y			;$00A82E	|
 	RTS							;$00A831	|
 
 
 CODE_FL_00A832:					;-----------|
-	LDA $6B6E,Y					;$00A832	|
-	LDX $6BE8,Y					;$00A835	|
+	LDA Obj_XSpeed,Y			;$00A832	|
+	LDX Obj_YSpeed,Y			;$00A835	|
 	JSL $059CC6					;$00A838	|
 	LDA $04						;$00A83C	|
 	AND #$FF00					;$00A83E	|
@@ -8489,7 +8488,7 @@ AS_SubgameTitle:
 	%AS_ASMCall(CODE_FL_00A47B, $01)
 	dl CODE_87D5CD
 AS_GameOver:
-	%AS_MOV_reg_abs(CurrentContinues)
+	%AS_MOV_reg_abs(Current_Continues)
 	%AS_MOV_var_reg(0)
 	%AS_JML($CAD6DF)
 AS_MinigameTitleDemo:
@@ -8679,7 +8678,7 @@ CODE_FL_00BF54:
 	BRA CODE_FL_00BF6B			;$00BF61	|
 
 CODE_FL_00BF63:
-	LDA $32EE					;$00BF63	|
+	LDA Current_Level					;$00BF63	|
 	ORA Current_Room			;$00BF66	|
 	BNE CODE_FL_00BF71			;$00BF69	|
 CODE_FL_00BF6B:					;			|
@@ -8702,7 +8701,7 @@ CODE_FL_00BF8A:					;			|
 	PLA							;$00BF8F	|
 	DEC A						;$00BF90	|
 	BNE CODE_FL_00BF8A			;$00BF91	|
-	LDA $32EE					;$00BF93	|
+	LDA Current_Level					;$00BF93	|
 	CMP #$0007					;$00BF96	|
 	BNE CODE_FL_00BFAD			;$00BF99	|
 	LDA #$000D					;$00BF9B	|
@@ -8760,7 +8759,7 @@ CODE_FL_00BFF6:
 CODE_FL_00BFFD:
 	LDA ReloadRoom				;$00BFFD	|
 	BMI CODE_FL_00C05E			;$00C000	|
-	LDA $32EE					;$00C002	|
+	LDA Current_Level					;$00C002	|
 	CMP #$0005					;$00C005	|
 	BCS CODE_FL_00C011			;$00C008	|
 	LDA.W #!GameState_MainLevel	;$00C00A	|
@@ -8962,7 +8961,7 @@ GameState_NormalLevel:			;-----------| Game Mode 03 - Normal level (including No
 	JSL CODE_FL_00BCDE			;$00C1F9	|
 	JSL CODE_FL_00BCDE			;$00C1FD	|
 	STZ $73A6					;$00C201	|
-	STZ WarpType		;$00C204	|
+	STZ WarpType				;$00C204	|
 	JSL CODE_FL_00CBF4			;$00C207	|
 	STZ ReloadRoom				;$00C20B	|
 	LDA Current_SubGame			;$00C20E	|
@@ -9022,9 +9021,9 @@ GameState_NormalLevel:			;-----------| Game Mode 03 - Normal level (including No
 	JSL.L $CF63F8				;$00C28F	|
   .afterTimer:					;			|
 	LDA.W ReloadRoom			;$00C293	|
-	BNE .CODE_FL_00C29B			;$00C296	|
+	BNE .WarpSomewhere			;$00C296	|
 	JMP.W .StateLoop			;$00C298	|
-  .CODE_FL_00C29B:
+  .WarpSomewhere:
 	LDA.W WarpType				;$00C29B	|\ 
 	CMP.W #$0005				;$00C29E	||\ Hardlock the game if outside the defined range. 
   - BCS -						;$00C2A1	||/
@@ -9047,7 +9046,7 @@ Warp_Normal:					;-----------| Normal level, submode 0
 	JMP CODE_FL_00C365			;$00C2BE	|
 
 CODE_FL_00C2C1:
-	LDA $32EE					;$00C2C1	|
+	LDA Current_Level			;$00C2C1	|
 	CMP #$0006					;$00C2C4	|
 	BEQ CODE_FL_00C2CC			;$00C2C7	|
 	JMP CODE_FL_00C365			;$00C2C9	|
@@ -9198,7 +9197,7 @@ CODE_FL_00C42C:					;			|
 	RTL							;$00C432	|
 
 CODE_FL_00C433:					;-----------| Normal level, submode 3, routine 4
-	LDA $32EE					;$00C433	|
+	LDA Current_Level					;$00C433	|
 	INC A						;$00C436	|
 	CMP #$0005					;$00C437	|
 	BNE CODE_FL_00C441			;$00C43A	|
@@ -9213,7 +9212,7 @@ CODE_FL_00C449:					;			|
 	STA $7A69					;$00C449	|
 	LDA #$0009					;$00C44C	|
 	JSL CODE_FL_00EAB0			;$00C44F	|
-	LDA $32EE					;$00C453	|
+	LDA Current_Level					;$00C453	|
 	CMP #$0006					;$00C456	|
 	BCS CODE_FL_00C462			;$00C459	|
 	LDA #$0006					;$00C45B	|
@@ -9232,7 +9231,7 @@ CODE_FL_00C469:					;-----------| Normal level, submode 3, routine 5
 	LDA #$0009					;$00C47A	|
 	JSL CODE_FL_00EAB0			;$00C47D	|
 	LDA.W #!GameState_DynaGoal	;$00C481	|
-	LDX $32EE					;$00C484	|
+	LDX Current_Level					;$00C484	|
 	CPX #$0007					;$00C487	|
 	BNE CODE_FL_00C496			;$00C48A	|
 	LDA #$0001					;$00C48C	|
@@ -9406,7 +9405,7 @@ CODE_FL_00C5FD:					;-----------| Game Mode 09 - Dynablade cannon game, Milky Wa
 	INC $7B57					;$00C610	|
 	LDA Current_SubGame			;$00C613	|
 	STA $73B0					;$00C616	|
-	LDA $32EE					;$00C619	|
+	LDA Current_Level					;$00C619	|
 	STA $73B2					;$00C61C	|
 	STZ ReloadRoom				;$00C61F	|
 	LDA #$FFFF					;$00C622	|
@@ -9449,7 +9448,7 @@ CODE_FL_00C672:
 	LDA #$0001					;$00C672	|
 	STA ReloadMapOnUnpause		;$00C675	|
 	STZ $7A95					;$00C678	|
-	LDA $32EE					;$00C67B	|
+	LDA Current_Level					;$00C67B	|
 	STA $73B2					;$00C67E	|
 	LDA Current_Room			;$00C681	|
 	STA $73B4					;$00C684	|
@@ -9469,7 +9468,7 @@ CODE_FL_00C6AE:					;			|
 	JSL CODE_FL_00BD70			;$00C6B1	|
 	INC $7A97					;$00C6B5	|
 	SEP #$20					;$00C6B8	|
-	LDA $32EE					;$00C6BA	|
+	LDA Current_Level					;$00C6BA	|
 	STA $7A96					;$00C6BD	|
 	REP #$20					;$00C6C0	|
 	LDA $7A95					;$00C6C2	|
@@ -9555,7 +9554,7 @@ CODE_FL_00C77A:					;-----------| Game Mode 0C - The Arena
 	LDA #$0001					;$00C77A	|
 	STA $73A6					;$00C77D	|
 	STZ $7AA5					;$00C780	|
-	STZ $32EE					;$00C783	|
+	STZ Current_Level					;$00C783	|
 	STZ Current_Room			;$00C786	|
 	JSL OnLevelEntry			;$00C789	|
 CODE_FL_00C78D:					;			|
@@ -9574,7 +9573,7 @@ CODE_FL_00C79F:					;			|
 	LDA Current_SubGame			;$00C7B1	|
 	CMP.W #!SubGame_Arena		;$00C7B4	|
 	BNE CODE_FL_00C7C9			;$00C7B7	|
-	LDA $32EE					;$00C7B9	|
+	LDA Current_Level					;$00C7B9	|
 	CMP #$0000					;$00C7BC	|
 	BNE CODE_FL_00C7C9			;$00C7BF	|
 	LDA Current_Room			;$00C7C1	|
@@ -9615,7 +9614,7 @@ GameState_TitleSubgamePreview:	;-----------| Game Mode 0F - Main title screen su
 	STA $32EC					;$00C814	|
 	LDA.l DemoScreenData+2,X	;$00C817	|
 	AND #$00FF					;$00C81B	|
-	STA $32EE					;$00C81E	|
+	STA Current_Level					;$00C81E	|
 	ASL A						;$00C821	|
 	STA $32F0					;$00C822	|
 	LDA.l DemoScreenData+3,X	;$00C825	|
@@ -11526,9 +11525,9 @@ CODE_FL_00D8D3:					;			|
 
 CODE_FL_00D8DE:
 	LDA #$0003					;$00D8DE	|
-	STA CurrentLives			;$00D8E1	|
+	STA Current_Lives			;$00D8E1	|
 	LDA #$0003					;$00D8E4	|
-	STA CurrentContinues		;$00D8E7	|
+	STA Current_Continues		;$00D8E7	|
 	RTL							;$00D8EA	|
 
 CODE_FL_00D8EB:
@@ -11548,7 +11547,7 @@ CODE_FL_00D8EB:
 	JSL $03A04A					;$00D913	|
 	STZ $7372					;$00D917	|
 	STZ $7374					;$00D91A	|
-	STZ CurrentScore			;$00D91D	|
+	STZ Current_Score			;$00D91D	|
 	STZ $7378					;$00D920	|
 	LDA #$D92E					;$00D923	|
 	LDX #$0000					;$00D926	|
@@ -12972,9 +12971,9 @@ CODE_FL_00E3F5:
 	JSL $059CC6					;$00E40F	|
 	TYX							;$00E413	|
 	LDY $39						;$00E414	|
-	STA $6BE8,Y					;$00E416	|
+	STA Obj_YSpeed,Y					;$00E416	|
 	TXA							;$00E419	|
-	STA $6B6E,Y					;$00E41A	|
+	STA Obj_XSpeed,Y					;$00E41A	|
 	RTL							;$00E41D	|
 
 CODE_FL_00E41E:
@@ -12995,11 +12994,11 @@ CODE_FL_00E41E:
 	LDA.W Obj_VAR1,Y			;$00E442	|
 	CLC							;$00E445	|
 	ADC $00						;$00E446	|
-	STA $6B6E,Y					;$00E448	|
+	STA Obj_XSpeed,Y					;$00E448	|
 	LDA $781E,Y					;$00E44B	|
 	CLC							;$00E44E	|
 	ADC $02						;$00E44F	|
-	STA $6BE8,Y					;$00E451	|
+	STA Obj_YSpeed,Y					;$00E451	|
 	RTL							;$00E454	|
 	CLC							;$00E455	|
 	ADC.W Obj_VAR1,Y			;$00E456	|
@@ -13035,46 +13034,46 @@ CODE_FL_00E482:
 	RTL							;$00E489	|
 
 CODE_FL_00E48A:
-	STA $6B6E,Y					;$00E48A	|
+	STA Obj_XSpeed,Y					;$00E48A	|
 	TXA							;$00E48D	|
-	STA $6BE8,Y					;$00E48E	|
+	STA Obj_YSpeed,Y					;$00E48E	|
 	RTL							;$00E491	|
 
 CODE_FL_00E492:
-	STA $6C62,Y					;$00E492	|
+	STA Obj_XAcceleration,Y					;$00E492	|
 	TXA							;$00E495	|
-	STA $6CDC,Y					;$00E496	|
+	STA Obj_YAcceleration,Y					;$00E496	|
 	RTL							;$00E499	|
 
 CODE_FL_00E49A:
-	STA $6B6E,Y					;$00E49A	|
+	STA Obj_XSpeed,Y					;$00E49A	|
 	TXA							;$00E49D	|
-	STA $6C62,Y					;$00E49E	|
+	STA Obj_XAcceleration,Y					;$00E49E	|
 	RTL							;$00E4A1	|
 
 CODE_FL_00E4A2:
-	STA $6BE8,Y					;$00E4A2	|
+	STA Obj_YSpeed,Y					;$00E4A2	|
 	TXA							;$00E4A5	|
-	STA $6CDC,Y					;$00E4A6	|
+	STA Obj_YAcceleration,Y					;$00E4A6	|
 	RTL							;$00E4A9	|
 
 CODE_FL_00E4AA:
-	STA $6B6E,Y					;$00E4AA	|
+	STA Obj_XSpeed,Y					;$00E4AA	|
 	TXA							;$00E4AD	|
 	JMP CODE_FL_00E17F			;$00E4AE	|
 
 CODE_FL_00E4B1:
-	STA $6BE8,Y					;$00E4B1	|
+	STA Obj_YSpeed,Y					;$00E4B1	|
 	TXA							;$00E4B4	|
 	JMP CODE_FL_00E17F			;$00E4B5	|
 
 CODE_FL_00E4B8:
-	STA $6C62,Y					;$00E4B8	|
+	STA Obj_XAcceleration,Y					;$00E4B8	|
 	TXA							;$00E4BB	|
 	JMP CODE_FL_00E17F			;$00E4BC	|
 
 CODE_FL_00E4BF:
-	STA $6CDC,Y					;$00E4BF	|
+	STA Obj_YAcceleration,Y					;$00E4BF	|
 	TXA							;$00E4C2	|
 	JMP CODE_FL_00E17F			;$00E4C3	|
 
@@ -13117,7 +13116,7 @@ CODE_FL_00E4FA:					;			|
 	EOR #$FFFF					;$00E4FF	|
 	INC A						;$00E502	|
 CODE_FL_00E503:					;			|
-	STA $6B6E,Y					;$00E503	|
+	STA Obj_XSpeed,Y					;$00E503	|
 	RTL							;$00E506	|
 
 CODE_FL_00E507:
@@ -13127,7 +13126,7 @@ CODE_FL_00E507:
 	EOR #$FFFF					;$00E50F	|
 	INC A						;$00E512	|
 CODE_FL_00E513:					;			|
-	STA $6BE8,Y					;$00E513	|
+	STA Obj_YSpeed,Y					;$00E513	|
 	RTL							;$00E516	|
 
 CODE_FL_00E517:
@@ -13154,9 +13153,9 @@ CODE_FL_00E52E:					;			|
 CODE_FL_00E537:					;			|
 	LDY $39						;$00E537	|
 CODE_FL_00E539:
-	STA $6B6E,Y					;$00E539	|
+	STA Obj_XSpeed,Y					;$00E539	|
 	TXA							;$00E53C	|
-	STA $6BE8,Y					;$00E53D	|
+	STA Obj_YSpeed,Y					;$00E53D	|
 	RTL							;$00E540	|
 CODE_FL_00E541:
 	PHX							;$00E541	|
@@ -13175,12 +13174,12 @@ CODE_FL_00E54C:					;			|
 CODE_FL_00E555:					;			|
 	LDY $39						;$00E555	|
 CODE_FL_00E557:					;
-	STA $6B6E,Y					;$00E557	|
+	STA Obj_XSpeed,Y					;$00E557	|
 	TXA							;$00E55A	|
 	JMP CODE_FL_00E17F			;$00E55B	|
 
 CODE_FL_00E55E:
-	STA $6BE8,Y					;$00E55E	|
+	STA Obj_YSpeed,Y					;$00E55E	|
 	TXA							;$00E561	|
 	JMP CODE_FL_00E17F			;$00E562	|
 
@@ -13209,9 +13208,9 @@ CODE_FL_00E579:					;			|
 CODE_FL_00E582:					;			|
 	PHY							;$00E582	|
 	LDY $39						;$00E583	|
-	STA $6B6E,Y					;$00E585	|
+	STA Obj_XSpeed,Y					;$00E585	|
 	TXA							;$00E588	|
-	STA $6BE8,Y					;$00E589	|
+	STA Obj_YSpeed,Y					;$00E589	|
 	PLA							;$00E58C	|
 	AND #$00FF					;$00E58D	|
 	JMP CODE_FL_00E17F			;$00E590	|
@@ -13228,7 +13227,7 @@ CODE_FL_00E59B:					;			|
 	EOR #$FFFF					;$00E5A0	|
 	INC A						;$00E5A3	|
 CODE_FL_00E5A4:					;			|
-	STA $6C62,Y					;$00E5A4	|
+	STA Obj_XAcceleration,Y					;$00E5A4	|
 	RTL							;$00E5A7	|
 
 CODE_FL_00E5A8:
@@ -13238,7 +13237,7 @@ CODE_FL_00E5A8:
 	EOR #$FFFF					;$00E5B0	|
 	INC A						;$00E5B3	|
 CODE_FL_00E5B4:					;			|
-	STA $6CDC,Y					;$00E5B4	|
+	STA Obj_YAcceleration,Y					;$00E5B4	|
 	RTL							;$00E5B7	|
 
 CODE_FL_00E5B8:
@@ -13258,9 +13257,9 @@ CODE_FL_00E5C3:					;			|
 CODE_FL_00E5CC:					;			|
 	LDY $39						;$00E5CC	|
 CODE_FL_00E5CE:
-	STA $6C62,Y					;$00E5CE	|
+	STA Obj_XAcceleration,Y					;$00E5CE	|
 	TXA							;$00E5D1	|
-	STA $6CDC,Y					;$00E5D2	|
+	STA Obj_YAcceleration,Y					;$00E5D2	|
 	RTL							;$00E5D5	|
 
 CODE_FL_00E5D6:
@@ -13280,12 +13279,12 @@ CODE_FL_00E5E1:					;			|
 CODE_FL_00E5EA:					;			|
 	LDY $39						;$00E5EA	|
 CODE_FL_00E5EC:
-	STA $6C62,Y					;$00E5EC	|
+	STA Obj_XAcceleration,Y					;$00E5EC	|
 	TXA							;$00E5EF	|
 	JMP CODE_FL_00E17F			;$00E5F0	|
 
 CODE_FL_00E5F3:
-	STA $6CDC,Y					;$00E5F3	|
+	STA Obj_YAcceleration,Y					;$00E5F3	|
 	TXA							;$00E5F6	|
 	JMP CODE_FL_00E17F			;$00E5F7	|
 
@@ -13314,9 +13313,9 @@ CODE_FL_00E60E:					;			|
 CODE_FL_00E617:					;			|
 	PHY							;$00E617	|
 	LDY $39						;$00E618	|
-	STA $6C62,Y					;$00E61A	|
+	STA Obj_XAcceleration,Y					;$00E61A	|
 	TXA							;$00E61D	|
-	STA $6CDC,Y					;$00E61E	|
+	STA Obj_YAcceleration,Y					;$00E61E	|
 	PLA							;$00E621	|
 	AND #$00FF					;$00E622	|
 	JMP CODE_FL_00E17F			;$00E625	|
@@ -13336,15 +13335,15 @@ CODE_FL_00E634:
 	JML CODE_FL_00E17F			;$00E63C	|
 
 CODE_FL_00E640:
-	STA $6B6E,Y					;$00E640	|
+	STA Obj_XSpeed,Y					;$00E640	|
 	TXA							;$00E643	|
-	STA $6C62,Y					;$00E644	|
+	STA Obj_XAcceleration,Y					;$00E644	|
 	RTL							;$00E647	|
 
 CODE_FL_00E648:
-	STA $6BE8,Y					;$00E648	|
+	STA Obj_YSpeed,Y					;$00E648	|
 	TXA							;$00E64B	|
-	STA $6CDC,Y					;$00E64C	|
+	STA Obj_YAcceleration,Y					;$00E64C	|
 	RTL							;$00E64F	|
 
 CODE_FL_00E650:
@@ -13362,32 +13361,32 @@ CODE_FL_00E65B:					;			|
 	LDY $39						;$00E660	|
 	EOR #$FFFF					;$00E662	|
 	INC A						;$00E665	|
-	STA $6B6E,Y					;$00E666	|
+	STA Obj_XSpeed,Y					;$00E666	|
 	TXA							;$00E669	|
 	EOR #$FFFF					;$00E66A	|
 	INC A						;$00E66D	|
-	STA $6C62,Y					;$00E66E	|
+	STA Obj_XAcceleration,Y					;$00E66E	|
 	RTL							;$00E671	|
 
 CODE_FL_00E672:
 	LDY $39						;$00E672	|
-	STA $6B6E,Y					;$00E674	|
+	STA Obj_XSpeed,Y					;$00E674	|
 	TXA							;$00E677	|
-	STA $6C62,Y					;$00E678	|
+	STA Obj_XAcceleration,Y					;$00E678	|
 	RTL							;$00E67B	|
 
 CODE_FL_00E67C:
-	LDA $6B6E,Y					;$00E67C	|
+	LDA Obj_XSpeed,Y					;$00E67C	|
 	EOR #$FFFF					;$00E67F	|
 	INC A						;$00E682	|
-	STA $6B6E,Y					;$00E683	|
+	STA Obj_XSpeed,Y					;$00E683	|
 	RTL							;$00E686	|
 
 CODE_FL_00E687:
-	LDA $6BE8,Y					;$00E687	|
+	LDA Obj_YSpeed,Y					;$00E687	|
 	EOR #$FFFF					;$00E68A	|
 	INC A						;$00E68D	|
-	STA $6BE8,Y					;$00E68E	|
+	STA Obj_YSpeed,Y					;$00E68E	|
 	RTL							;$00E691	|
 
 CODE_FL_00E692:
@@ -13483,7 +13482,7 @@ CODE_FL_00E70E:
 	STA CurrentScriptPointer+2	;$00E729	|
 	LDA.W Obj_VAR5,Y			;$00E72C	|
 	STA CurrentScriptPointer	;$00E72F	|
-	JSL LongCall_6028			;$00E732	|
+	JSL JumpToScript			;$00E732	|
 CODE_FL_00E736:					;			|
 	RTL							;$00E736	|
 
@@ -13526,7 +13525,7 @@ CODE_FL_00E758:
 	STA CurrentScriptPointer+2	;$00E773	|
 	LDA.W Obj_VAR9,Y			;$00E776	|
 	STA CurrentScriptPointer	;$00E779	|
-	JSL LongCall_6028			;$00E77C	|
+	JSL JumpToScript			;$00E77C	|
 CODE_FL_00E780:					;			|
 	RTL							;$00E780	|
 
@@ -13581,7 +13580,7 @@ CODE_FL_00E7CC:
 	EOR #$FFFF					;$00E7D1	|
 	INC A						;$00E7D4	|
 CODE_FL_00E7D5:					;			|
-	STA $6B6E,Y					;$00E7D5	|
+	STA Obj_XSpeed,Y			;$00E7D5	|
 	RTL							;$00E7D8	|
 
 CODE_FL_00E7D9:
@@ -13590,7 +13589,7 @@ CODE_FL_00E7D9:
 	EOR #$FFFF					;$00E7DE	|
 	INC A						;$00E7E1	|
 CODE_FL_00E7E2:					;			|
-	STA $6C62,Y					;$00E7E2	|
+	STA Obj_XAcceleration,Y		;$00E7E2	|
 	RTL							;$00E7E5	|
 
 CODE_FL_00E7E6:
@@ -13670,7 +13669,7 @@ CODE_FL_00E867:
 	RTL							;$00E86D	|
 
 CODE_FL_00E86E:
-	JSL PlaySFX			;$00E86E	|
+	JSL PlaySFX					;$00E86E	|
 	LDY $39						;$00E872	|
 	RTL							;$00E874	|
 
@@ -13688,7 +13687,7 @@ CODE_FL_00E883:
 	RTL							;$00E886	|
 CODE_FL_00E887:					;			|
 	LDY $39						;$00E887	|
-	LDX.W Obj_VAR2,Y					;$00E889	|
+	LDX.W Obj_VAR2,Y			;$00E889	|
 	LDA $6892,Y					;$00E88C	|
 	CLC							;$00E88F	|
 	ADC $76A7,X					;$00E890	|
@@ -13723,14 +13722,14 @@ CODE_FL_00E8C1:					;			|
 	CLC							;$00E8C9	|
 	ADC $76A7,X					;$00E8CA	|
 	CLC							;$00E8CD	|
-	ADC $6B6E,Y					;$00E8CE	|
+	ADC Obj_XSpeed,Y					;$00E8CE	|
 	STA $6986,Y					;$00E8D1	|
 	STA $6892,Y					;$00E8D4	|
 	LDA Obj_YPositionMirror,X					;$00E8D7	|
 	CLC							;$00E8DA	|
 	ADC $76AF,X					;$00E8DB	|
 	CLC							;$00E8DE	|
-	ADC $6BE8,Y					;$00E8DF	|
+	ADC Obj_YSpeed,Y					;$00E8DF	|
 	STA $6A00,Y					;$00E8E2	|
 	STA $690C,Y					;$00E8E5	|
 	LDA #$8000					;$00E8E8	|
@@ -13744,12 +13743,12 @@ CODE_FL_00E8F2:
 CODE_FL_00E8F6:					;			|
 	LDY $39						;$00E8F6	|
 	LDX.W Obj_VAR2,Y					;$00E8F8	|
-	LDA $6B6E,Y					;$00E8FB	|
+	LDA Obj_XSpeed,Y					;$00E8FB	|
 	CLC							;$00E8FE	|
 	ADC Obj_XPositionMirror,X					;$00E8FF	|
 	STA $6892,Y					;$00E902	|
 	STA $6986,Y					;$00E905	|
-	LDA $6BE8,Y					;$00E908	|
+	LDA Obj_YSpeed,Y					;$00E908	|
 	CLC							;$00E90B	|
 	ADC Obj_YPositionMirror,X					;$00E90C	|
 	STA $690C,Y					;$00E90F	|
@@ -13851,7 +13850,7 @@ CODE_FL_00E9B3:
 	JSR CODE_FL_00E9B7			;$00E9B3	|
 	RTL							;$00E9B6	|
 CODE_FL_00E9B7:					;			|
-	JSR UpdateObjectSpeed			;$00E9B7	|
+	JSR UpdateObjectSpeed		;$00E9B7	|
 	JSR CODE_FL_00A7B8			;$00E9BA	|
 	JMP CODE_FL_00E9C4			;$00E9BD	|
 
@@ -13863,11 +13862,11 @@ CODE_FL_00E9C4:					;			|
 	LDX $7846,Y					;$00E9C6	|
 	LDA $6986,Y					;$00E9C9	|
 	CLC							;$00E9CC	|
-	ADC Obj_XPositionMirror,X					;$00E9CD	|
+	ADC Obj_XPositionMirror,X	;$00E9CD	|
 	STA $6892,Y					;$00E9D0	|
 	LDA $6A00,Y					;$00E9D3	|
 	CLC							;$00E9D6	|
-	ADC Obj_YPositionMirror,X					;$00E9D7	|
+	ADC Obj_YPositionMirror,X	;$00E9D7	|
 	STA $690C,Y					;$00E9DA	|
 	RTS							;$00E9DD	|
 
@@ -13875,20 +13874,20 @@ CODE_FL_00E9DE:
 	JSR CODE_FL_00E9E2			;$00E9DE	|
 	RTL							;$00E9E1	|
 CODE_FL_00E9E2:					;			|
-	LDA $6B6E,Y					;$00E9E2	|
-	LDX.W Obj_VAR1,Y					;$00E9E5	|
+	LDA Obj_XSpeed,Y			;$00E9E2	|
+	LDX.W Obj_VAR1,Y			;$00E9E5	|
 	BPL CODE_FL_00E9EE			;$00E9E8	|
 	EOR #$FFFF					;$00E9EA	|
 	INC A						;$00E9ED	|
 CODE_FL_00E9EE:					;			|
-	LDX.W Obj_VAR2,Y					;$00E9EE	|
+	LDX.W Obj_VAR2,Y			;$00E9EE	|
 	CLC							;$00E9F1	|
-	ADC Obj_XPositionMirror,X					;$00E9F2	|
+	ADC Obj_XPositionMirror,X	;$00E9F2	|
 	STA $6892,Y					;$00E9F5	|
 	STA $6986,Y					;$00E9F8	|
-	LDA $6BE8,Y					;$00E9FB	|
+	LDA Obj_YSpeed,Y			;$00E9FB	|
 	CLC							;$00E9FE	|
-	ADC Obj_YPositionMirror,X					;$00E9FF	|
+	ADC Obj_YPositionMirror,X	;$00E9FF	|
 	STA $690C,Y					;$00EA02	|
 	STA $6A00,Y					;$00EA05	|
 	RTS							;$00EA08	|
@@ -14832,12 +14831,12 @@ CODE_FL_00F13D:
 	CMP $7378					;$00F140	|
 	BNE CODE_FL_00F14B			;$00F143	|
 	LDA $7AEB					;$00F145	|
-	CMP CurrentScore			;$00F148	|
+	CMP Current_Score			;$00F148	|
 CODE_FL_00F14B:					;			|
 	BCS CODE_FL_00F160			;$00F14B	|
 	LDA $7378					;$00F14D	|
 	STA $7AED					;$00F150	|
-	LDA CurrentScore			;$00F153	|
+	LDA Current_Score			;$00F153	|
 	STA $7AEB					;$00F156	|
 	LDA #$0002					;$00F159	|
 	JSL CODE_FL_00EAB0			;$00F15C	|
@@ -14849,12 +14848,12 @@ CODE_FL_00F161:
 	CMP $7378					;$00F164	|
 	BNE CODE_FL_00F16F			;$00F167	|
 	LDA $7AEF					;$00F169	|
-	CMP CurrentScore			;$00F16C	|
+	CMP Current_Score			;$00F16C	|
 CODE_FL_00F16F:					;			|
 	BCS CODE_FL_00F184			;$00F16F	|
 	LDA $7378					;$00F171	|
 	STA $7AF1					;$00F174	|
-	LDA CurrentScore			;$00F177	|
+	LDA Current_Score			;$00F177	|
 	STA $7AEF					;$00F17A	|
 	LDA #$0003					;$00F17D	|
 	JSL CODE_FL_00EAB0			;$00F180	|
