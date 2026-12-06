@@ -80,6 +80,9 @@
         <sys:Item Key="2078092" Value="Ability Text Pointers" />
         <sys:Item Key="2078560" Value="Graphics from above pointers" />
         <sys:Item Key="2130011" Value="Jump table for $D00000, used to spawn child objects of Reactor (and others?)" />
+        <sys:Item Key="2618452" Value="Sequence of inputs used when playing the title screen deoms" />
+        <sys:Item Key="2618453" Value="Each input is paired with how long it is held for." />
+        <sys:Item Key="2618454" Value="TT II - T = time held, I = input" />
         <sys:Item Key="12484762" Value="Giant pointer list to level layout data." />
         <sys:Item Key="12486041" Value="Pointers to compressed tileset graphics" />
         <sys:Item Key="12487013" Value="Compressed Graphics Start" />
@@ -13108,11 +13111,32 @@
         <sys:Item Key="2129920">
           <Value exs:type="ns1:Label" Name="" Comment="" />
         </sys:Item>
+        <sys:Item Key="2135042">
+          <Value exs:type="ns1:Label" Name="OtherScore_LUT" Comment="" />
+        </sys:Item>
         <sys:Item Key="2136125">
           <Value exs:type="ns1:Label" Name="DMA_D0183D" Comment="" />
         </sys:Item>
+        <sys:Item Key="2137504">
+          <Value exs:type="ns1:Label" Name="GetEnemyHP" Comment="" />
+        </sys:Item>
+        <sys:Item Key="2137518">
+          <Value exs:type="ns1:Label" Name="GetEnemyScoreValue" Comment="" />
+        </sys:Item>
+        <sys:Item Key="2137541">
+          <Value exs:type="ns1:Label" Name="GetOtherScoreValue" Comment="" />
+        </sys:Item>
+        <sys:Item Key="2146474">
+          <Value exs:type="ns1:Label" Name="EnemyHP_LUT" Comment="" />
+        </sys:Item>
+        <sys:Item Key="2146698">
+          <Value exs:type="ns1:Label" Name="EnemyScore_LUT" Comment="" />
+        </sys:Item>
         <sys:Item Key="2393319">
           <Value exs:type="ns1:Label" Name="LOOSE_OP_2484E7" Comment="" />
+        </sys:Item>
+        <sys:Item Key="2618452">
+          <Value exs:type="ns1:Label" Name="TitleDemo_InputTable" Comment="" />
         </sys:Item>
         <sys:Item Key="2654610">
           <Value exs:type="ns1:Label" Name="LOOSE_OP_288192" Comment="" />

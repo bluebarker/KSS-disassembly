@@ -348,7 +348,20 @@ StatusBar_TileMap: skip 224
 StatusBar_YXPCCCTT: skip 224
 
 ; Unidentified
-skip 1833
+skip $1871-$17D7
+
+; === $7E1871 ===
+; 2 bytes
+; Inputs used when playing a title screen demo.
+TitleDemo_Inputs: skip 2
+
+; === $7E1873 ===
+; 2 bytes
+; Timer for how long a set of inputs lasts for when in a demo.
+TitleDemo_InputTimer: skip 2
+
+; Unidentified
+skip $1F00-$1875
 
 ; === $7E1F00 ===
 ; 256 bytes

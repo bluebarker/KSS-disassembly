@@ -9852,47 +9852,47 @@ DemoScreenData:					;$00C9D1	| Table used for the title screen. 12 bytes per row
 
 
 CODE_FL_00CAFD:					;-----------| Routine executed on the SNES.
-	STZ $1873					;$00CAFD	|
+	STZ.W TitleDemo_InputTimer	;$00CAFD	|
 	LDA #$FFFF					;$00CB00	|
-	STA $1871					;$00CB03	|
+	STA.W TitleDemo_Inputs		;$00CB03	|
 	STZ.B Current_RNG			;$00CB06	|
 	STZ $3094					;$00CB08	|
-	LDA.W TitleDemo_CurrentDemo					;$00CB0B	|
+	LDA.W TitleDemo_CurrentDemo	;$00CB0B	|
 	AND #$00FF					;$00CB0E	|
 	ASL A						;$00CB11	|
 	TAX							;$00CB12	|
 	LDA $D3F422,X				;$00CB13	|
-	STA.W TitleDemo_InputIndex					;$00CB17	|
+	STA.W TitleDemo_InputIndex	;$00CB17	|
 	RTL							;$00CB1A	|
 
 CODE_FL_00CB1B:					;-----------| Routine executed on the SNES.
-	LDA $1873					;$00CB1B	|
+	LDA.W TitleDemo_InputTimer	;$00CB1B	|
 	BEQ CODE_FL_00CB25			;$00CB1E	|
-	DEC $1873					;$00CB20	|
+	DEC.W TitleDemo_InputTimer	;$00CB20	|
 	BNE CODE_FL_00CB52			;$00CB23	|
 CODE_FL_00CB25:					;			|
-	LDX.W TitleDemo_InputIndex					;$00CB25	|
+	LDX.W TitleDemo_InputIndex	;$00CB25	|
 	LDA $D3F454,X				;$00CB28	|
 	AND #$00FF					;$00CB2C	|
-	STA $1873					;$00CB2F	|
+	STA.W TitleDemo_InputTimer	;$00CB2F	|
 	INX							;$00CB32	|
 	LDA $D3F454,X				;$00CB33	|
 	STA P1_Hold					;$00CB37	|
 	INX							;$00CB3A	|
 	INX							;$00CB3B	|
-	STX.W TitleDemo_InputIndex					;$00CB3C	|
-	LDA $1871					;$00CB3F	|
+	STX.W TitleDemo_InputIndex	;$00CB3C	|
+	LDA.W TitleDemo_Inputs		;$00CB3F	|
 	EOR #!BTN_ALL				;$00CB42	|
 	AND P1_Hold					;$00CB45	|
-	STA P1_Frame					;$00CB48	|
+	STA P1_Frame				;$00CB48	|
 	LDA P1_Hold					;$00CB4B	|
-	STA $1871					;$00CB4E	|
+	STA.W TitleDemo_Inputs		;$00CB4E	|
 	RTL							;$00CB51	|
 
 CODE_FL_00CB52:
-	LDA $1871					;$00CB52	|
+	LDA.W TitleDemo_Inputs		;$00CB52	|
 	STA P1_Hold					;$00CB55	|
-	STZ P1_Frame					;$00CB58	|
+	STZ P1_Frame				;$00CB58	|
 	RTL							;$00CB5B	|
 
 
@@ -9904,7 +9904,7 @@ CODE_FL_00CB5C:					;-----------| Game Mode 10 - Main title screen minigame prev
 	LDX #$0000					;$00CB66	|
 	JSL SA1_ExecuteSNES			;$00CB69	|
 	STZ ReloadRoom				;$00CB6D	|
-	STZ ReloadMapOnUnpause	;$00CB70	|
+	STZ ReloadMapOnUnpause		;$00CB70	|
 CODE_FL_00CB73:					;			|
 	JSL UpdtLyrsCtrl			;$00CB73	|
 	LDA P1_Hold					;$00CB77	|
@@ -9932,15 +9932,15 @@ CODE_FL_00CBA4:					;-----------| Game Mode 07 - Subgame opening cutscene
 	LDA #$0009					;$00CBA4	|
 	JSL CODE_FL_00BD70			;$00CBA7	|
 	STZ ReloadRoom				;$00CBAB	|
-	STZ ReloadMapOnUnpause	;$00CBAE	|
+	STZ ReloadMapOnUnpause		;$00CBAE	|
 CODE_FL_00CBB1:					;			|
 	JSL CODE_FL_00BCDE			;$00CBB1	|
-	LDA TitleDemo_Flag					;$00CBB5	|
+	LDA TitleDemo_Flag			;$00CBB5	|
 	BEQ CODE_FL_00CBC6			;$00CBB8	|
 	LDA P1_Hold					;$00CBBA	|
 	AND #!BTN_ALL				;$00CBBD	|
 	BEQ CODE_FL_00CBC6			;$00CBC0	|
-	INC ReloadMapOnUnpause	;$00CBC2	|
+	INC ReloadMapOnUnpause		;$00CBC2	|
 	RTL							;$00CBC5	|
 
 CODE_FL_00CBC6:
@@ -9966,13 +9966,13 @@ CODE_FL_00CBDE:					;			|
 	STA $00						;$00CBDE	|
 	LDA $6240					;$00CBE0	|
 	BPL CODE_FL_00CBEB			;$00CBE3	|
-	LDA P1_Frame					;$00CBE5	|
+	LDA P1_Frame				;$00CBE5	|
 	AND $00						;$00CBE8	|
 	RTL							;$00CBEA	|
 
 CODE_FL_00CBEB:
-	LDA P1_Frame					;$00CBEB	|
-	ORA P2_Frame					;$00CBEE	|
+	LDA P1_Frame				;$00CBEB	|
+	ORA P2_Frame				;$00CBEE	|
 	AND $00						;$00CBF1	|
 	RTL							;$00CBF3	|
 
