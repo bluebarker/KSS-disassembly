@@ -1,10 +1,10 @@
 sa1rom
 
+incsrc "hardware_registers.asm"
 incsrc "constants.asm"
 incsrc "defines.asm"
 incsrc "rammap.asm"
 incsrc "rammap1.asm"
-incsrc "hardware_registers.asm"
 incsrc "labels.asm"
 incsrc "macros/actionscript.asm"
 incsrc "macros/macros.asm"

@@ -1,6 +1,7 @@
 ; --== Work RAM ==--
 
 ORG $000000
+WorkRAM_Start:
 
 ; === $7E0000 ===
 ; 2 bytes
@@ -9,8 +10,31 @@ ORG $000000
 ; (The SA-1 would return 0xFFFF instead)
 IdentifySNES: skip 2
 
-; Unidentified
-skip $7E000E-$7E0002
+; === $7E0002 ===
+; 3 bytes
+; The starting address of the compressed data block
+CompressedDataAddr: skip 3
+
+; === $7E0005 ===
+; 2 bytes
+; Decompression loop amount. Used by the decompression algorithm.
+DecompressLoop: skip 2
+
+; === $7E0007 ===
+; 2 bytes
+; The address of the destination for the decompressed data.
+DecompressDest: skip 2
+
+; === $7E0009 ===
+; 1 byte
+; Used to store the backreference for backref commands
+DecompressBackref: skip 1
+
+; === $7E000A ===
+; 4 bytes
+; Used as a 24-bit pointer by the SNES if SA1_ExecuteSNES was called from the SNES CPU.
+; This just jumps the SNES to the code that was passed in.
+Execute_AlreadyOnSNES: skip 4
 
 ; === $7E000E ===
 ; 24 bytes
@@ -438,6 +462,7 @@ VWF_Buffer: skip 1024
 ; --== SA-1 RAM ==--
 
 ORG $003000
+SA1_Start:
 
 ; === $003000 ===
 ; 2 bytes
@@ -1936,8 +1961,10 @@ TitleDemo_CurrentDemo: skip 1
 
 ; === $00739D ===
 ; 1 byte
-; 0x02 is written to this value but otherwise never used?
-skip 1
+; Current title demo cycle
+; Decrements when CycleComplete is triggered at the end of a demo.
+; Once the cycle count is zero, it will stop looping and proceed to the next demos. 
+TitleDemo_CurrentCycle: skip 1
 
 ; === $00739E ===
 ; 2 bytes

@@ -9,163 +9,163 @@ Reset_SNES:						;-----------| SNES RESET vector; game boots to here.
 	XCE							;$008006	|/
 	SEP #$20					;$008007	|
 	REP #$10					;$008009	|
-	LDX #$1FFF					;$00800B	|\ Fix stack at $7E1FFF.
+	LDX.W #$1FFF				;$00800B	|\ Fix stack at $7E1FFF.
 	TXS							;$00800E	|/
 	PHK							;$00800F	|
 	PLB							;$008010	|
-	STZ HW_NMITIMEN				;$008011	| Disable IRQ, NMI and joypad reading.
+	STZ.W HW_NMITIMEN			;$008011	| Disable IRQ, NMI and joypad reading.
 
-	PEA HW_INIDISP				;$008014	|\ Change DP to $21xx.
+	PEA.W HW_INIDISP			;$008014	|\ Change DP to $21xx.
 	PLD							;$008017	|/
-	LDA #$8F					;$008018	|\ Enable force blank.
-	STA $00						;$00801A	|/
-	LDA #$63					;$00801C	|\ Set OAM chracter sizes to be either 16x16 or 32x32.
-	STA $01						;$00801E	|/  Set sprite GFX to start at VRAM address ObjVar0_Temp.
-	STZ $02						;$008020	|\ Clear initial OAM address.
-	STZ $03						;$008022	|/
-	LDA #$04					;$008024	|\ Start game in mode 4 (8bpp BG1, 2bpp BG2, offset-per-tile).
-	STA $05						;$008026	|/
-	STZ $06						;$008028	| No mosaic effect.
-	STZ $0D						;$00802A	|\ 
-	STZ $0D						;$00802C	|| Clear initial layer X/Y positions.
-	STZ $0E						;$00802E	||
-	STZ $0E						;$008030	||
-	STZ $0F						;$008032	||
-	STZ $0F						;$008034	||
-	STZ $10						;$008036	||
-	STZ $10						;$008038	||
-	STZ $11						;$00803A	||
-	STZ $11						;$00803C	||
-	STZ $12						;$00803E	||
-	STZ $12						;$008040	||
-	STZ $13						;$008042	||
-	STZ $13						;$008044	||
-	STZ $14						;$008046	||
-	STZ $14						;$008048	|/
-	LDA #$80					;$00804A	|\ Set VRAM control to word increment.
-	STA $15						;$00804C	|/
-	STZ $16						;$00804E	|\ Clear initial VRAM address.
-	STZ $17						;$008050	|/
-	STZ $1A						;$008052	|\ 
-	STZ $1B						;$008054	||
-	LDA #$01					;$008056	|| Initialize Mode 7 registers.
-	STA $1B						;$008058	|| Everything is set to 0,
-	STZ $1C						;$00805A	||  except matrix parameter A (set to 0100 for the standard scaling).
-	STZ $1C						;$00805C	||
-	STZ $1D						;$00805E	||
-	STZ $1D						;$008060	||
-	STZ $1E						;$008062	||
-	STA $1E						;$008064	||
-	STZ $1F						;$008066	||
-	STZ $1F						;$008068	||
-	STZ $20						;$00806A	||
-	STZ $20						;$00806C	|/
-	STZ $21						;$00806E	| Clear base CGRAM address.
-	STZ $23						;$008070	|\ 
-	STZ $24						;$008072	||
-	STZ $25						;$008074	||
-	STZ $26						;$008076	|| Initialize windowing settings.
-	STZ $27						;$008078	||
-	STZ $28						;$00807A	||
-	STZ $29						;$00807C	||
-	STZ $2A						;$00807E	||
-	STZ $2B						;$008080	||
-	STZ $2E						;$008082	||
-	STZ $2F						;$008084	|/
-	LDA #$30					;$008086	|\ 
-	STA $30						;$008088	|| Initialize color math settings to always clip colors.
-	STZ $31						;$00808A	|/
-	LDA #$E0					;$00808C	|\ Initialized fixed color to black.
-	STA $32						;$00808E	|/
-	STZ $33						;$008090	| Disable all special screen modes.
+	LDA.B #$8F					;$008018	|\ Enable force blank.
+	STA.B $00					;$00801A	|/
+	LDA.B #$63					;$00801C	|\ Set OAM chracter sizes to be either 16x16 or 32x32.
+	STA.B $01					;$00801E	|/  Set sprite GFX to start at VRAM address ObjVar0_Temp.
+	STZ.B $02					;$008020	|\ Clear initial OAM address.
+	STZ.B $03					;$008022	|/
+	LDA.B #$04					;$008024	|\ Start game in mode 4 (8bpp BG1, 2bpp BG2, offset-per-tile).
+	STA.B $05					;$008026	|/
+	STZ.B $06					;$008028	| No mosaic effect.
+	STZ.B $0D					;$00802A	|\ 
+	STZ.B $0D					;$00802C	|| Clear initial layer X/Y positions.
+	STZ.B $0E					;$00802E	||
+	STZ.B $0E					;$008030	||
+	STZ.B $0F					;$008032	||
+	STZ.B $0F					;$008034	||
+	STZ.B $10					;$008036	||
+	STZ.B $10					;$008038	||
+	STZ.B $11					;$00803A	||
+	STZ.B $11					;$00803C	||
+	STZ.B $12					;$00803E	||
+	STZ.B $12					;$008040	||
+	STZ.B $13					;$008042	||
+	STZ.B $13					;$008044	||
+	STZ.B $14					;$008046	||
+	STZ.B $14					;$008048	|/
+	LDA.B #$80					;$00804A	|\ Set VRAM control to word increment.
+	STA.B $15					;$00804C	|/
+	STZ.B $16					;$00804E	|\ Clear initial VRAM address.
+	STZ.B $17					;$008050	|/
+	STZ.B $1A					;$008052	|\ 
+	STZ.B $1B					;$008054	||
+	LDA.B #$01					;$008056	|| Initialize Mode 7 registers.
+	STA.B $1B					;$008058	|| Everything is set to 0,
+	STZ.B $1C					;$00805A	||  except matrix parameter A (set to 0100 for the standard scaling).
+	STZ.B $1C					;$00805C	||
+	STZ.B $1D					;$00805E	||
+	STZ.B $1D					;$008060	||
+	STZ.B $1E					;$008062	||
+	STA.B $1E					;$008064	||
+	STZ.B $1F					;$008066	||
+	STZ.B $1F					;$008068	||
+	STZ.B $20					;$00806A	||
+	STZ.B $20					;$00806C	|/
+	STZ.B $21					;$00806E	| Clear base CGRAM address.
+	STZ.B $23					;$008070	|\ 
+	STZ.B $24					;$008072	||
+	STZ.B $25					;$008074	||
+	STZ.B $26					;$008076	|| Initialize windowing settings.
+	STZ.B $27					;$008078	||
+	STZ.B $28					;$00807A	||
+	STZ.B $29					;$00807C	||
+	STZ.B $2A					;$00807E	||
+	STZ.B $2B					;$008080	||
+	STZ.B $2E					;$008082	||
+	STZ.B $2F					;$008084	|/
+	LDA.B #$30					;$008086	|\ 
+	STA.B $30					;$008088	|| Initialize color math settings to always clip colors.
+	STZ.B $31					;$00808A	|/
+	LDA.B #$E0					;$00808C	|\ Initialized fixed color to black.
+	STA.B $32					;$00808E	|/
+	STZ.B $33					;$008090	| Disable all special screen modes.
 	PEA HW_NMITIMEN				;$008092	|\ Change DP to $42xx.
 	PLD							;$008095	|/
-	LDA #$FF					;$008096	|\ Initialize programmable I/O port to #$FF.
+	LDA.B #$FF					;$008096	|\ Initialize programmable I/O port to #$FF.
 CODE_008098:
-	STA $01						;$008098	|/
-	STZ $02						;$00809A	|\ 
-	STZ $03						;$00809C	||
-	STZ $04						;$00809E	|| Initialize multiplicand/dividend ports.
-	STZ $05						;$0080A0	||
-	STZ $06						;$0080A2	||
-	STZ $07						;$0080A4	||
-	STZ $08						;$0080A6	|/
-	STZ $09						;$0080A8	|\ Initialize IRQ scanline.
-	STZ $0A						;$0080AA	|/
+	STA.B $01					;$008098	|/
+	STZ.B $02					;$00809A	|\ 
+	STZ.B $03					;$00809C	||
+	STZ.B $04					;$00809E	|| Initialize multiplicand/dividend ports.
+	STZ.B $05					;$0080A0	||
+	STZ.B $06					;$0080A2	||
+	STZ.B $07					;$0080A4	||
+	STZ.B $08					;$0080A6	|/
+	STZ.B $09					;$0080A8	|\ Initialize IRQ scanline.
+	STZ.B $0A					;$0080AA	|/
 CODE_0080AC:
-	STZ $0B						;$0080AC	|\ Disable DMA/HDMAs.
-	STZ $0C						;$0080AE	|/
-	STZ $0D						;$0080B0	| Disable fastrom.
+	STZ.B $0B					;$0080AC	|\ Disable DMA/HDMAs.
+	STZ.B $0C					;$0080AE	|/
+	STZ.B $0D					;$0080B0	| Disable fastrom.
 	
 	PEA.W $3700					;$0080B2	|\ Change DP to $37xx.
 	PLD							;$0080B5	|/
-	LDA #$20					;$0080B6	|\ Reset the SA-1.
-	STA.W HW_CCNT					;$0080B8	|/
-	STZ.W HW_SIE					;$0080BB	|\ 
+	LDA.B #$20					;$0080B6	|\ Reset the SA-1.
+	STA.W HW_CCNT				;$0080B8	|/
+	STZ.W HW_SIE				;$0080BB	|\ 
 	LDA.B #$A0					;$0080BE	|| Disable IRQ and character conversion DMA (S-CPU).
-	STA.W HW_SIC					;$0080C0	|/
-	STZ.W HW_CXB					;$0080C3	|\ 
+	STA.W HW_SIC				;$0080C0	|/
+	STZ.W HW_CXB				;$0080C3	|\ 
 	LDA.B #$01					;$0080C6	||
-	STA.W HW_DXB					;$0080C8	|| Initialize Super MMC banks to use the standard map (S-CPU).
+	STA.W HW_DXB				;$0080C8	|| Initialize Super MMC banks to use the standard map (S-CPU).
 	LDA.B #$02					;$0080CB	||
-	STA.W HW_EXB					;$0080CD	||
+	STA.W HW_EXB				;$0080CD	||
 	LDA.B #$03					;$0080D0	||
-	STA.W HW_FXB					;$0080D2	|/
-	STZ.W HW_BMAPS					;$0080D5	| Map ObjVar0_Temp-$7FFF to $400000-$401FFF (S-CPU).
+	STA.W HW_FXB				;$0080D2	|/
+	STZ.W HW_BMAPS				;$0080D5	| Map ObjVar0_Temp-$7FFF to $400000-$401FFF (S-CPU).
 	LDA.B #$05					;$0080D8	|\ Protect $400000-$401FFF (i.e. the stack) from writes (S-CPU).
-	STA.W HW_BWPA					;$0080DA	|/
+	STA.W HW_BWPA				;$0080DA	|/
 	LDA.B #$80					;$0080DD	|\ Disable BW-RAM write protection (S-CPU).
-	STA.W HW_SBWE					;$0080DF	|/
+	STA.W HW_SBWE				;$0080DF	|/
 	LDA.B #$FF					;$0080E2	|\ Enable I-RAM write (S-CPU).
-	STA.W HW_SIWP					;$0080E4	|/
+	STA.W HW_SIWP				;$0080E4	|/
 	STZ.W $3000					;$0080E7	|\ Clear initial SA-1 wait values.
 	STZ.W $3001					;$0080EA	|/
 	LDX.W #Reset_SA1			;$0080ED	|\\ SA-1 RESET vector ($008BF4).
-	STX.W HW_CRV					;$0080F0	|/
-	STZ.W HW_CCNT					;$0080F3	| Enable SA-1.
+	STX.W HW_CRV				;$0080F0	|/
+	STZ.W HW_CCNT				;$0080F3	| Enable SA-1.
 	
-	LDX #$0000					;$0080F6	|\ 
-	STX HW_WMADD				;$0080F9	||
-	STZ $2183					;$0080FC	|| Use a DMA to clear out $7E0000-$7E2000.
-	LDA #$08					;$0080FF	|| Specifically, it uses the value at $00FFFE.
-	STA $4310					;$008101	||
-	LDX #$FFFE					;$008104	||
-	STX $4312					;$008107	||
-	STZ $4314					;$00810A	||
-	LDA #$80					;$00810D	||
-	STA $4311					;$00810F	||
-	LDX #$2000					;$008112	||
-	STX $4315					;$008115	||
-	LDA #$02					;$008118	||
-	STA HW_MDMAEN				;$00811A	|/
+	LDX.W #$0000				;$0080F6	|\ 
+	STX.W HW_WMADD				;$0080F9	||
+	STZ.W $2183					;$0080FC	|| Use a DMA to clear out $7E0000-$7E2000.
+	LDA.B #$08					;$0080FF	|| Specifically, it uses the value at $00FFFE.
+	STA.W $4310					;$008101	||
+	LDX.W #$FFFE				;$008104	||
+	STX.W $4312					;$008107	||
+	STZ.W $4314					;$00810A	||
+	LDA.B #$80					;$00810D	||
+	STA.W $4311					;$00810F	||
+	LDX.W #$2000				;$008112	||
+	STX.W $4315					;$008115	||
+	LDA.B #$02					;$008118	||
+	STA.W HW_MDMAEN				;$00811A	|/
 	LDX.W #RAM_CommandWaitLoop	;$00811D	|\ 
-	STX HW_WMADD				;$008120	||
-	STZ $2183					;$008123	|| Transfer 24 bytes from $00818C to $0E-$25.
-	STZ $4310					;$008126	||  This sets up a loop to wait for requests from the SA-1.
-	LDX #SNES_WaitForCommand	;$008129	||  When the message is received, it jumps to the pointer in $300C.
-	STX $4312					;$00812C	||
-	STZ $4314					;$00812F	||
-	LDA #$80					;$008132	||
-	STA $4311					;$008134	||
-	LDX #$0017					;$008137	||
-	STX $4315					;$00813A	||
-	LDA #$02					;$00813D	||
-	STA HW_MDMAEN				;$00813F	|/
+	STX.W HW_WMADD				;$008120	||
+	STZ.W $2183					;$008123	|| Transfer 24 bytes from $00818C to $0E-$25.
+	STZ.W $4310					;$008126	||  This sets up a loop to wait for requests from the SA-1.
+	LDX.W #SNES_WaitForCommand	;$008129	||  When the message is received, it jumps to the pointer in $300C.
+	STX.W $4312					;$00812C	||
+	STZ.W $4314					;$00812F	||
+	LDA.B #$80					;$008132	||
+	STA.W $4311					;$008134	||
+	LDX.W #$0017				;$008137	||
+	STX.W $4315					;$00813A	||
+	LDA.B #$02					;$00813D	||
+	STA.W HW_MDMAEN				;$00813F	|/
 	LDX.W #RAM_ResponseWaitLoop	;$008142	|\ 
-	STX HW_WMADD				;$008145	||
-	LDX #SNES_WaitForResponse	;$008148	|| Transfer 14 bytes from $0081A3 to $26-$34.
-	STX $4312					;$00814B	||  This sets up a loop to wait for a response form the SA-1.
-	LDX #$000E					;$00814E	||  When a response is received, it returns to the routine that called it.
-	STX $4315					;$008151	||
-	LDA #$02					;$008154	||
-	STA HW_MDMAEN				;$008156	|/
-	LDA #$7E					;$008159	|\ Set bank byte for decompressed data pointer.
-	STA $3014					;$00815B	|/
-	LDA #$80					;$00815E	|
-	STA Screen_Brightness		;$008160	|
-	STA Screen_Brightness_Mirror;$008163	|
-	LDA #$FF					;$008166	|
-	STA HDMA_Mask				;$008168	|
+	STX.W HW_WMADD				;$008145	||
+	LDX.W #SNES_WaitForResponse	;$008148	|| Transfer 14 bytes from $0081A3 to $26-$34.
+	STX.W $4312					;$00814B	||  This sets up a loop to wait for a response form the SA-1.
+	LDX.W #$000E				;$00814E	||  When a response is received, it returns to the routine that called it.
+	STX.W $4315					;$008151	||
+	LDA.B #$02					;$008154	||
+	STA.W HW_MDMAEN				;$008156	|/
+	LDA.B #$7E					;$008159	|\ Set bank byte for decompressed data pointer.
+	STA.W $3014					;$00815B	|/
+	LDA.B #$80					;$00815E	|
+	STA.W Screen_Brightness		;$008160	|
+	STA.W Screen_Brightness_Mirror ;$008163	|
+	LDA.B #$FF					;$008166	|
+	STA.W HDMA_Mask				;$008168	|
 	REP #$20					;$00816B	|
   .waitForSA1					;			|
 	LDA IdentifySA1				;$00816D	|\ Wait for the SA-1 chip to boot up.
@@ -184,26 +184,26 @@ CODE_0080AC:
 SNES_WaitForCommand:
 base RAM_CommandWaitLoop
 	; Wait routine for commands from the SA-1 chip. Written into RAM at $7E000E.
-	STZ Execute_on_SA1+2		;$00818C	|\ 
-	LDA #$000F					;$008189	||
+	STZ.W Execute_on_SA1+2		;$00818C	|\ 
+	LDA.W #$000F				;$008189	||
   .waitForMessage:				;			||
-	BIT HW_SFR					;$008192	|| Wait for a request from the SA-1 chip.
+	BIT.W HW_SFR				;$008192	|| Wait for a request from the SA-1 chip.
 	BEQ .waitForMessage			;$008195	||
-	BIT Execute_on_SA1+2		;$008197	||
+	BIT.W Execute_on_SA1+2		;$008197	||
 	BPL .waitForMessage			;$00819A	|/
 	PHK							;$00819C	|\ 
-	PEA $000D					;$00819D	|| Jump to the routine specified by $300C.
-	JMP [Execute_on_SA1]		;$0081A0	|/
+	PEA.W $000D					;$00819D	|| Jump to the routine specified by $300C.
+	JMP.W [Execute_on_SA1]		;$0081A0	|/
 base off
 
 SNES_WaitForResponse:
 base RAM_ResponseWaitLoop
 	; Wait routine for a response from the SA-1 chip. Written into RAM at $7E0026.
-	LDA #$000F					;$0081A3	|\ 
+	LDA.W #$000F				;$0081A3	|\ 
   .waitForMessage				;			||
-	BIT HW_SFR					;$0081A6	|| Wait for a response from the SA-1 chip.
+	BIT.W HW_SFR				;$0081A6	|| Wait for a response from the SA-1 chip.
 	BEQ .waitForMessage			;$0081A9	||  Then return to the routine that called it.
-	BIT Execute_on_SNES+2		;$0081AB	||
+	BIT.W Execute_on_SNES+2		;$0081AB	||
 	BMI .waitForMessage			;$0081AE	|/
 	RTL							;$0081B0	|
 base off
@@ -931,7 +931,7 @@ LoadDMATable:					;-----------| Routine to write DMA data from a table in A/X to
 	INY							;$008708	||
 	INY							;$008709	||
 	LDA [$2E],Y					;$00870A	||
-	STA.B Screen_TilePosX						;$00870C	||
+	STA.B Screen_TilePosX		;$00870C	||
 	INY							;$00870E	||
 	INY							;$00870F	|/
 	PHY							;$008710	|
@@ -969,7 +969,7 @@ LoadDMATable:					;-----------| Routine to write DMA data from a table in A/X to
 	PLB							;$008750	|/
 	JSL DecompressData			;$008751	| Decompress the data.
 	PLB							;$008755	|
-	STY DecompressedDataDest					;$008756	| Update decompressed data buffer index.
+	STY DecompressedDataDest	;$008756	| Update decompressed data buffer index.
 	RTL							;$008759	|
 
 
@@ -989,7 +989,7 @@ WriteToDMABuffer:				;-----------| Routine to add $3731-$3738 into the circular 
 	CLC							;$008775	||
 	ADC $32						;$008776	||
 	ADC #$0066					;$008778	||
-	CMP Max_NMI_Load					;$00877B	||
+	CMP Max_NMI_Load			;$00877B	||
 	BCC .CODE_FL_00878D			;$00877E	|| Add to the NMI load, and if past the limit, wait for NMI to empty it.
 	JSL WaitForSnesNMI			;$008780	|| Then reset the load to the amount queued for $0900.
 	LDA $32						;$008784	||
@@ -1021,7 +1021,7 @@ WriteToDMABuffer:				;-----------| Routine to add $3731-$3738 into the circular 
 	STA $0102,X					;$0087BD	|| Write bytes directly to the VRAM DMA circular buffer.
 	LDA $35						;$0087C0	||
 	STA $0104,X					;$0087C2	||
-	LDA.B Screen_TilePosX	;$0087C5	||
+	LDA.B Screen_TilePosX		;$0087C5	||
 	STA $0106,X					;$0087C7	|/
 	RTL							;$0087CA	|
 
@@ -1045,12 +1045,12 @@ WriteToDMABuffer:				;-----------| Routine to add $3731-$3738 into the circular 
 	STX $4314					;$0087F1	|/
 	LDA $32						;$0087F4	|\ Write the length.
 	STA $4315					;$0087F6	|/
-	LDA.B Screen_TilePosX						;$0087F9	|\ Write the destination VRAM address.
+	LDA.B Screen_TilePosX		;$0087F9	|\ Write the destination VRAM address.
 	STA HW_VMADD				;$0087FB	|/
 	LDX #$02					;$0087FE	|\ Enable DMA.
 	STX HW_MDMAEN				;$008800	|/
 	LDA #$2000					;$008803	|\ Clear the decompressed data buffer, since its data was just uploaded.
-	STA DecompressedDataDest					;$008806	|/
+	STA DecompressedDataDest	;$008806	|/
 	REP #$10					;$008809	|
 	RTL							;$00880B	|
 
@@ -1060,8 +1060,8 @@ WriteToDMABuffer:				;-----------| Routine to add $3731-$3738 into the circular 
 WriteTile:						;-----------| Subroutine to write a single tile into the DMA buffer at $0100 (A = tile, X = destination).
 	BIT Screen_Brightness_Mirror_PrevFrame	;$00880C	|\ Branch if in force blank, to upload the tile directly.
 	BMI .inForceBlank			;$00880F	|/
-	STX.B Stash_X						;$008811	|
-	STA.B Stash_A						;$008813	|
+	STX.B Stash_X				;$008811	|
+	STA.B Stash_A				;$008813	|
 	LDA $3017					;$008815	|\ 
 	SEC							;$008818	||
 	SBC $3015					;$008819	||
@@ -1073,7 +1073,7 @@ WriteTile:						;-----------| Subroutine to write a single tile into the DMA buf
 	LDA $3019					;$008828	|\ 
 	CLC							;$00882B	||
 	ADC #$002F					;$00882C	||
-	CMP Max_NMI_Load					;$00882F	||
+	CMP Max_NMI_Load			;$00882F	||
 	BCC .notAtLimit				;$008832	|| Add to the NMI load, and if past the limit, wait for NMI to empty it.
 	JSL WaitForSnesNMI			;$008834	|| Then reset the load to the amount queued for $0900.
 	LDA $301D					;$008838	||
@@ -1158,94 +1158,95 @@ DecompressData:					;-----------| Routine to decompress data, using exhal decomp
 	LDY.B Stash_Y				;$0088CB	||
 	PLB							;$0088CD	|/
   .alreadyOnSNES:				;-----------| Now on SNES, guaranteed. A/X/Y same as before.
-	LDA.B Stash_A						;$0088CE	|
+	LDA.B Stash_A				;$0088CE	|
 	PHD							;$0088D0	|
 	PEA $0000					;$0088D1	|\ Set DP = $00xx.
 	PLD							;$0088D4	|/
+
   .Start:						;-----------| Actual routine starts here.
-	STX $02						;$0088D5	|\ $02 = 24-bit data source
-	STA $04						;$0088D7	|| $07 = destination
-	STY $07						;$0088D9	|/
+	STX.B CompressedDataAddr	;$0088D5	|\ $02 = 24-bit data source
+	STA.B CompressedDataAddr+2	;$0088D7	|| $07 = destination
+	STY.B DecompressDest		;$0088D9	|/
 	TYX							;$0088DB	|
-	LDY #$0000					;$0088DC	|
+	LDY.W #$0000				;$0088DC	|
   .NextCommand:					;			|
-	LDA [$02],Y					;$0088DF	|\ 
-	CMP #$FF					;$0088E1	|| Branch if not at the end of the data.
+	LDA.B [CompressedDataAddr],Y ;$0088DF	|\ 
+	CMP.B #$FF					;$0088E1	|| Branch if not at the end of the data.
 	BNE .ParseCommand			;$0088E3	|/
 	REP #$20					;$0088E5	|
 	TYA							;$0088E7	|\ 
 	SEC							;$0088E8	|| Update the pointer in $02 with where the data ended at.
-	ADC $02						;$0088E9	||
-	STA $02						;$0088EB	|/
+	ADC.B CompressedDataAddr	;$0088E9	||
+	STA.B CompressedDataAddr	;$0088EB	|/
 	TXY							;$0088ED	|\ 
 	TAX							;$0088EE	|| Return with:
-	LDA $04						;$0088EF	||   A - Bank byte of data
-	PLD							;$0088F1	||   X - Pointer to the byte after the compressed data. Also stored in.B Stash_X and $02.
-	PLB							;$0088F2	||   Y - Number of decompressed bytes written. Also stored in.B Stash_Y.
-	STY.B Stash_Y						;$0088F3	||
-	STX.B Stash_X						;$0088F5	|/
+	LDA.B CompressedDataAddr+2	;$0088EF	||   A - Bank byte of data
+	PLD							;$0088F1	||   X - Pointer to the byte after the compressed data. Also stored in.B Stash_X and CompressedDataAddr.
+	PLB							;$0088F2	||   Y - Number of decompressed bytes written. Also stored in Stash_Y.
+	STY.B Stash_Y				;$0088F3	||
+	STX.B Stash_X				;$0088F5	|/
 	RTL							;$0088F7	|
 
   .ParseCommand:				;-----------| Not at the end of the data.
-	AND #$E0					;$0088F8	| Get command value.
-	CMP #$E0					;$0088FA	|\ Branch if not command 110, which is used to get a 10-bit length rather than 5-bit.
+	AND.B #$E0					;$0088F8	| Get command value.
+	CMP.B #$E0					;$0088FA	|\ Branch if not command 110, which is used to get a 10-bit length rather than 5-bit.
 	BNE .OneByteCommand			;$0088FC	|/  i.e. of the form [110cccll llllllll]
-	LDA [$02],Y					;$0088FE	|\ 
+	LDA.B [CompressedDataAddr],Y ;$0088FE	|\ 
 	ASL A						;$008900	||
 	ASL A						;$008901	|| Get next 3 bits, and use that as the command instead.
 	ASL A						;$008902	||
-	AND #$E0					;$008903	||
+	AND.B #$E0					;$008903	||
 	PHA							;$008905	|/
-	LDA [$02],Y					;$008906	|\ 
+	LDA.B [CompressedDataAddr],Y ;$008906	|\ 
 	INY							;$008908	||
-	AND #$03					;$008909	||
-	STA $06						;$00890B	||
-	LDA [$02],Y					;$00890D	|| $05 = 16-bit length + 1.
+	AND.B #$03					;$008909	||
+	STA.B DecompressLoop+1		;$00890B	||
+	LDA.B [CompressedDataAddr],Y ;$00890D	|| $05 = 16-bit length + 1.
 	INY							;$00890F	||
-	STA $05						;$008910	||
+	STA.B DecompressLoop		;$008910	||
 	REP #$20					;$008912	||
-	INC $05						;$008914	|/
+	INC.B DecompressLoop		;$008914	|/
 	SEP #$20					;$008916	|
 	BRA .CommandReceived		;$008918	|
   .OneByteCommand:				;-----------| Not command 110. Treat just the next 5 bits as length: [ccclllll]
 	PHA							;$00891A	|
-	LDA [$02],Y					;$00891B	|\ 
+	LDA.B [CompressedDataAddr],Y ;$00891B	|\ 
 	INY							;$00891D	||
-	AND #$1F					;$00891E	|| $05 = 16-bit length + 1.
+	AND.B #$1F					;$00891E	|| $05 = 16-bit length + 1.
 	INC A						;$008920	||
-	STA $05						;$008921	||
-	STZ $06						;$008923	|/
+	STA.B DecompressLoop		;$008921	||
+	STZ.B DecompressLoop+1		;$008923	|/
   .CommandReceived:				;			|
 	PLA							;$008925	|
 	BPL .DirectCommands			;$008926	|\ Jump down for commands 100-111.
 	JMP .BackrefCommands		;$008928	|/
 
   .DirectCommands:				;-----------| Command in the range of 000-011.
-	CMP #$20					;$00892B	|\ Branch for 001.
+	CMP.B #$20					;$00892B	|\ Branch for 001.
 	BEQ .Command001				;$00892B	|/
-	CMP #$40					;$00892B	|\ Branch for 010.
+	CMP.B #$40					;$00892B	|\ Branch for 010.
 	BEQ .Command010				;$00892B	|/
-	CMP #$60					;$00892B	|\ Branch for 011.
+	CMP.B #$60					;$00892B	|\ Branch for 011.
 	BEQ .Command011				;$00892B	|/
 
   .Command000:					;-----------| Command 000: direct data for L+1 bytes.
-	LDA [$02],Y					;$008937	|\ 
+	LDA.B [CompressedDataAddr],Y ;$008937	|\ 
 	INY							;$008939	||
-	STA $0000,X					;$00893A	||
+	STA.W WorkRAM_Start,X		;$00893A	||
 	INX							;$00893D	|| Write each byte directly to the output.
 	REP #$20					;$00893E	||
-	DEC $05						;$008940	||
+	DEC.B DecompressLoop		;$008940	||
 	SEP #$20					;$008942	||
 	BNE .Command000				;$008944	|/
 	JMP .NextCommand			;$008946	|
 
   .Command001:					;-----------| Command 001: repeat next byte L+1 times.
-	LDA [$02],Y					;$008949	|
+	LDA.B [CompressedDataAddr],Y ;$008949	|
 	INY							;$00894B	|
 	PHY							;$00894C	|
-	LDY $05						;$00894D	|\ 
+	LDY.B DecompressLoop		;$00894D	|\ 
   ..loop:						;			||
-	STA $0000,X					;$00894F	|| Repeat a single byte to the output.
+	STA.W WorkRAM_Start,X		;$00894F	|| Repeat a single byte to the output.
 	INX							;$008952	||
 	DEY							;$008953	||
 	BNE ..loop					;$008954	|/
@@ -1254,13 +1255,13 @@ DecompressData:					;-----------| Routine to decompress data, using exhal decomp
 
   .Command010:					;-----------| Command 010: repeat next two bytes L+1 times.
 	REP #$20					;$00895A	|
-	LDA [$02],Y					;$00895C	|
+	LDA.B [CompressedDataAddr],Y ;$00895C	|
 	INY							;$00895E	|
 	INY							;$00895F	|
 	PHY							;$008960	|
-	LDY $05						;$008961	|\ 
+	LDY.B DecompressLoop		;$008961	|\ 
   ..loop:						;			||
-	STA $0000,X					;$008963	||
+	STA.W WorkRAM_Start,X		;$008963	||
 	INX							;$008966	|| Repeat two bytes to the output.
 	INX							;$008967	||
 	DEY							;$008968	||
@@ -1270,12 +1271,12 @@ DecompressData:					;-----------| Routine to decompress data, using exhal decomp
 	JMP .NextCommand			;$00896E	|
 
   .Command011:					;-----------| Command 011: increasing sequence starting from the next byte for L+1 bytes.
-	LDA [$02],Y					;$008971	|
+	LDA.B [CompressedDataAddr],Y ;$008971	|
 	INY							;$008973	|
 	PHY							;$008974	|
-	LDY $05						;$008975	|\ 
+	LDY.B DecompressLoop		;$008975	|\ 
   ..loop:						;			||
-	STA $0000,X					;$008977	|| Write the next byte to the output,
+	STA.W WorkRAM_Start,X		;$008977	|| Write the next byte to the output,
 	INX							;$00897A	||  then increase by 1 with each additional byte written.
 	INC A						;$00897B	||
 	DEY							;$00897C	||
@@ -1284,72 +1285,72 @@ DecompressData:					;-----------| Routine to decompress data, using exhal decomp
 	JMP .NextCommand			;$008980	|
 
   .BackrefCommands:				;-----------| Command in the range 100-111 (which use a backreference to decompressed data).
-	STA $09						;$008983	|
+	STA.B DecompressBackref		;$008983	|
 	REP #$20					;$008985	|\ 
-	LDA [$02],Y					;$008987	||
+	LDA.B [CompressedDataAddr],Y ;$008987	||
 	XBA							;$008989	|| Take next two bytes as a 16-bit offset (big endian) to the destination.
 	CLC							;$00898A	||  This new location will be where the data is read from for this command.
-	ADC $07						;$00898B	||
+	ADC.B DecompressDest		;$00898B	||
 	INY							;$00898D	|| For obvious reasons, this is only intended to offset into already-decompressed data.
 	INY							;$00898E	||
 	PHY							;$00898F	||
 	TAY							;$008990	|/
 	SEP #$20					;$008991	|
-	LDA $09						;$008993	|
-	CMP #$80					;$008995	|\ Branch for 100.
+	LDA.B DecompressBackref		;$008993	|
+	CMP.B #$80					;$008995	|\ Branch for 100.
 	BEQ .Command100				;$008997	|/
-	CMP #$A0					;$008999	|\ Branch for 101.
+	CMP.B #$A0					;$008999	|\ Branch for 101.
 	BEQ .Command101				;$00899B	|/
-	CMP #$C0					;$00899D	|\ Branch for 110.
+	CMP.B #$C0					;$00899D	|\ Branch for 110.
 	BEQ .Command110				;$00899F	|/
   .Command100:					;-----------| Command 100 or 111: direct copy from the backref for L+1 bytes.
-	LDA $0000,Y					;$0089A1	|\ 
-	STA $0000,X					;$0089A4	||
+	LDA.W $0000,Y				;$0089A1	|\ 
+	STA.W $0000,X				;$0089A4	||
 	INY							;$0089A7	||
 	INX							;$0089A8	|| Copy data directly from the source to the output.
 	REP #$20					;$0089A9	||
-	DEC $05						;$0089AB	||
+	DEC.B DecompressLoop		;$0089AB	||
 	SEP #$20					;$0089AD	||
 	BNE .Command100				;$0089AF	|/
 	PLY							;$0089B1	|
-	JMP .NextCommand			;$0089B2	|
+	JMP.W .NextCommand			;$0089B2	|
 
   .Command101:					;-----------| Command 101: copy bytes with their bits reversed from the backref for L+1 bytes.
-	LDA $0000,Y					;$0089B5	|\ 
-	STA $09						;$0089B8	||
-	ASL $09						;$0089BA	||
+	LDA.W $0000,Y				;$0089B5	|\ 
+	STA.B DecompressBackref		;$0089B8	||
+	ASL.B DecompressBackref		;$0089BA	||
 	ROR A						;$0089BC	||
-	ASL $09						;$0089BD	||
+	ASL.B DecompressBackref		;$0089BD	||
 	ROR A						;$0089BF	||
-	ASL $09						;$0089C0	||
+	ASL.B DecompressBackref		;$0089C0	||
 	ROR A						;$0089C2	||
-	ASL $09						;$0089C3	|| Reverse the bits from the source and write to the output.
+	ASL.B DecompressBackref		;$0089C3	|| Reverse the bits from the source and write to the output.
 	ROR A						;$0089C5	||
-	ASL $09						;$0089C6	||
+	ASL.B DecompressBackref		;$0089C6	||
 	ROR A						;$0089C8	||
-	ASL $09						;$0089C9	||
+	ASL.B DecompressBackref		;$0089C9	||
 	ROR A						;$0089CB	||
-	ASL $09						;$0089CC	||
+	ASL.B DecompressBackref		;$0089CC	||
 	ROR A						;$0089CE	||
-	ASL $09						;$0089CF	||
+	ASL.B DecompressBackref		;$0089CF	||
 	ROR A						;$0089D1	||
-	STA $0000,X					;$0089D2	|/
+	STA.W WorkRAM_Start,X		;$0089D2	|/
 	INY							;$0089D5	|
 	INX							;$0089D6	|
 	REP #$20					;$0089D7	|\ 
-	DEC $05						;$0089D9	|| Loop for all bytes.
+	DEC.B DecompressLoop		;$0089D9	|| Loop for all bytes.
 	SEP #$20					;$0089DB	||
 	BNE .Command101				;$0089DD	|/
 	PLY							;$0089DF	|
-	JMP .NextCommand			;$0089E0	|
+	JMP.W .NextCommand			;$0089E0	|
 
   .Command110:					;-----------| Command 110: copy bytes in reverse order from the backref for L+1 bytes (note: offset must be to the end).
-	LDA $0000,Y					;$0089E3	|\ 
-	STA $0000,X					;$0089E6	||
+	LDA.W WorkRAM_Start,Y		;$0089E3	|\ 
+	STA.W WorkRAM_Start,X		;$0089E6	||
 	DEY							;$0089E9	||
 	INX							;$0089EA	|| Copy data from the source to the output,
 	REP #$20					;$0089EB	||  while decrementing the source index instead of incrementing.
-	DEC $05						;$0089ED	||
+	DEC.B DecompressLoop		;$0089ED	||
 	SEP #$20					;$0089EF	||
 	BNE .Command110				;$0089F1	|/
 	PLY							;$0089F3	|
@@ -1657,28 +1658,28 @@ Reset_SA1:						;-----------| SA-1 RESET vector; chip boots to here. An alternat
 
 
 SNES_ExecuteSA1:				;-----------| Subroutine to pass the SA-1 chip a routine to execute. Pass routine in A/X; A = lower 16 bits, X = bank.
-	BIT Execute_on_SNES+2					;$008C64	|\ 
+	BIT Execute_on_SNES+2		;$008C64	|\ 
 	BPL .sa1Ready				;$008C67	||
 	PHA							;$008C69	|| Let the SA-1 finish if it's already doing something.
-	JSL RAM_ResponseWaitLoop	;$008C6A	||
+	JSL.L RAM_ResponseWaitLoop	;$008C6A	||
 	PLA							;$008C6E	|/
   .sa1Ready:					;			|
-	STA $3008					;$008C6F	|\ 
+	STA.W Execute_on_SNES		;$008C6F	|\ 
 	TXA							;$008C72	|| Store pointer to the routine and set flag to execute.
-	ORA #$8000					;$008C73	||
-	STA Execute_on_SNES+2					;$008C76	|/
-	JMP $0026					;$008C79	| Wait for SA-1 to finish executing the routine.
+	ORA.W #$8000				;$008C73	||
+	STA.W Execute_on_SNES+2		;$008C76	|/
+	JMP.W RAM_ResponseWaitLoop	;$008C79	| Wait for SA-1 to finish executing the routine.
   .skipPrep:					;			|
-	BIT Execute_on_SNES+2					;$008C7C	|\ 
+	BIT Execute_on_SNES+2		;$008C7C	|\ 
 	BPL .sa1Done				;$008C7F	||
 	PHA							;$008C81	|| Wait for the SA-1 to finish... again?
-	JSL RAM_ResponseWaitLoop	;$008C82	||
+	JSL.L RAM_ResponseWaitLoop	;$008C82	||
 	PLA							;$008C86	|/
   .sa1Done:						;			|
-	STA $3008					;$008C87	|\ 
+	STA Execute_on_SNES			;$008C87	|\ 
 	TXA							;$008C8A	|| Have the SA1... execute it again?...
 	ORA #$8000					;$008C8B	||
-	STA Execute_on_SNES+2					;$008C8E	|/
+	STA.W Execute_on_SNES+2		;$008C8E	|/
 	RTL							;$008C91	|
 
 
@@ -1686,36 +1687,36 @@ SNES_ExecuteSA1:				;-----------| Subroutine to pass the SA-1 chip a routine to 
 
 
 SA1_ExecuteSNES:				;-----------| Routine used to pass control of a routine to the SNES. Pass routine in A/X; A = lower 16 bits, X = bank.
-	BIT $0000					;$008C92	|\ Branch if called by specifically the SA-1 chip and not the SNES.
+	BIT.W $0000					;$008C92	|\ Branch if called by specifically the SA-1 chip and not the SNES.
 	BMI .sa1_WaitForSNES		;$008C95	|/
-	STA $000A					;$008C97	|\ 
-	STX $000C					;$008C9A	|| Called by the SNES; just jump directly to the given routine.
-	JMP [$000A]					;$008C9D	|/
+	STA.W Execute_AlreadyOnSNES	;$008C97	|\ 
+	STX.W Execute_AlreadyOnSNES+2 ;$008C9A	|| Called by the SNES; just jump directly to the given routine.
+	JMP.W [Execute_AlreadyOnSNES] ;$008C9D	|/
 
   .sa1_WaitForSNES:
-	BIT $300E					;$008CA0	|\ Wait for the SNES to finish any routines it's currently processing.
+	BIT.W Execute_on_SA1+2		;$008CA0	|\ Wait for the SNES to finish any routines it's currently processing.
 	BMI .sa1_WaitForSNES		;$008CA3	|/
-	STA $300C					;$008CA5	|\ 
+	STA.W Execute_on_SA1		;$008CA5	|\ 
 	TXA							;$008CA8	|| Store pointer and set execution flag.
-	ORA #$8000					;$008CA9	||
-	STA $300E					;$008CAC	|/
+	ORA.W #$8000				;$008CA9	||
+	STA.W Execute_on_SA1+2		;$008CAC	|/
   .resumeWait:					;			|
-	STZ Execute_on_SNES+2					;$008CAF	|\ 
-	LDA #$0001					;$008CB2	|| Send okay signal to the SNES and wait for it to finish executing the routine.
-	STA HW_SCNT					;$008CB5	||
+	STZ.W Execute_on_SNES+2		;$008CAF	|\ 
+	LDA.W #$0001				;$008CB2	|| Send okay signal to the SNES and wait for it to finish executing the routine.
+	STA.W HW_SCNT				;$008CB5	||
   .waitForSNES:					;			||
-	BIT Execute_on_SNES+2					;$008CB8	||\ If the SNES passes a command back to the SA-1, execute the given routine before returning to the loop.
+	BIT.W Execute_on_SNES+2		;$008CB8	||\ If the SNES passes a command back to the SA-1, execute the given routine before returning to the loop.
 	BMI .executeSA1				;$008CBB	||/
-	BIT $300E					;$008CBD	||\ Wait for SNES to finish executing the routine.
+	BIT.W Execute_on_SA1+2		;$008CBD	||\ Wait for SNES to finish executing the routine.
 	BMI .waitForSNES			;$008CC0	|//
-	STZ HW_SCNT					;$008CC2	|
+	STZ.W HW_SCNT				;$008CC2	|
 	RTL							;$008CC5	|
 
   .executeSA1:					;-----------| SNES passed a command back to the SA-1.
-	STZ HW_SCNT					;$008CC6	|
+	STZ.W HW_SCNT				;$008CC6	|
 	PHK							;$008CC9	|\ 
-	PEA .resumeWait-1			;$008CCA	|| Jump to the given routine; when done, return back to the execution loop.
-	JMP [$3008]					;$008CCD	|/
+	PEA.W .resumeWait-1			;$008CCA	|| Jump to the given routine; when done, return back to the execution loop.
+	JMP.W [Execute_on_SNES]		;$008CCD	|/
 
 
 
@@ -1733,7 +1734,7 @@ WriteToDMAQueue:				;-----------| Subroutine to write $31-$38 into the VRAM DMA 
 	CLC							;$008CE4	||
 	ADC $32						;$008CE5	||
 	ADC #$0066					;$008CE7	||
-	CMP Max_NMI_Load					;$008CEA	||
+	CMP Max_NMI_Load			;$008CEA	||
 	BCC .notAtLimit				;$008CED	|| Add to the NMI load, and if past the limit, wait for NMI to empty it.
 	JSL WaitForSnesNMI			;$008CEF	|| Then reset the load to the amount still queued for $0900.
 	LDA $32						;$008CF3	||
@@ -1765,7 +1766,7 @@ WriteToDMAQueue:				;-----------| Subroutine to write $31-$38 into the VRAM DMA 
 	STA $0902,X					;$008D29	|| Write the data to the queue.
 	LDA $35						;$008D2C	||
 	STA $0904,X					;$008D2E	||
-	LDA.B Screen_TilePosX	;$008D31	||
+	LDA.B Screen_TilePosX		;$008D31	||
 	STA $0906,X					;$008D33	|/
 	RTL							;$008D36	|
 
@@ -2264,23 +2265,20 @@ RunObjectScript:
 	RTL							;$00912F	|
 
 
-
-
-
 FindFreeObjectSlot:
-	LDX ObjSlotMinimum			;$009130	|
-CODE_FL_009133:					;			|
+	LDX.W ObjSlotMinimum		;$009130	|
+  .loop:						;			|
 	LDA.W Obj_ID,X				;$009133	|
-	BMI CODE_FL_009140			;$009136	|
-	INX							;$009138	|
+	BMI .freeSlotFound			;$009136	| Check if the slot is marked as 0xFFFF.
+	INX							;$009138	| Keep iterating through the object list until a free slot is found.
 	INX							;$009139	|
-	CPX ObjSlotMaximum			;$00913A	|
-	BCC CODE_FL_009133			;$00913D	|
-	RTS							;$00913F	|
-
-CODE_FL_009140:
-	CLC							;$009140	|
+	CPX.W ObjSlotMaximum		;$00913A	| If lower than the maximum number of objects, keep iterating through the object list.
+	BCC .loop					;$00913D	|
+	RTS							;$00913F	| If no free slots are found, return.
+  .freeSlotFound:
+	CLC							;$009140	| If found, clear the carry flag to indicate a found slot.
 	RTS							;$009141	|
+
 
 DestroyObject_L:
 	JSR DestroyObject			;$009142	|
@@ -3521,7 +3519,7 @@ CODE_FL_009902:
 	LDA $760F,Y					;$009910	|
 	TAY							;$009913	|
 	LDA [$00],Y					;$009914	|
-	LDY.B ObjCurrent						;$009916	|
+	LDY.B ObjCurrent			;$009916	|
 	STA.W Obj_Pose,Y			;$009918	|
 	INC.B AS_PC					;$00991B	|
 	LDA $7435,Y					;$00991D	|
@@ -3618,7 +3616,7 @@ AS_PlaySFX:						;-----------|
 	INC.B AS_PC					;$0099BB	|
 	LDA.B [AS_PC]				;$0099BD	|
 	AND #$00FF					;$0099BF	|
-	JSL PlaySFX					;$0099C2	|
+	JSL.L PlaySFX				;$0099C2	|
 	INC.B AS_PC					;$0099C6	|
 	RTS							;$0099C8	|
 
@@ -3632,24 +3630,24 @@ AS_PlayMusic:					;-----------|
 
 AS_StopMove:					;-----------| ActionScript instruction 24
 	TYX							;$0099D7	|
-	STZ Obj_XSpeed,X					;$0099D8	|
-	STZ Obj_YSpeed,X					;$0099DB	|
-	STZ Obj_XAcceleration,X					;$0099DE	|
-	STZ Obj_YAcceleration,X					;$0099E1	|
+	STZ Obj_XSpeed,X			;$0099D8	|
+	STZ Obj_YSpeed,X			;$0099DB	|
+	STZ Obj_XAcceleration,X		;$0099DE	|
+	STZ Obj_YAcceleration,X		;$0099E1	|
 	INC.B AS_PC					;$0099E4	|
 	RTS							;$0099E6	|
 
 AS_StopAccel:					;-----------| ActionScript instruction 25
 	TYX							;$0099E7	|
-	STZ Obj_XAcceleration,X					;$0099E8	|
-	STZ Obj_YAcceleration,X					;$0099EB	|
+	STZ Obj_XAcceleration,X		;$0099E8	|
+	STZ Obj_YAcceleration,X		;$0099EB	|
 	INC.B AS_PC					;$0099EE	|
 	RTS							;$0099F0	|
 
 AS_SetXSpeed:					;-----------| ActionScript instruction 8x
 	INC.B AS_PC					;$0099F1	|
 	LDA.B [AS_PC]				;$0099F3	|
-	STA Obj_XSpeed,Y					;$0099F5	|
+	STA Obj_XSpeed,Y			;$0099F5	|
 	INC.B AS_PC					;$0099F8	|
 	INC.B AS_PC					;$0099FA	|
 	RTS							;$0099FC	|
@@ -3657,7 +3655,7 @@ AS_SetXSpeed:					;-----------| ActionScript instruction 8x
 AS_SetYSpeed:					;-----------| ActionScript instruction 9x
 	INC.B AS_PC					;$0099FD	|
 	LDA.B [AS_PC]				;$0099FF	|
-	STA Obj_YSpeed,Y					;$009A01	|
+	STA Obj_YSpeed,Y			;$009A01	|
 	INC.B AS_PC					;$009A04	|
 	INC.B AS_PC					;$009A06	|
 	RTS							;$009A08	|
@@ -3665,7 +3663,7 @@ AS_SetYSpeed:					;-----------| ActionScript instruction 9x
 AS_SetXAccel:					;-----------| ActionScript instruction Ax
 	INC.B AS_PC					;$009A09	|
 	LDA.B [AS_PC]				;$009A0B	|
-	STA Obj_XAcceleration,Y					;$009A0D	|
+	STA Obj_XAcceleration,Y			;$009A0D	|
 	INC.B AS_PC					;$009A10	|
 	INC.B AS_PC					;$009A12	|
 	RTS							;$009A14	|
@@ -3673,7 +3671,7 @@ AS_SetXAccel:					;-----------| ActionScript instruction Ax
 AS_SetYAccel:					;-----------| ActionScript instruction Bx
 	INC.B AS_PC					;$009A15	|
 	LDA.B [AS_PC]				;$009A17	|
-	STA Obj_YAcceleration,Y					;$009A19	|
+	STA Obj_YAcceleration,Y			;$009A19	|
 	INC.B AS_PC					;$009A1C	|
 	INC.B AS_PC					;$009A1E	|
 	RTS							;$009A20	|
@@ -3786,8 +3784,8 @@ CODE_FL_009AC5:					;-----------|
 	INC.B AS_PC					;$009AC5	|
 	LDA.B [AS_PC]				;$009AC7	|
 	CLC							;$009AC9	|
-	ADC Obj_YSpeed,Y					;$009ACA	|
-	STA Obj_YSpeed,Y					;$009ACD	|
+	ADC Obj_YSpeed,Y			;$009ACA	|
+	STA Obj_YSpeed,Y			;$009ACD	|
 	INC.B AS_PC					;$009AD0	|
 	INC.B AS_PC					;$009AD2	|
 	RTS							;$009AD4	|
@@ -3810,7 +3808,7 @@ CODE_FL_009AE3:					;-----------|
 	PLA							;$009AEA	|
 CODE_FL_009AEB:					;			|
 	STA ObjVar0_Temp			;$009AEB	|
-	LDY.B ObjCurrent						;$009AEE	|
+	LDY.B ObjCurrent			;$009AEE	|
 	STY ObjVar2_Temp			;$009AF0	|
 	STX ObjID_Temp				;$009AF3	|
 	LDA #$0040					;$009AF6	|
@@ -3833,38 +3831,38 @@ CODE_FL_009B1D:					;			|
 	JMP InitializeNewObject		;$009B1D	|
 
 CODE_FL_009B20:
-	LDY.B ObjCurrent						;$009B20	|
+	LDY.B ObjCurrent			;$009B20	|
 	TYA							;$009B22	|
 	SEC							;$009B23	|
 	RTL							;$009B24	|
 
 
 CODE_FL_009B25:					;-----------|
-	STZ ObjSlotMinimum					;$009B25	|
+	STZ ObjSlotMinimum			;$009B25	|
 	LDA #$0030					;$009B28	|
-	STA ObjSlotMaximum					;$009B2B	|
+	STA ObjSlotMaximum			;$009B2B	|
 CODE_FL_009B2E:					;			|
-	STZ ObjVar3_Temp					;$009B2E	|
-	STZ ObjVar4_Temp					;$009B31	|
+	STZ ObjVar3_Temp			;$009B2E	|
+	STZ ObjVar4_Temp			;$009B31	|
 CODE_FL_009B34:					;			|
-	LDX.B ObjCurrent						;$009B34	|
+	LDX.B ObjCurrent			;$009B34	|
 	JSR AS_ReadWord				;$009B36	|
 	PHA							;$009B39	|
 	JSR AS_ReadWord				;$009B3A	|
 	CLC							;$009B3D	|
-	ADC Obj_XPositionMirror,X					;$009B3E	|
+	ADC Obj_XPositionMirror,X	;$009B3E	|
 	PHA							;$009B41	|
 	JSR AS_ReadWord				;$009B42	|
 	CLC							;$009B45	|
-	ADC Obj_YPositionMirror,X					;$009B46	|
+	ADC Obj_YPositionMirror,X	;$009B46	|
 	TAY							;$009B49	|
 	JSR AS_ReadWord				;$009B4A	|
-	STA ObjVar0_Temp					;$009B4D	|
+	STA ObjVar0_Temp			;$009B4D	|
 	JSR AS_ReadWord				;$009B50	|
 	CLC							;$009B53	|
 	ADC.W Obj_VAR1,X			;$009B54	|
-	STA ObjVar1_Temp					;$009B57	|
-	STX ObjVar2_Temp					;$009B5A	|
+	STA ObjVar1_Temp			;$009B57	|
+	STX ObjVar2_Temp			;$009B5A	|
 	PLX							;$009B5D	|
 	PLA							;$009B5E	|
 	AND #$7FFF					;$009B5F	|
@@ -3872,66 +3870,66 @@ CODE_FL_009B34:					;			|
 
 CreateChildObject:				;-----------|
 	JSR AS_ReadByte				;$009B65	|
-	STA ObjSlotMinimum					;$009B68	|
+	STA ObjSlotMinimum			;$009B68	|
 	JSR AS_ReadByte				;$009B6B	|
-	STA ObjSlotMaximum					;$009B6E	|
+	STA ObjSlotMaximum			;$009B6E	|
 	BRA CODE_FL_009B2E			;$009B71	|
 
 CODE_FL_009B73:					;-----------|
 	JSR AS_ReadByte				;$009B73	|
-	STA ObjSlotMinimum					;$009B76	|
+	STA ObjSlotMinimum			;$009B76	|
 	INC A						;$009B79	|
 	INC A						;$009B7A	|
-	STA ObjSlotMaximum					;$009B7B	|
+	STA ObjSlotMaximum			;$009B7B	|
 	BRA CODE_FL_009B2E			;$009B7E	|
 
 CODE_FL_009B80:					;-----------|
 	JSR AS_ReadByte				;$009B80	|
-	STA ObjSlotMinimum					;$009B83	|
+	STA ObjSlotMinimum			;$009B83	|
 	TAX							;$009B86	|
 	INC A						;$009B87	|
 	INC A						;$009B88	|
-	STA ObjSlotMaximum					;$009B89	|
+	STA ObjSlotMaximum			;$009B89	|
 	JSR DestroyObject			;$009B8C	|
 	BRA CODE_FL_009B2E			;$009B8F	|
 
 CODE_FL_009B91:					;-----------|
-	STZ ObjSlotMinimum					;$009B91	|
-	LDA #$0030					;$009B94	|
-	STA ObjSlotMaximum					;$009B97	|
-	STZ ObjVar1_Temp					;$009B9A	|
-	STZ ObjVar2_Temp					;$009B9D	|
-	LDX.B ObjCurrent						;$009BA0	|
+	STZ ObjSlotMinimum			;$009B91	|
+	LDA #$0030					;009B94		|
+	STA ObjSlotMaximum			;$009B97	|
+	STZ ObjVar1_Temp			;$009B9A	|
+	STZ ObjVar2_Temp			;$009B9D	|
+	LDX.B ObjCurrent			;$009BA0	|
 	JSR AS_ReadWord				;$009BA2	|
 	TAY							;$009BA5	|
 	JSR AS_ReadWord				;$009BA6	|
-	STA ObjVar0_Temp					;$009BA9	|
-	STX ObjVar2_Temp					;$009BAC	|
-	STZ ObjVar3_Temp					;$009BAF	|
-	STZ ObjVar4_Temp					;$009BB2	|
+	STA ObjVar0_Temp			;$009BA9	|
+	STX ObjVar2_Temp			;$009BAC	|
+	STZ ObjVar3_Temp			;$009BAF	|
+	STZ ObjVar4_Temp			;$009BB2	|
 	TYA							;$009BB5	|
 	AND #$7FFF					;$009BB6	|
 	JMP CreateNewObject			;$009BB9	|
 
 CODE_FL_009BBC:					;-----------|
 	JSR AS_ReadWord				;$009BBC	|
-	STA ObjVar3_Temp					;$009BBF	|
+	STA ObjVar3_Temp			;$009BBF	|
 	JSR AS_ReadWord				;$009BC2	|
-	STA ObjVar4_Temp					;$009BC5	|
+	STA ObjVar4_Temp			;$009BC5	|
 	JSR AS_ReadByte				;$009BC8	|
-	STA ObjSlotMinimum					;$009BCB	|
+	STA ObjSlotMinimum			;$009BCB	|
 	INC A						;$009BCE	|
 	INC A						;$009BCF	|
-	STA ObjSlotMaximum					;$009BD0	|
+	STA ObjSlotMaximum			;$009BD0	|
 	JMP CODE_FL_009B34			;$009BD3	|
 
 CODE_FL_009BD6:					;-----------|
 	JSR AS_ReadByte				;$009BD6	|
 	ASL A						;$009BD9	|
 	TAX							;$009BDA	|
-	LDA.w ObjectVariablePointers,X	;$009BDB	|
+	LDA.w ObjectVariablePointers,X ;$009BDB	|
 	STA $14						;$009BDE	|
-	LDY.B ObjCurrent						;$009BE0	|
+	LDY.B ObjCurrent			;$009BE0	|
 	LDA ($14),Y					;$009BE2	|
 	TAX							;$009BE4	|
 	JMP DestroyObject_L			;$009BE5	|
@@ -3964,7 +3962,7 @@ CODE_FL_009C01:					;-----------|
 	STX $02						;$009C0C	|
 	TAX							;$009C0E	|
 CODE_FL_009C0F:					;			|
-	LDA.W Obj_ID,X		;$009C0F	|
+	LDA.W Obj_ID,X				;$009C0F	|
 	BMI CODE_FL_009C19			;$009C12	|
 	PHX							;$009C14	|
 	JSR DestroyObject			;$009C15	|
@@ -3978,13 +3976,13 @@ CODE_FL_009C19:					;			|
 
 CODE_FL_009C20:					;-----------|
 	JSR AS_ReadWord				;$009C20	|
-	LDX ObjLinkedListStart					;$009C23	|
+	LDX ObjLinkedListStart		;$009C23	|
 CODE_FL_009C26:					;			|
 	LDY.W Obj_NextInList,X		;$009C26	|
 	PHY							;$009C29	|
-	CMP.W Obj_ID,X		;$009C2A	|
+	CMP.W Obj_ID,X				;$009C2A	|
 	BNE CODE_FL_009C38			;$009C2D	|
-	CPX.B ObjCurrent						;$009C2F	|
+	CPX.B ObjCurrent			;$009C2F	|
 	BEQ CODE_FL_009C38			;$009C31	|
 	PHA							;$009C33	|
 	JSR DestroyObject			;$009C34	|
@@ -4594,24 +4592,24 @@ CODE_FL_00A028:					;			|
 
 CODE_FL_00A031:					;-----------|
 	STA $00						;$00A031	|
-	JSR AS_ReadWord			;$00A033	|
+	JSR AS_ReadWord				;$00A033	|
 	STA $14						;$00A036	|
-	JSR AS_ReadByte			;$00A038	|
+	JSR AS_ReadByte				;$00A038	|
 	STA $16						;$00A03B	|
-	JSR AS_ReadByte			;$00A03D	|
+	JSR AS_ReadByte				;$00A03D	|
 	ASL A						;$00A040	|
 	ADC #$0500					;$00A041	|
 	STA $18						;$00A044	|
-	JSR AS_ReadWord			;$00A046	|
+	JSR AS_ReadWord				;$00A046	|
 	TAY							;$00A049	|
 	DEY							;$00A04A	|
 	DEY							;$00A04B	|
-	STY.B Stash_Y						;$00A04C	|
+	STY.B Stash_Y				;$00A04C	|
 	%LoadLongToAX(CODE_FL_00A058)
 	JML SA1_ExecuteSNES			;$00A054	|/
 
 CODE_FL_00A058:					;-----------|
-	LDY.B Stash_Y						;$00A058	|
+	LDY.B Stash_Y				;$00A058	|
 CODE_FL_00A05A:					;			|
 	LDA [$14],Y					;$00A05A	|
 	JSR CODE_FL_00A088			;$00A05C	|
@@ -4753,15 +4751,15 @@ CODE_FL_00A131:					;			|
 	RTL							;$00A13B	|
 
 CODE_FL_00A13C:					;-----------|
-	JSR AS_ReadByte			;$00A13C	|
+	JSR AS_ReadByte				;$00A13C	|
 	PHA							;$00A13F	|
-	JSR AS_ReadWord			;$00A140	|
+	JSR AS_ReadWord				;$00A140	|
 	PHA							;$00A143	|
-	JSR AS_ReadByte			;$00A144	|
+	JSR AS_ReadByte				;$00A144	|
 	STA $0A						;$00A147	|
-	JSR AS_ReadByte			;$00A149	|
+	JSR AS_ReadByte				;$00A149	|
 	STA $0C						;$00A14C	|
-	JSR AS_ReadByte			;$00A14E	|
+	JSR AS_ReadByte				;$00A14E	|
 	STA $0E						;$00A151	|
 	PLY							;$00A153	|
 	PLA							;$00A154	|
@@ -4784,11 +4782,11 @@ CODE_FL_00A13C:					;-----------|
 	STA $18						;$00A16B	|
 	DEY							;$00A16D	|
 	DEY							;$00A16E	|
-	STY.B Stash_Y						;$00A16F	|
+	STY.B Stash_Y				;$00A16F	|
 	%LoadLongToAX(CODE_FL_00A17B)
 	JML SA1_ExecuteSNES			;$00A177	|/
 CODE_FL_00A17B:					;			|
-	LDY.B Stash_Y						;$00A17B	|
+	LDY.B Stash_Y				;$00A17B	|
 	CLC							;$00A17D	|
 CODE_FL_00A17E:					;			|
 	LDA ($18),Y					;$00A17E	|
@@ -4823,15 +4821,15 @@ CODE_FL_00A1A9:					;			|
 	RTL							;$00A1B3	|
 
 CODE_FL_00A1B4:					;-----------|
-	JSR AS_ReadByte			;$00A1B4	|
+	JSR AS_ReadByte				;$00A1B4	|
 	PHA							;$00A1B7	|
-	JSR AS_ReadWord			;$00A1B8	|
+	JSR AS_ReadWord				;$00A1B8	|
 	PHA							;$00A1BB	|
-	JSR AS_ReadByte			;$00A1BC	|
+	JSR AS_ReadByte				;$00A1BC	|
 	STA $0A						;$00A1BF	|
-	JSR AS_ReadByte			;$00A1C1	|
+	JSR AS_ReadByte				;$00A1C1	|
 	STA $0C						;$00A1C4	|
-	JSR AS_ReadByte			;$00A1C6	|
+	JSR AS_ReadByte				;$00A1C6	|
 	STA $0E						;$00A1C9	|
 	PLY							;$00A1CB	|
 	PLA							;$00A1CC	|
@@ -4854,11 +4852,11 @@ CODE_FL_00A1B4:					;-----------|
 	STA $18						;$00A1E3	|
 	DEY							;$00A1E5	|
 	DEY							;$00A1E6	|
-	STY.B Stash_Y						;$00A1E7	|
+	STY.B Stash_Y				;$00A1E7	|
 	%LoadLongToAX(CODE_FL_00A1F3)
 	JML SA1_ExecuteSNES			;$00A1EF	|/
 CODE_FL_00A1F3:					;			|
-	LDY.B Stash_Y						;$00A1F3	|
+	LDY.B Stash_Y				;$00A1F3	|
 	SEC							;$00A1F5	|
 CODE_FL_00A1F6:					;			|
 	LDA ($18),Y					;$00A1F6	|
@@ -4896,24 +4894,24 @@ CODE_FL_00A227:					;			|
 	RTL							;$00A231	|
 
 CODE_FL_00A232:					;-----------|
-	JSR AS_ReadWord			;$00A232	|
+	JSR AS_ReadWord				;$00A232	|
 	PHA							;$00A235	|
-	JSR AS_ReadByte			;$00A236	|
+	JSR AS_ReadByte				;$00A236	|
 	ASL A						;$00A239	|
 	TAX							;$00A23A	|
-	JSR AS_ReadWord			;$00A23B	|
+	JSR AS_ReadWord				;$00A23B	|
 	TAY							;$00A23E	|
 	PLA							;$00A23F	|
 CODE_FL_00A240:					;			|
-	STA.B Stash_A						;$00A240	|
-	STX.B Stash_X						;$00A242	|
-	STY.B Stash_Y						;$00A244	|
+	STA.B Stash_A				;$00A240	|
+	STX.B Stash_X				;$00A242	|
+	STY.B Stash_Y				;$00A244	|
 	%LoadLongToAX(CODE_FL_00A250)
 	JML SA1_ExecuteSNES			;$00A24C	|/
 CODE_FL_00A250:					;			|
-	LDA.B Stash_A						;$00A250	|
-	LDX.B Stash_X						;$00A252	|
-	LDY.B Stash_Y						;$00A254	|
+	LDA.B Stash_A				;$00A250	|
+	LDX.B Stash_X				;$00A252	|
+	LDY.B Stash_Y				;$00A254	|
 	STA $0500,X					;$00A256	|
 	TXA							;$00A259	|
 	CLC							;$00A25A	|
@@ -4931,19 +4929,19 @@ CODE_FL_00A250:					;			|
 	RTL							;$00A26A	|
 
 CODE_FL_00A26B:					;-----------|
-	LDX.B ObjCurrent						;$00A26B	|
-	LDA.W Obj_ScriptWorkRegister,X					;$00A26D	|
+	LDX.B ObjCurrent			;$00A26B	|
+	LDA.W Obj_ScriptWorkRegister,X ;$00A26D	|
 	ASL A						;$00A270	|
 	TAX							;$00A271	|
-	JSR AS_ReadWord			;$00A272	|
+	JSR AS_ReadWord				;$00A272	|
 	STA $28						;$00A275	|
-	LDA P1_Frame,X					;$00A277	|
+	LDA P1_Frame,X				;$00A277	|
 	AND $28						;$00A27A	|
 	RTL							;$00A27C	|
 
 CODE_FL_00A27D:					;-----------|
-	LDX.B ObjCurrent						;$00A27D	|
-	LDA.W Obj_ScriptWorkRegister,X					;$00A27F	|
+	LDX.B ObjCurrent			;$00A27D	|
+	LDA.W Obj_ScriptWorkRegister,X ;$00A27F	|
 	ASL A						;$00A282	|
 	TAX							;$00A283	|
 	JSR AS_ReadWord				;$00A284	|
@@ -4976,13 +4974,13 @@ CODE_FL_00A2AC:					;-----------|
 	JSR AS_ReadWord				;$00A2B1	|
 	CMP ($28)					;$00A2B4	|
 	BEQ CODE_FL_00A2C8			;$00A2B6	|
-	LDA.B AS_PC						;$00A2B8	|
+	LDA.B AS_PC					;$00A2B8	|
 	SEC							;$00A2BA	|
 	SBC #$0006					;$00A2BB	|
-	STA.B AS_PC						;$00A2BE	|
-	LDX.B ObjCurrent						;$00A2C0	|
+	STA.B AS_PC					;$00A2BE	|
+	LDX.B ObjCurrent			;$00A2C0	|
 	LDA #$0001					;$00A2C2	|
-	STA.W Obj_ScriptTimer,X					;$00A2C5	|
+	STA.W Obj_ScriptTimer,X		;$00A2C5	|
 CODE_FL_00A2C8:					;			|
 	RTL							;$00A2C8	|
 
@@ -9682,7 +9680,7 @@ CODE_FL_00C8B4:					;			|
 	JSL CODE_FL_00BCDE			;$00C8CF	|
 	JSL CODE_FL_00BCDE			;$00C8D3	|
 	STZ $73A6					;$00C8D7	|
-	STZ WarpType		;$00C8DA	|
+	STZ WarpType				;$00C8DA	|
 	JSL CODE_FL_00CBF4			;$00C8DD	|
 	STZ ReloadRoom				;$00C8E1	|
 	STZ ReloadMapOnUnpause		;$00C8E4	|
@@ -9763,36 +9761,36 @@ CODE_FL_00C987:
 
 CODE_FL_00C98F:					;-----------| Title screen subroutine 2-2
 	SEP #$20					;$00C98F	|
-	DEC $739D					;$00C991	|
+	DEC.W TitleDemo_CurrentCycle ;$00C991	|
 	REP #$20					;$00C994	|
-	LDA $739D					;$00C996	|
+	LDA.W TitleDemo_CurrentCycle ;$00C996	|
 	AND #$00FF					;$00C999	|
 	BEQ CODE_FL_00C9BD			;$00C99C	|
-	LDA $739C					;$00C99E	|
+	LDA.W TitleDemo_CurrentDemo	;$00C99E	|
 	AND #$FF00					;$00C9A1	|
-	STA $739C					;$00C9A4	|
-	STZ $739E					;$00C9A7	|
+	STA.W TitleDemo_CurrentDemo	;$00C9A4	|
+	STZ.W TitleDemo_InputIndex	;$00C9A7	|
 	RTL							;$00C9AA	|
 
 CODE_FL_00C9AB:					;-----------| Title screen subroutine 2-0
-	INC $739C					;$00C9AB	|
+	INC.W TitleDemo_CurrentDemo	;$00C9AB	|
 	LDA ReloadMapOnUnpause		;$00C9AE	|
 	BNE CODE_FL_00C9C0			;$00C9B1	|
-	JMP GameState_TitleSubgamePreview	;$00C9B3	|
+	JMP GameState_TitleSubgamePreview ;$00C9B3	|
 
 CODE_FL_00C9B6:					;-----------| Title screen subroutine 2-3
 	LDA #$0200					;$00C9B6	|
-	STA $739C					;$00C9B9	|
+	STA.W TitleDemo_CurrentDemo	;$00C9B9	|
 	RTL							;$00C9BC	|
 
 CODE_FL_00C9BD:					;-----------| Title screen subroutine 2-1
-	INC $739C					;$00C9BD	|
+	INC.W TitleDemo_CurrentDemo	;$00C9BD	|
 CODE_FL_00C9C0:
 	RTL							;$00C9C0	|
 
 
 CODE_FL_00C9C1:					;-----------| Title screen subroutine to get an index to the below table.
-	LDA $739C					;$00C9C1	|\ 
+	LDA.W TitleDemo_CurrentDemo	;$00C9C1	|\ 
 	AND #$00FF					;$00C9C4	||
 	ASL A						;$00C9C7	||
 	ASL A						;$00C9C8	|| Multiply by 12, and return in X.
@@ -9804,7 +9802,11 @@ CODE_FL_00C9C1:					;-----------| Title screen subroutine to get an index to the
 	RTS							;$00C9D0	|
 
 DemoScreenData:					;$00C9D1	| Table used for the title screen. 12 bytes per row.
-;		00 = Game State: Subgame Title ($00), Level ($01), Minigame ($02), Subgame Cutscene ($03)
+;		00 = Game State:
+			!DemoState_SubgameTitle = 0
+			!DemoState_Level		= 1
+			!DemoState_Minigame		= 2
+			!DemoState_Cutscene		= 3
 ;		01 = Subgame
 ;		02 = Stage/Chapter/Planet number
 ;		03 = Room number
@@ -9815,33 +9817,38 @@ DemoScreenData:					;$00C9D1	| Table used for the title screen. 12 bytes per row
 ;		08 = X coordinate 2
 ;		09 = Y coordinate 1
 ;		0A = Y coordinate 2
-;		0B = Behavior when demo timer expires
-;	    00  01  02  03  04  05  06  07  09  0B
-	db $00,$00,$00,$00,$FF,$00,$00,$FF,$FF,$FF,$FF,$00
-	db $01,$00,$00,$01,$0C,$00,$00,$2B,$00,$2A,$00,$00
-	db $01,$00,$00,$05,$0A,$08,$0B,$3C,$00,$54,$00,$00
-	db $01,$00,$02,$06,$0C,$07,$05,$84,$00,$34,$02,$01
-	db $00,$01,$00,$00,$FF,$00,$00,$FF,$FF,$FF,$FF,$00
-	db $01,$01,$03,$06,$0C,$04,$12,$3C,$00,$84,$00,$00
-	db $01,$01,$06,$00,$0E,$00,$01,$3C,$00,$6C,$00,$00
-	db $01,$01,$04,$02,$0C,$03,$09,$00,$00,$00,$00,$01
-	db $02,$01,$00,$00,$FF,$00,$00,$FF,$FF,$FF,$FF,$00
-	db $00,$02,$00,$00,$FF,$00,$00,$FF,$FF,$FF,$FF,$00
-	db $01,$02,$01,$01,$0A,$00,$00,$54,$00,$84,$00,$00
-	db $01,$02,$02,$00,$10,$00,$00,$CC,$03,$E4,$00,$01
-	db $00,$03,$00,$00,$FF,$00,$00,$FF,$FF,$FF,$FF,$00
-	db $01,$03,$00,$02,$0C,$13,$00,$24,$00,$9C,$00,$00
-	db $01,$03,$00,$3A,$0C,$17,$00,$DC,$02,$B4,$00,$00
-	db $01,$03,$00,$37,$0A,$0A,$0C,$3C,$00,$9C,$00,$01
-	db $02,$00,$00,$00,$FF,$00,$00,$FF,$FF,$FF,$FF,$00
-	db $00,$04,$00,$00,$FF,$00,$00,$FF,$FF,$FF,$FF,$00
-	db $01,$04,$00,$02,$FF,$0F,$02,$7C,$02,$6C,$00,$00
-	db $01,$04,$04,$00,$0C,$01,$0D,$30,$00,$18,$00,$00
-	db $01,$04,$03,$01,$0C,$11,$04,$3C,$00,$3C,$00,$02
-	db $00,$05,$00,$00,$FF,$00,$00,$FF,$FF,$FF,$FF,$00
-	db $01,$05,$06,$00,$07,$00,$10,$FF,$FF,$FF,$FF,$00
-	db $01,$05,$06,$07,$0A,$09,$03,$3C,$00,$9C,$00,$00
-	db $01,$05,$08,$00,$0A,$FF,$00,$22,$00,$98,$00,$03
+;		0B = Behavior when demo timer expires:
+			!Demo_NextDemo 			= 0		; Plays the next demo
+			!Demo_ToTitle			= 1		; Goes to the KSS title screen
+			!Demo_CycleComplete		= 2		; Decrement CurrentCycle and loop back to the beginning of the demo list. If the counter is 0x00, continue through the list.
+			!Demo_ResetDemoIndex	= 3		; Completely reset CurrentDemo and CurrentCycle
+
+;	    Game State				 Subgame				 StageNo. RoomNo. DemoTime  KirbyAbility 		 HelperAbility 		    X Spawn Y Spawn     At demo end
+	db !DemoState_SubgameTitle,	!SubGame_SpringBreeze,	$00, 	 $00,  	  $FF,	    !Ability_Normal,	 !Ability_Normal :	 dw $FFFF, $FFFF :	 db !Demo_NextDemo			; 00
+	db !DemoState_Level,		!SubGame_SpringBreeze,	$00,	 $01,	  $0C,		!Ability_Normal,	 !Ability_Normal :	 dw $002B, $002A :	 db !Demo_NextDemo			; 01
+	db !DemoState_Level,		!SubGame_SpringBreeze,	$00, 	 $05,  	  $0A,	    !Ability_Sword,		 !Ability_Bomb :	 dw $003C, $0054 :	 db !Demo_NextDemo			; 02
+	db !DemoState_Level,		!SubGame_SpringBreeze,	$02, 	 $06,  	  $0C,	    !Ability_Jet,	 	 !Ability_Wing :	 dw $0084, $0234 :	 db !Demo_ToTitle			; 03
+	db !DemoState_SubgameTitle,	!SubGame_DynaBlade,		$00, 	 $00,  	  $FF,	    !Ability_Normal,	 !Ability_Normal :	 dw $FFFF, $FFFF :	 db !Demo_NextDemo			; 04
+	db !DemoState_Level,		!SubGame_DynaBlade,		$03, 	 $06,  	  $0C,	    !Ability_Ninja,		 !Ability_Hammer :	 dw $003C, $0084 :	 db !Demo_NextDemo			; 05
+	db !DemoState_Level,		!SubGame_DynaBlade,		$06, 	 $00,  	  $0E,	    !Ability_Normal,	 !Ability_Cutter :	 dw $003C, $006C :	 db !Demo_NextDemo			; 06
+	db !DemoState_Level,		!SubGame_DynaBlade,		$04, 	 $02,  	  $0C,	    !Ability_Yoyo,	 	 !Ability_Fire :	 dw $0000, $0000 :	 db !Demo_ToTitle			; 07
+	db !DemoState_Minigame,		1,						$00, 	 $00,  	  $FF,	    !Ability_Normal,	 !Ability_Normal :	 dw $FFFF, $FFFF :	 db !Demo_NextDemo			; 08
+	db !DemoState_SubgameTitle,	!SubGame_GourmetRace,	$00, 	 $00,  	  $FF,	    !Ability_Normal,	 !Ability_Normal :	 dw $FFFF, $FFFF :	 db !Demo_NextDemo			; 09
+	db !DemoState_Level,		!SubGame_GourmetRace,	$01, 	 $01,  	  $0A,	    !Ability_Normal,	 !Ability_Normal :	 dw $0054, $0084 :	 db !Demo_NextDemo			; 0A
+	db !DemoState_Level,		!SubGame_GourmetRace,	$02, 	 $00,  	  $10,	    !Ability_Normal,	 !Ability_Normal :	 dw $03CC, $00E4 :	 db !Demo_ToTitle			; 0B
+	db !DemoState_SubgameTitle,	!SubGame_GCO,			$00, 	 $00,  	  $FF,	    !Ability_Normal,	 !Ability_Normal :	 dw $FFFF, $FFFF :	 db !Demo_NextDemo			; 0C
+	db !DemoState_Level,		!SubGame_GCO,			$00, 	 $02,  	  $0C,	    !Ability_Parasol,	 !Ability_Normal :	 dw $0024, $009C :	 db !Demo_NextDemo			; 0D
+	db !DemoState_Level,		!SubGame_GCO,			$00, 	 $3A,  	  $0C,	    !Ability_Cook,		 !Ability_Normal :	 dw $02DC, $00B4 :	 db !Demo_NextDemo			; 0E
+	db !DemoState_Level,		!SubGame_GCO,			$00, 	 $37,  	  $0A,	    !Ability_Stone,	 	 !Ability_Plasma :	 dw $003C, $009C :	 db !Demo_ToTitle			; 0F
+	db !DemoState_Minigame,		0,						$00, 	 $00,  	  $FF,	    !Ability_Normal,	 !Ability_Normal :	 dw $FFFF, $FFFF :	 db !Demo_NextDemo			; 10
+	db !DemoState_SubgameTitle,	!SubGame_RoMK,			$00, 	 $00,  	  $FF,	    !Ability_Normal,	 !Ability_Normal :	 dw $FFFF, $FFFF :	 db !Demo_NextDemo			; 11
+	db !DemoState_Level,		!SubGame_RoMK,			$00, 	 $02,  	  $FF,	  	!Ability_Mirror,	 !Ability_Beam :	 dw $027C, $006C :	 db !Demo_NextDemo			; 12
+	db !DemoState_Level,		!SubGame_RoMK,			$04, 	 $00,  	  $0C,	    !Ability_Cutter,	 !Ability_Wheel :	 dw $0030, $0018 :	 db !Demo_NextDemo			; 13
+	db !DemoState_Level,		!SubGame_RoMK,			$03, 	 $01,  	  $0C,	    !Ability_Suplex,	 !Ability_Ninja :	 dw $003C, $003C :	 db !Demo_CycleComplete		; 14
+	db !DemoState_SubgameTitle,	!SubGame_MWW,			$00, 	 $00,  	  $FF,	    !Ability_Normal,	 !Ability_Normal :	 dw $FFFF, $FFFF :	 db !Demo_NextDemo			; 15
+	db !DemoState_Level,		!SubGame_MWW,			$06, 	 $00,  	  $07,	    !Ability_Normal,	 !Ability_Copy :	 dw $FFFF, $FFFF :	 db !Demo_NextDemo			; 16
+	db !DemoState_Level,		!SubGame_MWW,			$06, 	 $07,  	  $0A,	    !Ability_Fire,		 !Ability_Yoyo :	 dw $003C, $009C :	 db !Demo_NextDemo			; 17
+	db !DemoState_Level,		!SubGame_MWW,			$08, 	 $00,  	  $0A,	    $FF,	 			 !Ability_Normal :	 dw $0022, $0098 :	 db !Demo_ResetDemoIndex	; 18
 
 
 CODE_FL_00CAFD:					;-----------| Routine executed on the SNES.
@@ -9850,12 +9857,12 @@ CODE_FL_00CAFD:					;-----------| Routine executed on the SNES.
 	STA $1871					;$00CB03	|
 	STZ.B Current_RNG			;$00CB06	|
 	STZ $3094					;$00CB08	|
-	LDA $739C					;$00CB0B	|
+	LDA.W TitleDemo_CurrentDemo					;$00CB0B	|
 	AND #$00FF					;$00CB0E	|
 	ASL A						;$00CB11	|
 	TAX							;$00CB12	|
 	LDA $D3F422,X				;$00CB13	|
-	STA $739E					;$00CB17	|
+	STA.W TitleDemo_InputIndex					;$00CB17	|
 	RTL							;$00CB1A	|
 
 CODE_FL_00CB1B:					;-----------| Routine executed on the SNES.
@@ -9864,7 +9871,7 @@ CODE_FL_00CB1B:					;-----------| Routine executed on the SNES.
 	DEC $1873					;$00CB20	|
 	BNE CODE_FL_00CB52			;$00CB23	|
 CODE_FL_00CB25:					;			|
-	LDX $739E					;$00CB25	|
+	LDX.W TitleDemo_InputIndex					;$00CB25	|
 	LDA $D3F454,X				;$00CB28	|
 	AND #$00FF					;$00CB2C	|
 	STA $1873					;$00CB2F	|
@@ -9873,7 +9880,7 @@ CODE_FL_00CB25:					;			|
 	STA P1_Hold					;$00CB37	|
 	INX							;$00CB3A	|
 	INX							;$00CB3B	|
-	STX $739E					;$00CB3C	|
+	STX.W TitleDemo_InputIndex					;$00CB3C	|
 	LDA $1871					;$00CB3F	|
 	EOR #!BTN_ALL				;$00CB42	|
 	AND P1_Hold					;$00CB45	|
@@ -11462,11 +11469,11 @@ CODE_FL_00D828:					;-----------|
 	STZ $7A97					;$00D84F	|
 	STZ $7A93					;$00D852	|
 	STZ $7A8F					;$00D855	|
-	STZ $739E					;$00D858	|
+	STZ.W TitleDemo_InputIndex	;$00D858	|
 	SEP #$20					;$00D85B	|
 	LDA #$02					;$00D85D	|
-	STA $739D					;$00D85F	|
-	STZ $739C					;$00D862	|
+	STA.W TitleDemo_CurrentCycle ;$00D85F	|
+	STZ.W TitleDemo_CurrentDemo	;$00D862	|
 	STZ $7A66					;$00D865	|
 	STZ $7A67					;$00D868	|
 	STZ $7A68					;$00D86B	|
@@ -11513,8 +11520,8 @@ CODE_FL_00D883:					;			|
 	STA HDMA_Source_Index		;$00D8CD	|
 	LDX #$0004					;$00D8D0	|
 CODE_FL_00D8D3:					;			|
-	STZ.W Screen_TilePosX,X	;$00D8D3	|
-	STZ.W Screen_TilePosY,X	;$00D8D6	|
+	STZ.W Screen_TilePosX,X		;$00D8D3	|
+	STZ.W Screen_TilePosY,X		;$00D8D6	|
 	DEX							;$00D8D9	|
 	DEX							;$00D8DA	|
 	BPL CODE_FL_00D8D3			;$00D8DB	|
@@ -12189,7 +12196,7 @@ Reset_SA1_Debug:				;-----------| Alternative SA-1 reset vector, used for the de
 	STZ HW_SCNT					;$00DE61	|
 	PHK							;$00DE64	|
 	PEA .retFromCmd-1			;$00DE65	|\ Execute the command, then return back to the loop.
-	JMP [$3008]					;$00DE68	|/
+	JMP [Execute_on_SNES]		;$00DE68	|/
 
 
 
