@@ -455,7 +455,7 @@ function printInfo()
 	ObjProperties[2] = { "", "HP: " .. emu.read16( 0x0077CE + ByteObj_Slot, Memory, true ) .. "/" .. emu.read16( 0xD040AA + (VAR0*0x02), Memory, true ) .. " Score: " .. emu.read16( 0xD0418A + (VAR0*0x02), Memory )  .. " Copy: " .. string.upper(Copy) }	
 	ObjProperties[3] = { "", "X: " .. emu.read16( 0x006986 + ByteObj_Slot, Memory ) .. " Y: " .. emu.read16( 0x006A00 + ByteObj_Slot, Memory )}
 	ObjProperties[4] = { "Speed ", "X: " .. emu.read16( 0x006B6E + ByteObj_Slot, Memory, true ) .. " Y: " .. emu.read16( 0x006BE8 + ByteObj_Slot, Memory, true ) }
-	ObjProperties[5] = { "Spritesheet: ", string.format("%02X", emu.read16( 0x0065B0 + ByteObj_Slot, Memory ) ) .. string.format("%04X", emu.read16( 0x006536 + ByteObj_Slot, Memory ) ) }
+	ObjProperties[5] = { "Spritemap: ", string.format("%02X", emu.read16( 0x0065B0 + ByteObj_Slot, Memory ) ) .. string.format("%04X", emu.read16( 0x006536 + ByteObj_Slot, Memory ) ) }
 	ObjProperties[6] = { "Pose: ", string.format("%02X", emu.read16( 0x006436 + ByteObj_Slot, Memory ) ) }
 	ObjProperties[7] = { "Z Layer: ", string.format("%02X", emu.read16( 0x0064B6 + ByteObj_Slot, Memory ) ) }
 	ObjProperties[8] = { "TickCallback: ", string.format("%02X", emu.read16( 0x0063B6 + ByteObj_Slot, Memory ) ) .. string.format("%04X", emu.read16( 0x00633C + ByteObj_Slot, Memory ) ) }
@@ -490,7 +490,17 @@ function printInfo()
 		TextColor = 0x908a99
 	end
 	
-	emu.drawString(1,8,Obj_String,TextColor,0x7F000000)
+	--emu.drawString(1,8,Obj_String,0x7F000000,0xFF000000)
+	--emu.drawString(3,8,Obj_String,0x7F000000,0xFF000000)
+	--emu.drawString(1,10,Obj_String,0x7F000000,0xFF000000)
+	emu.drawString(2,9,Obj_String,0x7F000000,0xFF000000)
+	
+	--emu.drawString(2,8,Obj_String,0x7F000000,0xFF000000)
+	emu.drawString(1,9,Obj_String,0x7F000000,0xFF000000)
+	--emu.drawString(1,9,Obj_String,0x7F000000,0xFF000000)
+	--emu.drawString(3,9,Obj_String,0x7F000000,0xFF000000)
+	
+	emu.drawString(1,8,Obj_String,TextColor,0xAF000000)
 
 end
 
