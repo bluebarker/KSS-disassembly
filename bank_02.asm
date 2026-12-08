@@ -18,7 +18,7 @@ DATA8_028000:
     JML.L CODE_FL_03A53B          ;$028031 |
 
 CODE_028035:
-    LDA.W Current_Lives,Y                 ;$028035 |
+    LDA.W Current_Lives,Y         ;$028035 |
     CMP.W #$0011                  ;$028038 |
     BCS CODE_028044               ;$02803B |
     LDX.W #$0060                  ;$02803D |
@@ -37,7 +37,7 @@ CODE_028051:
 CODE_028055:
     JML.L CODE_JL_03DA26          ;$028055 |
     db $C0,$6C,$80,$02            ;$028059 |
-    ORA.B DSP_SRCN,X              ;$02805D |
+    ORA.B $04,X                   ;$02805D |
     BCS LOOSE_OP_028075           ;$02805F |
     db $FC,$96,$C7,$33,$7F,$00,$C0,$94;$028061 |
     db $ED,$03,$01                ;$028069 |
@@ -1531,7 +1531,7 @@ CODE_FN_028EDC:
 
 CODE_028F16:
     LDX.W #$0004                  ;$028F16 |
-    LDA.W Obj_ID,X         ;$028F19 |
+    LDA.W Obj_ID,X                ;$028F19 |
     BMI CODE_028F2B               ;$028F1C |
     LDA.W $75CB,X                 ;$028F1E |
     BEQ CODE_028F2B               ;$028F21 |
@@ -1715,7 +1715,7 @@ CODE_029083:
     LDY.B $39                     ;$02908B |
     LDA.W $745D,Y                 ;$02908D |
     BNE CODE_0290AD               ;$029090 |
-    LDA.W Current_Lives,Y                 ;$029092 |
+    LDA.W Current_Lives,Y         ;$029092 |
     BEQ CODE_0290A7               ;$029095 |
     BMI CODE_0290A7               ;$029097 |
     LDA.W Obj_YPosition,Y         ;$029099 |
@@ -1740,7 +1740,7 @@ CODE_0290B1:
     LDX.W #$0012                  ;$0290B2 |
     JSL.L CODE_FL_05AC9C          ;$0290B5 |
     LDA.W #$0000                  ;$0290B9 |
-    STA.W Current_Lives,Y                 ;$0290BC |
+    STA.W Current_Lives,Y         ;$0290BC |
     JML.L CODE_JL_03866E          ;$0290BF |
 
 CODE_FN_0290C3:
@@ -2740,7 +2740,7 @@ CODE_02998C:
     TYA                           ;$02998C |
     EOR.W #$0006                  ;$02998D |
     TAX                           ;$029990 |
-    LDA.W Obj_ID,X         ;$029991 |
+    LDA.W Obj_ID,X                ;$029991 |
     BMI CODE_02998B               ;$029994 |
     LDA.W $36EA,X                 ;$029996 |
     BEQ CODE_0299A3               ;$029999 |
@@ -2851,7 +2851,7 @@ CODE_029A5A:
     LDA.W Current_SubGame         ;$029A62 |
     CMP.W #$0002                  ;$029A65 |
     BEQ CODE_029A84               ;$029A68 |
-    LDA.W Obj_ID,X         ;$029A6A |
+    LDA.W Obj_ID,X                ;$029A6A |
     BPL CODE_029A84               ;$029A6D |
     LDA.W $746D,Y                 ;$029A6F |
     ORA.W $7471,Y                 ;$029A72 |
@@ -2913,7 +2913,7 @@ CODE_029AD1:
     AND.W ButtonMap_P2Jump,Y      ;$029AD4 |
     CLC                           ;$029AD7 |
     BNE CODE_029AF2               ;$029AD8 |
-    LDA.W Obj_ID,X         ;$029ADA |
+    LDA.W Obj_ID,X                ;$029ADA |
     BPL CODE_029ABB               ;$029ADD |
     LDA.W Current_SubGame         ;$029ADF |
     CMP.W #$0002                  ;$029AE2 |
@@ -2942,7 +2942,7 @@ CODE_029B09:
     LDA.W Current_SubGame         ;$029B0A |
     CMP.W #$0002                  ;$029B0D |
     BEQ CODE_029B17               ;$029B10 |
-    LDA.W Obj_ID,X         ;$029B12 |
+    LDA.W Obj_ID,X                ;$029B12 |
     BMI CODE_029B1E               ;$029B15 |
 
 CODE_029B17:
@@ -3148,7 +3148,7 @@ CODE_FL_029C74:
     PLY                           ;$029C7B |
     PLA                           ;$029C7C |
     STA.B $28                     ;$029C7D |
-    STY.B DSP_EVOLL               ;$029C7F |
+    STY.B $2C                     ;$029C7F |
     TYX                           ;$029C81 |
     STZ.W $7509,X                 ;$029C82 |
     STZ.W $750D,X                 ;$029C85 |
@@ -3196,13 +3196,13 @@ CODE_FL_029C74:
     STA.B $78                     ;$029CFB |
     LDA.L DATA8_C461D0,X          ;$029CFD |
     STA.B $7E                     ;$029D01 |
-    LDY.B DSP_EVOLL               ;$029D03 |
+    LDY.B $2C                     ;$029D03 |
     LDA.W #$0000                  ;$029D05 |
     STA.W $748D,Y                 ;$029D08 |
     JSL.L CODE_FL_03D61D          ;$029D0B |
     JSL.L CODE_FL_058182          ;$029D0F |
     JSL.L CODE_FL_059AE3          ;$029D13 |
-    LDY.B DSP_EVOLL               ;$029D17 |
+    LDY.B $2C                     ;$029D17 |
     LDX.W AbilityTable,Y          ;$029D19 |
     BEQ CODE_029D28               ;$029D1C |
     LDA.L UNREACH_CFA9FD,X        ;$029D1E |
@@ -3223,7 +3223,7 @@ CODE_FL_029D2F:
     PLY                           ;$029D39 |
     PLA                           ;$029D3A |
     STA.B $28                     ;$029D3B |
-    STY.B DSP_EVOLL               ;$029D3D |
+    STY.B $2C                     ;$029D3D |
     TYX                           ;$029D3F |
     STZ.W $7509,X                 ;$029D40 |
     STZ.W $750D,X                 ;$029D43 |
@@ -3250,10 +3250,10 @@ CODE_FL_029D2F:
     LDA.L DATA8_C462FC,X          ;$029D7E |
     AND.W #$00FF                  ;$029D82 |
     STA.W $7521,Y                 ;$029D85 |
-    LDA.B DSP_EVOLL               ;$029D88 |
+    LDA.B $2C                     ;$029D88 |
     LSR A                         ;$029D8A |
     CLC                           ;$029D8B |
-    ADC.B DSP_EVOLL               ;$029D8C |
+    ADC.B $2C                     ;$029D8C |
     TAY                           ;$029D8E |
     SEP #$20                      ;$029D8F |
     LDA.L DATA8_C4DF9E,X          ;$029D91 |
@@ -3277,7 +3277,7 @@ CODE_FL_029D2F:
     STA.W $378D,Y                 ;$029DCB |
     LDA.L DATA8_C4DFE9,X          ;$029DCE |
     STA.W $3793,Y                 ;$029DD2 |
-    LDY.B DSP_EVOLL               ;$029DD5 |
+    LDY.B $2C                     ;$029DD5 |
     LDA.L DATA8_C4DF3E,X          ;$029DD7 |
     PHA                           ;$029DDB |
     LDA.L DATA8_C4DECC,X          ;$029DDC |
@@ -3289,17 +3289,17 @@ CODE_FL_029D2F:
     LDA.L DATA8_C4E0BA,X          ;$029DF1 |
     STA.W $379A,Y                 ;$029DF5 |
     LDA.L DATA8_C4E0E0,X          ;$029DF8 |
-    STA.W $379E,Y                 ;$029DFC |
+    STA.W SA1_Stack,Y             ;$029DFC |
     PLX                           ;$029DFF |
     PLA                           ;$029E00 |
     JSL.L CODE_FL_059B3E          ;$029E01 |
     JSL.L CODE_FL_059B4B          ;$029E05 |
-    LDY.B DSP_EVOLL               ;$029E09 |
+    LDY.B $2C                     ;$029E09 |
     LDA.W #$0000                  ;$029E0B |
     STA.W $748D,Y                 ;$029E0E |
     JSL.L CODE_FL_03D61D          ;$029E11 |
     JSL.L CODE_FL_058182          ;$029E15 |
-    LDY.B DSP_EVOLL               ;$029E19 |
+    LDY.B $2C                     ;$029E19 |
     LDA.W #$ADDB                  ;$029E1B |
     JSL.L CODE_FL_05ABD0          ;$029E1E |
     LDX.W AbilityTable,Y          ;$029E22 |
@@ -4084,7 +4084,7 @@ CODE_FL_02A504:
     LDA.W Obj_XPositionMirror,Y   ;$02A555 |
     STA.B $2A                     ;$02A558 |
     LDA.W Obj_YPositionMirror,Y   ;$02A55A |
-    STA.B DSP_EVOLL               ;$02A55D |
+    STA.B $2C                     ;$02A55D |
     LDA.W AbilityTable,Y          ;$02A55F |
     JSL.L CODE_FL_03996C          ;$02A562 |
     LDY.B $39                     ;$02A566 |
@@ -4238,7 +4238,7 @@ CODE_02A6AF:
     PLX                           ;$02A6F1 |
     LDA.W #$A809                  ;$02A6F2 |
     STA.W Obj_TickCallbackAddr,Y  ;$02A6F5 |
-    LDA.W Current_Lives,Y                 ;$02A6F8 |
+    LDA.W Current_Lives,Y         ;$02A6F8 |
     BEQ CODE_02A70A               ;$02A6FB |
     BMI CODE_02A70A               ;$02A6FD |
     LDA.W $36C6,Y                 ;$02A6FF |
@@ -5271,7 +5271,7 @@ CODE_02B0D9:
     JMP.W CODE_JP_02B154          ;$02B0D9 |
 
 CODE_JP_02B0DC:
-    LDA.W Current_Lives,Y                 ;$02B0DC |
+    LDA.W Current_Lives,Y         ;$02B0DC |
     BEQ CODE_02B118               ;$02B0DF |
     LDA.W #$00D7                  ;$02B0E1 |
     JSL.L PlaySFX                 ;$02B0E4 |
@@ -6648,7 +6648,7 @@ CODE_02BDDA:
     RTL                           ;$02BDE0 |
 
 CODE_02BDE1:
-    LDA.W $7360                   ;$02BDE1 |
+    LDA.W Screen_EntityPosY       ;$02BDE1 |
     SEC                           ;$02BDE4 |
     SBC.W Obj_YPosition,Y         ;$02BDE5 |
     STA.W $76AF,Y                 ;$02BDE8 |
@@ -7716,7 +7716,7 @@ CODE_02C859:
     RTL                           ;$02C85F |
 
 CODE_02C860:
-    LDA.W $7360                   ;$02C860 |
+    LDA.W Screen_EntityPosY       ;$02C860 |
     SEC                           ;$02C863 |
     SBC.W Obj_YPosition,Y         ;$02C864 |
     STA.W $76AF,Y                 ;$02C867 |
@@ -9430,10 +9430,10 @@ CODE_02D8A1:
     STA.B IdentifySNES            ;$02D8A1 |
     LSR A                         ;$02D8A3 |
     LSR A                         ;$02D8A4 |
-    STA.B DSP_P                   ;$02D8A5 |
+    STA.B CompressedDataAddr      ;$02D8A5 |
     LDA.B IdentifySNES            ;$02D8A7 |
     SEC                           ;$02D8A9 |
-    SBC.B DSP_P                   ;$02D8AA |
+    SBC.B CompressedDataAddr      ;$02D8AA |
     EOR.W #$FFFF                  ;$02D8AC |
     INC A                         ;$02D8AF |
     STA.W Obj_YSpeed,Y            ;$02D8B0 |
@@ -11991,11 +11991,11 @@ CODE_02F123:
     BCS CODE_02F167               ;$02F142 |
     LDA.W Obj_XPositionMirror,Y   ;$02F144 |
     SEC                           ;$02F147 |
-    SBC.W $735E                   ;$02F148 |
+    SBC.W Screen_EntityPosX       ;$02F148 |
     TAX                           ;$02F14B |
     LDA.W Obj_YPositionMirror,Y   ;$02F14C |
     SEC                           ;$02F14F |
-    SBC.W $7360                   ;$02F150 |
+    SBC.W Screen_EntityPosY       ;$02F150 |
     TAY                           ;$02F153 |
     LDA.W $7B33                   ;$02F154 |
     BNE CODE_02F160               ;$02F157 |
@@ -12016,7 +12016,7 @@ CODE_FL_02F168:
 
 DATA8_02F170:
     db $76,$F1,$B7,$F1            ;$02F170 |
-    LDA.W AS_Script_Pointers_index57 ;$02F174 |
+    LDA.W PTR24_00B9F1            ;$02F174 |
     ORA.W #$E275                  ;$02F177 |
     JSR.W LOOSE_OP_02C23A         ;$02F17A |
     JSR.W $21D0                   ;$02F17D |

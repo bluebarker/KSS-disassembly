@@ -78,7 +78,7 @@ Reset_SNES:						;-----------| SNES RESET vector; game boots to here.
 	LDA.B #$E0					;$00808C	|\ Initialized fixed color to black.
 	STA.B $32					;$00808E	|/
 	STZ.B $33					;$008090	| Disable all special screen modes.
-	PEA HW_NMITIMEN				;$008092	|\ Change DP to $42xx.
+	PEA.W HW_NMITIMEN			;$008092	|\ Change DP to $42xx.
 	PLD							;$008095	|/
 	LDA.B #$FF					;$008096	|\ Initialize programmable I/O port to #$FF.
 CODE_008098:
@@ -557,7 +557,7 @@ CODE_FL_008486:					;			|
 	STA $4321					;$00848D	||  This points to CGRAM ($2122) starting at color $04, with data in bank 0.
 	STZ $4324					;$008490	|| The DMA is intended to be activated by IRQ, for the status bar palette.
 	LDA #$04					;$008493	||
-	STA HW_CGADD					;$008495	|/
+	STA HW_CGADD				;$008495	|/
 	REP #$30					;$008498	|
 	INC $10						;$00849A	| NMI is done, so signal the SA-1.
 	PLB							;$00849C	|
@@ -9854,7 +9854,7 @@ DemoScreenData:					;$00C9D1	| Table used for the title screen. 12 bytes per row
 CODE_FL_00CAFD:					;-----------| Routine executed on the SNES.
 	STZ.W TitleDemo_InputTimer	;$00CAFD	|
 	LDA #$FFFF					;$00CB00	|
-	STA.W TitleDemo_Inputs		;$00CB03	|
+	STA.W TitleDemo_CurrentInputs ;$00CB03	|
 	STZ.B Current_RNG			;$00CB06	|
 	STZ $3094					;$00CB08	|
 	LDA.W TitleDemo_CurrentDemo	;$00CB0B	|
@@ -9881,16 +9881,16 @@ CODE_FL_00CB25:					;			|
 	INX							;$00CB3A	|
 	INX							;$00CB3B	|
 	STX.W TitleDemo_InputIndex	;$00CB3C	|
-	LDA.W TitleDemo_Inputs		;$00CB3F	|
+	LDA.W TitleDemo_CurrentInputs ;$00CB3F	|
 	EOR #!BTN_ALL				;$00CB42	|
 	AND P1_Hold					;$00CB45	|
 	STA P1_Frame				;$00CB48	|
 	LDA P1_Hold					;$00CB4B	|
-	STA.W TitleDemo_Inputs		;$00CB4E	|
+	STA.W TitleDemo_CurrentInputs ;$00CB4E	|
 	RTL							;$00CB51	|
 
 CODE_FL_00CB52:
-	LDA.W TitleDemo_Inputs		;$00CB52	|
+	LDA.W TitleDemo_CurrentInputs ;$00CB52	|
 	STA P1_Hold					;$00CB55	|
 	STZ P1_Frame				;$00CB58	|
 	RTL							;$00CB5B	|
@@ -9923,7 +9923,7 @@ CODE_FL_00CB73:					;			|
 	RTL							;$00CB9F	|
 
 CODE_FL_00CBA0:
-	INC ReloadMapOnUnpause	;$00CBA0	|
+	INC ReloadMapOnUnpause		;$00CBA0	|
 	RTL							;$00CBA3	|
 
 
@@ -10011,7 +10011,7 @@ CODE_FL_00CC36:					;-----------|
 	LDA #$0010					;$00CC41	|
 CODE_FL_00CC44:					;			|
 	PHA							;$00CC44	|
-	LDA CurrentVolume					;$00CC45	|
+	LDA CurrentVolume			;$00CC45	|
 	AND #$00FF					;$00CC48	|
 	CLC							;$00CC4B	|
 	ADC #$000F					;$00CC4C	|
@@ -10042,7 +10042,7 @@ CODE_FL_00CC7B:					;-----------|
 	LDA #$0010					;$00CC7B	|
 CODE_FL_00CC7E:					;			|
 	PHA							;$00CC7E	|
-	LDA CurrentVolume					;$00CC7F	|
+	LDA CurrentVolume			;$00CC7F	|
 	BEQ CODE_FL_00CC8F			;$00CC82	|
 	AND #$00FF					;$00CC84	|
 	SEC							;$00CC87	|
@@ -10081,7 +10081,7 @@ CheckStartErrs:					;-----------| Routine to check for controller/system errors 
 	JSR CheckForMultitap		;$00CCCF	||
 	AND #$00C0					;$00CCD2	||
 	BNE .invalidContr			;$00CCD5	|/
-	LDA HW_STAT78					;$00CCD7	|\ 
+	LDA HW_STAT78				;$00CCD7	|\ 
 	AND #$0010					;$00CCDA	|| If the PAL switch is set, branch to show error.
 	BNE .invalidConsole			;$00CCDD	|/
 	RTL							;$00CCDF	|
@@ -10116,7 +10116,7 @@ CheckStartErrs:					;-----------| Routine to check for controller/system errors 
 	STZ.B ObjCurrent			;$00CD2F	|
 	STZ.B AS_LoopIndex			;$00CD31	|
 	STZ.B AS_PC+2				;$00CD33	|
-	STZ.B AS_LastAltInstr						;$00CD35	|
+	STZ.B AS_LastAltInstr		;$00CD35	|
 	JSL UpdtLyrsCtrlBrght		;$00CD37	| Transfer screen brightness and fetch controller inputs.
 	PLX							;$00CD3B	|
 	LDA #$0014					;$00CD3C	|

@@ -86,7 +86,7 @@ CODE_FN_05808B:
     AND.W #$0003                  ;$05809C |
     BNE CODE_0580EF               ;$05809F |
     LDA.W $34FF                   ;$0580A1 |
-    STA.B DSP_SRCN                ;$0580A4 |
+    STA.B $04                     ;$0580A4 |
     CLC                           ;$0580A6 |
     ADC.W $34FB                   ;$0580A7 |
     ROR A                         ;$0580AA |
@@ -96,7 +96,7 @@ CODE_FN_05808B:
     CLC                           ;$0580B2 |
     ADC.W $34FD                   ;$0580B3 |
     ROR A                         ;$0580B6 |
-    STA.B DSP_P                   ;$0580B7 |
+    STA.B CompressedDataAddr      ;$0580B7 |
     JSL.L CODE_FL_059BC8          ;$0580B9 |
     AND.W #$F000                  ;$0580BD |
     LDX.W #$002D                  ;$0580C0 |
@@ -424,10 +424,10 @@ CODE_FN_0582DF:
     STA.W $3438,Y                 ;$05831A |
     STA.W $3448,Y                 ;$05831D |
     STA.W $3458,Y                 ;$058320 |
-    STA.B DSP_GAIN                ;$058323 |
+    STA.B DecompressDest          ;$058323 |
     REP #$20                      ;$058325 |
     STX.B IdentifySNES            ;$058327 |
-    STY.B DSP_P                   ;$058329 |
+    STY.B CompressedDataAddr      ;$058329 |
     LDA.B $06                     ;$05832B |
     CMP.W #$0003                  ;$05832D |
     BCC CODE_058355               ;$058330 |
@@ -447,7 +447,7 @@ CODE_FN_0582DF:
     CMP.W $3491,Y                 ;$05834D |
     CLC                           ;$058350 |
     BEQ CODE_058360               ;$058351 |
-    LDY.B DSP_P                   ;$058353 |
+    LDY.B CompressedDataAddr      ;$058353 |
 
 CODE_058355:
     STA.W $3497,Y                 ;$058355 |
@@ -460,21 +460,21 @@ CODE_058360:
 
 CODE_058363:
     LDX.B IdentifySNES            ;$058363 |
-    LDY.B DSP_P                   ;$058365 |
+    LDY.B CompressedDataAddr      ;$058365 |
     STA.W $34A7,Y                 ;$058367 |
 
 CODE_FN_05836A:
     SEP #$20                      ;$05836A |
-    STZ.B DSP_VOLR                ;$05836C |
+    STZ.B $01                     ;$05836C |
     STZ.B $03                     ;$05836E |
     LDA.L DATA8_C81546,X          ;$058370 |
     STA.B IdentifySNES            ;$058374 |
     BPL CODE_05837A               ;$058376 |
-    DEC.B DSP_VOLR                ;$058378 |
+    DEC.B $01                     ;$058378 |
 
 CODE_05837A:
     LDA.L DATA8_C81709,X          ;$05837A |
-    STA.B DSP_P                   ;$05837E |
+    STA.B CompressedDataAddr      ;$05837E |
     BPL CODE_058384               ;$058380 |
     DEC.B $03                     ;$058382 |
 
@@ -483,7 +483,7 @@ CODE_058384:
     LDX.B $39                     ;$058386 |
     LDA.W Obj_YPositionMirror,X   ;$058388 |
     CLC                           ;$05838B |
-    ADC.B DSP_P                   ;$05838C |
+    ADC.B CompressedDataAddr      ;$05838C |
     CLC                           ;$05838E |
     ADC.W $76AF,X                 ;$05838F |
     STA.W $3427,Y                 ;$058392 |
@@ -530,7 +530,7 @@ CODE_0583B7:
     STA.B $2A                     ;$0583D9 |
     LDA.W $3447,Y                 ;$0583DB |
     LSR A                         ;$0583DE |
-    STA.B DSP_EVOLL               ;$0583DF |
+    STA.B $2C                     ;$0583DF |
     LDX.W $3417,Y                 ;$0583E1 |
     LDA.W $3427,Y                 ;$0583E4 |
     TAY                           ;$0583E7 |
@@ -547,7 +547,7 @@ CODE_0583EF:
     RTL                           ;$0583F5 |
 
 CODE_FL_0583F6:
-    LDY.W $3739                   ;$0583F6 |
+    LDY.W ObjCurrent              ;$0583F6 |
     LDA.W $3507,Y                 ;$0583F9 |
     BMI CODE_058412               ;$0583FC |
     LDA.W $350B,Y                 ;$0583FE |
@@ -568,7 +568,7 @@ CODE_FL_058413:
     LDX.W #$0018                  ;$058419 |
 
 CODE_05841C:
-    LDY.W Obj_ID,X         ;$05841C |
+    LDY.W Obj_ID,X                ;$05841C |
     BMI CODE_058426               ;$05841F |
     BIT.W $3517,X                 ;$058421 |
     BNE CODE_058434               ;$058424 |
@@ -1024,13 +1024,13 @@ CODE_05880D:
     SEP #$20                      ;$058811 |
     PLA                           ;$058813 |
     STA.B $16                     ;$058814 |
-    STA.W CurrentScriptPointer+2                   ;$058816 |
+    STA.W $602A                   ;$058816 |
     REP #$20                      ;$058819 |
     LDA.B [SNES_WaitForCommand_waitForMessage],Y;$05881B |
     STA.B SNES_WaitForCommand_waitForMessage;$05881D |
-    STA.W CurrentScriptPointer         ;$05881F |
+    STA.W CurrentScriptPointer    ;$05881F |
     LDY.B $39                     ;$058822 |
-    JML.W [CurrentScriptPointer]       ;$058824 |
+    JML.W [CurrentScriptPointer]  ;$058824 |
 
     LDY.B $39                     ;$058827 |
     LDA.W Obj_XPositionMirror,Y   ;$058829 |
@@ -1124,7 +1124,7 @@ CODE_0588D1:
     LDY.W #$0004                  ;$0588D9 |
 
 CODE_0588DC:
-    LDA.W Obj_ID,Y         ;$0588DC |
+    LDA.W Obj_ID,Y                ;$0588DC |
     BMI CODE_0588E8               ;$0588DF |
     PHY                           ;$0588E1 |
     JSR.W CODE_FN_058D53          ;$0588E2 |
@@ -1413,9 +1413,9 @@ CODE_058AEE:
     LDA.L DATA8_C827FE,X          ;$058AFB |
     STA.B $2A                     ;$058AFF |
     LDA.L DATA8_C82842,X          ;$058B01 |
-    STA.B DSP_EVOLL               ;$058B05 |
+    STA.B $2C                     ;$058B05 |
     STZ.B $2B                     ;$058B07 |
-    STZ.B DSP_PMON                ;$058B09 |
+    STZ.B $2D                     ;$058B09 |
     REP #$20                      ;$058B0B |
     LDA.W Obj_XPositionMirror,Y   ;$058B0D |
     SEC                           ;$058B10 |
@@ -1442,7 +1442,7 @@ CODE_058B1A:
 
 CODE_058B37:
     SEC                           ;$058B37 |
-    SBC.B DSP_EVOLL               ;$058B38 |
+    SBC.B $2C                     ;$058B38 |
     SEC                           ;$058B3A |
     SBC.W $34DD                   ;$058B3B |
     BMI CODE_058B42               ;$058B3E |
@@ -1488,7 +1488,7 @@ CODE_058B65:
     STZ.W $33FA                   ;$058B97 |
     REP #$20                      ;$058B9A |
     STY.B IdentifySNES            ;$058B9C |
-    STX.B DSP_P                   ;$058B9E |
+    STX.B CompressedDataAddr      ;$058B9E |
     LDA.W $34B1,Y                 ;$058BA0 |
     JSR.W CODE_FN_0597AA          ;$058BA3 |
     BCC CODE_058BD3               ;$058BA6 |
@@ -2053,9 +2053,9 @@ CODE_058FCE:
     PHA                           ;$058FD3 |
     LDA.W $74B9,Y                 ;$058FD4 |
     AND.W #$0003                  ;$058FD7 |
-    STA.B DSP_P                   ;$058FDA |
+    STA.B CompressedDataAddr      ;$058FDA |
     PLA                           ;$058FDC |
-    CMP.B DSP_P                   ;$058FDD |
+    CMP.B CompressedDataAddr      ;$058FDD |
     BCC CODE_059000               ;$058FDF |
     LDA.W Wheelie_Rider           ;$058FE1 |
     BEQ CODE_058FFB               ;$058FE4 |
@@ -2589,13 +2589,13 @@ CODE_0593CD:
 CODE_FL_0593D6:
     STA.B IdentifySNES            ;$0593D6 |
     JSL.L CODE_FL_0592B6          ;$0593D8 |
-    STA.B DSP_P                   ;$0593DC |
-    LDA.W Current_Lives,Y                 ;$0593DE |
-    STA.B DSP_SRCN                ;$0593E1 |
+    STA.B CompressedDataAddr      ;$0593DC |
+    LDA.W Current_Lives,Y         ;$0593DE |
+    STA.B $04                     ;$0593E1 |
     LDA.W Current_SubGame         ;$0593E3 |
     CMP.W #$0002                  ;$0593E6 |
     BNE CODE_0593EF               ;$0593E9 |
-    STZ.B DSP_P                   ;$0593EB |
+    STZ.B CompressedDataAddr      ;$0593EB |
     BRA CODE_059401               ;$0593ED |
 
 CODE_0593EF:
@@ -2605,34 +2605,34 @@ CODE_0593EF:
     AND.W #$00FF                  ;$0593F7 |
     CMP.W #$00FF                  ;$0593FA |
     BEQ CODE_059401               ;$0593FD |
-    LSR.B DSP_P                   ;$0593FF |
+    LSR.B CompressedDataAddr      ;$0593FF |
 
 CODE_059401:
-    LDA.W Current_Lives,Y                 ;$059401 |
+    LDA.W Current_Lives,Y         ;$059401 |
     LDX.W $7435,Y                 ;$059404 |
     BNE CODE_05940C               ;$059407 |
     STA.W $75EB                   ;$059409 |
 
 CODE_05940C:
     SEC                           ;$05940C |
-    SBC.B DSP_P                   ;$05940D |
+    SBC.B CompressedDataAddr      ;$05940D |
     BEQ CODE_059413               ;$05940F |
     BPL CODE_05941B               ;$059411 |
 
 CODE_059413:
     CLC                           ;$059413 |
-    ADC.B DSP_P                   ;$059414 |
-    STA.B DSP_P                   ;$059416 |
+    ADC.B CompressedDataAddr      ;$059414 |
+    STA.B CompressedDataAddr      ;$059416 |
     LDA.W #$0000                  ;$059418 |
 
 CODE_05941B:
-    STA.W Current_Lives,Y                 ;$05941B |
+    STA.W Current_Lives,Y         ;$05941B |
     LDA.W $7435,Y                 ;$05941E |
     BNE CODE_05943B               ;$059421 |
-    LDA.W Current_Lives,Y                 ;$059423 |
+    LDA.W Current_Lives,Y         ;$059423 |
     CMP.W #$0011                  ;$059426 |
     BCS CODE_05943B               ;$059429 |
-    LDA.B DSP_SRCN                ;$05942B |
+    LDA.B $04                     ;$05942B |
     CMP.W #$0011                  ;$05942D |
     BCC CODE_05943B               ;$059430 |
     PHY                           ;$059432 |
@@ -2646,7 +2646,7 @@ CODE_05943B:
     LDA.W $75ED                   ;$059440 |
     ORA.W #$0001                  ;$059443 |
     STA.W $75ED                   ;$059446 |
-    LDA.B DSP_P                   ;$059449 |
+    LDA.B CompressedDataAddr      ;$059449 |
     JML.L CODE_JL_059951          ;$05944B |
 
 CODE_05944F:
@@ -2783,7 +2783,7 @@ DATA8_05952D:
 
 CODE_FN_059531:
     TYX                           ;$059531 |
-    LDA.W Obj_ID,Y         ;$059532 |
+    LDA.W Obj_ID,Y                ;$059532 |
     BMI CODE_05958B               ;$059535 |
     LDA.W $7449,Y                 ;$059537 |
     BNE CODE_05958B               ;$05953A |
@@ -2889,7 +2889,7 @@ CODE_FL_0595F9:
     LDY.W #$0004                  ;$0595F9 |
 
 CODE_0595FC:
-    LDA.W Obj_ID,Y         ;$0595FC |
+    LDA.W Obj_ID,Y                ;$0595FC |
     BMI CODE_059606               ;$0595FF |
     PHY                           ;$059601 |
     JSR.W CODE_FN_05960B          ;$059602 |
@@ -3047,8 +3047,8 @@ CODE_FL_059701:
 CODE_FL_059708:
     TAX                           ;$059708 |
     CLC                           ;$059709 |
-    ADC.W Current_Score             ;$05970A |
-    STA.W Current_Score             ;$05970D |
+    ADC.W Current_Score           ;$05970A |
+    STA.W Current_Score           ;$05970D |
     LDA.W #$0000                  ;$059710 |
     ADC.W $7378                   ;$059713 |
     STA.W $7378                   ;$059716 |
@@ -3057,8 +3057,8 @@ CODE_FL_059708:
     RTL                           ;$05971E |
 
 CODE_FL_05971F:
-    LDA.W Current_Score             ;$05971F |
-    STA.W $7372                   ;$059722 |
+    LDA.W Current_Score           ;$05971F |
+    STA.W CurrentScore_Mirror     ;$059722 |
     LDA.W $7378                   ;$059725 |
     STA.W $7374                   ;$059728 |
     RTL                           ;$05972B |
@@ -3206,7 +3206,7 @@ CODE_059808:
 CODE_05980B:
     STA.B $28                     ;$05980B |
     STA.W HelperHP,Y              ;$05980D |
-    CMP.W Current_Lives,Y                 ;$059810 |
+    CMP.W Current_Lives,Y         ;$059810 |
     BEQ CODE_059843               ;$059813 |
     LDA.W $7573                   ;$059815 |
     BNE CODE_05981E               ;$059818 |
@@ -3216,17 +3216,17 @@ CODE_05980B:
 CODE_05981E:
     STA.B $2A                     ;$05981E |
     CLC                           ;$059820 |
-    ADC.W Current_Lives,Y                 ;$059821 |
+    ADC.W Current_Lives,Y         ;$059821 |
     CMP.B $28                     ;$059824 |
     BMI CODE_059832               ;$059826 |
     LDA.B $28                     ;$059828 |
     SEC                           ;$05982A |
-    SBC.W Current_Lives,Y                 ;$05982B |
+    SBC.W Current_Lives,Y         ;$05982B |
     STA.B $2A                     ;$05982E |
     LDA.B $28                     ;$059830 |
 
 CODE_059832:
-    STA.W Current_Lives,Y                 ;$059832 |
+    STA.W Current_Lives,Y         ;$059832 |
     LDA.W $7435,Y                 ;$059835 |
     BNE CODE_059840               ;$059838 |
     LDA.B $2A                     ;$05983A |
@@ -3674,7 +3674,7 @@ CODE_059B34:
     JMP.W CODE_JP_059A7D          ;$059B3B |
 
 CODE_FL_059B3E:
-    PEA.W DSP_C7                  ;$059B3E |
+    PEA.W $007F                   ;$059B3E |
     PLB                           ;$059B41 |
     LDY.W #$8800                  ;$059B42 |
     JSL.L DecompressData          ;$059B45 |
@@ -3697,7 +3697,7 @@ CODE_FL_059B5A:
 CODE_FL_059B60:
     LDA.W Obj_XPositionMirror,X   ;$059B60 |
     SEC                           ;$059B63 |
-    SBC.W $735E                   ;$059B64 |
+    SBC.W Screen_EntityPosX       ;$059B64 |
     CMP.W #$FFF0                  ;$059B67 |
     BCS CODE_059B71               ;$059B6A |
     CMP.W #$0110                  ;$059B6C |
@@ -3706,7 +3706,7 @@ CODE_FL_059B60:
 CODE_059B71:
     LDA.W Obj_YPositionMirror,X   ;$059B71 |
     SEC                           ;$059B74 |
-    SBC.W $7360                   ;$059B75 |
+    SBC.W Screen_EntityPosY       ;$059B75 |
     CMP.W #$FFF0                  ;$059B78 |
     BCS CODE_059B82               ;$059B7B |
     CMP.W #$00F0                  ;$059B7D |
@@ -3725,7 +3725,7 @@ CODE_059B84:
 CODE_FL_059B86:
     PHA                           ;$059B86 |
     AND.W #$00FF                  ;$059B87 |
-    STA.B DSP_EVOLL               ;$059B8A |
+    STA.B $2C                     ;$059B8A |
     PLA                           ;$059B8C |
     XBA                           ;$059B8D |
     AND.W #$00FF                  ;$059B8E |
@@ -3748,7 +3748,7 @@ CODE_059BA0:
     INC A                         ;$059BB0 |
 
 CODE_059BB1:
-    CMP.B DSP_EVOLL               ;$059BB1 |
+    CMP.B $2C                     ;$059BB1 |
 
 CODE_059BB3:
     RTL                           ;$059BB3 |
@@ -3758,9 +3758,9 @@ CODE_FL_059BB4:
     LDA.W Obj_XPositionMirror,X   ;$059BB4 |
     STA.B IdentifySNES            ;$059BB7 |
     LDA.W Obj_YPositionMirror,X   ;$059BB9 |
-    STA.B DSP_P                   ;$059BBC |
+    STA.B CompressedDataAddr      ;$059BBC |
     LDA.W Obj_XPositionMirror,Y   ;$059BBE |
-    STA.B DSP_SRCN                ;$059BC1 |
+    STA.B $04                     ;$059BC1 |
     LDA.W Obj_YPositionMirror,Y   ;$059BC3 |
     STA.B $06                     ;$059BC6 |
 
@@ -3781,7 +3781,7 @@ CODE_FL_059BC8:
 CODE_059BDE:
     PHX                           ;$059BDE |
     PHY                           ;$059BDF |
-    LDA.B DSP_P                   ;$059BE0 |
+    LDA.B CompressedDataAddr      ;$059BE0 |
     SEC                           ;$059BE2 |
     SBC.B $06                     ;$059BE3 |
     PHA                           ;$059BE5 |
@@ -3790,10 +3790,10 @@ CODE_059BDE:
     INC A                         ;$059BEB |
 
 CODE_059BEC:
-    STA.B DSP_MVOLL               ;$059BEC |
+    STA.B $0C                     ;$059BEC |
     LDA.B IdentifySNES            ;$059BEE |
     SEC                           ;$059BF0 |
-    SBC.B DSP_SRCN                ;$059BF1 |
+    SBC.B $04                     ;$059BF1 |
     PHA                           ;$059BF3 |
     BPL CODE_059BFA               ;$059BF4 |
     EOR.W #$FFFF                  ;$059BF6 |
@@ -3803,11 +3803,11 @@ CODE_059BFA:
     CMP.W #$0100                  ;$059BFA |
     BCC CODE_059C04               ;$059BFD |
     LSR A                         ;$059BFF |
-    LSR.B DSP_MVOLL               ;$059C00 |
+    LSR.B $0C                     ;$059C00 |
     BRA CODE_059BFA               ;$059C02 |
 
 CODE_059C04:
-    STA.B $0A                     ;$059C04 |
+    STA.B Execute_AlreadyOnSNES   ;$059C04 |
     PLA                           ;$059C06 |
     BEQ CODE_059C10               ;$059C07 |
     BPL CODE_059C15               ;$059C09 |
@@ -3848,10 +3848,10 @@ CODE_059C27:
 CODE_059C37:
     STA.B RAM_CommandWaitLoop     ;$059C37 |
     ASL A                         ;$059C39 |
-    STA.B DSP_ENVX                ;$059C3A |
+    STA.B $08                     ;$059C3A |
     LDA.W #$0001                  ;$059C3C |
     STA.W HW_MCNT                 ;$059C3F |
-    LDA.B DSP_MVOLL               ;$059C42 |
+    LDA.B $0C                     ;$059C42 |
     XBA                           ;$059C44 |
     BIT.W #$00FF                  ;$059C45 |
     BEQ CODE_059C4D               ;$059C48 |
@@ -3860,7 +3860,7 @@ CODE_059C37:
 CODE_059C4D:
     LSR A                         ;$059C4D |
     STA.W HW_MA                   ;$059C4E |
-    LDA.B $0A                     ;$059C51 |
+    LDA.B Execute_AlreadyOnSNES   ;$059C51 |
     STA.W HW_MB                   ;$059C53 |
     LDX.W #$0000                  ;$059C56 |
     LDA.W HW_MR                   ;$059C59 |
@@ -3891,7 +3891,7 @@ CODE_059C7D:
 CODE_059C7E:
     ASL A                         ;$059C7E |
     XBA                           ;$059C7F |
-    LDX.B DSP_ENVX                ;$059C80 |
+    LDX.B $08                     ;$059C80 |
     CLC                           ;$059C82 |
     ADC.L DATA16_059C8C,X         ;$059C83 |
     STA.B $49                     ;$059C87 |
@@ -3912,30 +3912,30 @@ DATA16_059CA6:
     dw $02CB,$03FD,$06BB,$143D    ;$059CBE |
 
 CODE_FL_059CC6:
-    STX.B DSP_P                   ;$059CC6 |
-    STA.B DSP_SRCN                ;$059CC8 |
+    STX.B CompressedDataAddr      ;$059CC6 |
+    STA.B $04                     ;$059CC8 |
     BIT.W IdentifySNES            ;$059CCA |
     BMI CODE_059CE0               ;$059CCD |
     LDA.W #$9CE0                  ;$059CCF |
     LDX.W #$0005                  ;$059CD2 |
     JSL.L SNES_ExecuteSA1         ;$059CD5 |
-    LDA.B DSP_SRCN                ;$059CD9 |
+    LDA.B $04                     ;$059CD9 |
     LDX.B $06                     ;$059CDB |
     LDY.B $39                     ;$059CDD |
     RTL                           ;$059CDF |
 
 CODE_059CE0:
     STZ.W HW_MCNT                 ;$059CE0 |
-    LDA.B DSP_P                   ;$059CE3 |
+    LDA.B CompressedDataAddr      ;$059CE3 |
     STA.W HW_MA                   ;$059CE5 |
-    LDA.B DSP_SRCN                ;$059CE8 |
+    LDA.B $04                     ;$059CE8 |
     SEC                           ;$059CEA |
     SBC.W #$4000                  ;$059CEB |
     JSR.W CODE_FN_059CFF          ;$059CEE |
     STA.B $06                     ;$059CF1 |
-    LDA.B DSP_SRCN                ;$059CF3 |
+    LDA.B $04                     ;$059CF3 |
     JSR.W CODE_FN_059CFF          ;$059CF5 |
-    STA.B DSP_SRCN                ;$059CF8 |
+    STA.B $04                     ;$059CF8 |
     LDX.B $06                     ;$059CFA |
     LDY.B $39                     ;$059CFC |
     RTL                           ;$059CFE |
@@ -3945,7 +3945,7 @@ CODE_FN_059CFF:
     AND.W #$7F00                  ;$059D00 |
     CMP.W #$4000                  ;$059D03 |
     BNE CODE_059D0C               ;$059D06 |
-    LDA.B DSP_P                   ;$059D08 |
+    LDA.B CompressedDataAddr      ;$059D08 |
     BRA CODE_059D1C               ;$059D0A |
 
 CODE_059D0C:
@@ -4133,11 +4133,11 @@ CODE_FL_059DC1:
 
     STA.B $28                     ;$059E69 |
     STX.B $2A                     ;$059E6B |
-    STY.B DSP_EVOLL               ;$059E6D |
+    STY.B $2C                     ;$059E6D |
     LDY.W #$0000                  ;$059E6F |
     LDX.W #$0000                  ;$059E72 |
     STZ.B $06                     ;$059E75 |
-    LDA.B DSP_EVOLL               ;$059E77 |
+    LDA.B $2C                     ;$059E77 |
     SEC                           ;$059E79 |
     SBC.B $28                     ;$059E7A |
     BEQ CODE_059E91               ;$059E7C |
@@ -4152,17 +4152,17 @@ CODE_FL_059DC1:
     LDA.W #$0000                  ;$059E8E |
 
 CODE_059E91:
-    STA.B DSP_ENVX                ;$059E91 |
+    STA.B $08                     ;$059E91 |
     LDA.B $28                     ;$059E93 |
     EOR.W #$FFFF                  ;$059E95 |
     INC A                         ;$059E98 |
     SEC                           ;$059E99 |
-    SBC.B DSP_ENVX                ;$059E9A |
-    STA.B DSP_MVOLL               ;$059E9C |
+    SBC.B $08                     ;$059E9A |
+    STA.B $0C                     ;$059E9C |
     STZ.B RAM_CommandWaitLoop     ;$059E9E |
     LDA.B RAM_CommandWaitLoop     ;$059EA0 |
     SEC                           ;$059EA2 |
-    SBC.B DSP_MVOLL               ;$059EA3 |
+    SBC.B $0C                     ;$059EA3 |
     INC A                         ;$059EA5 |
     STA.B $10                     ;$059EA6 |
     CLC                           ;$059EA8 |
@@ -4189,7 +4189,7 @@ CODE_059EBF:
     PLP                           ;$059ECC |
     BCS CODE_059EF6               ;$059ECD |
     LDA.W #$0001                  ;$059ECF |
-    STA.B DSP_MVOLL               ;$059ED2 |
+    STA.B $0C                     ;$059ED2 |
     LDA.B $28                     ;$059ED4 |
     LSR A                         ;$059ED6 |
     STA.B RAM_CommandWaitLoop     ;$059ED7 |
@@ -4228,11 +4228,11 @@ CODE_059EF6:
 CODE_FL_059F10:
     STA.B $28                     ;$059F10 |
     STX.B $2A                     ;$059F12 |
-    STY.B DSP_EVOLL               ;$059F14 |
+    STY.B $2C                     ;$059F14 |
     LDY.W #$0000                  ;$059F16 |
     LDX.W #$0000                  ;$059F19 |
     STZ.B $06                     ;$059F1C |
-    LDA.B DSP_EVOLL               ;$059F1E |
+    LDA.B $2C                     ;$059F1E |
     SEC                           ;$059F20 |
     SBC.B $28                     ;$059F21 |
     BEQ CODE_059F38               ;$059F23 |
@@ -4247,22 +4247,22 @@ CODE_FL_059F10:
     LDA.W #$0000                  ;$059F35 |
 
 CODE_059F38:
-    STA.B DSP_ENVX                ;$059F38 |
+    STA.B $08                     ;$059F38 |
     LDA.B $28                     ;$059F3A |
     EOR.W #$FFFF                  ;$059F3C |
     INC A                         ;$059F3F |
     SEC                           ;$059F40 |
-    SBC.B DSP_ENVX                ;$059F41 |
-    STA.B DSP_MVOLL               ;$059F43 |
+    SBC.B $08                     ;$059F41 |
+    STA.B $0C                     ;$059F43 |
     LDA.B $28                     ;$059F45 |
     STA.B RAM_CommandWaitLoop     ;$059F47 |
-    LDA.B DSP_MVOLL               ;$059F49 |
+    LDA.B $0C                     ;$059F49 |
     BPL CODE_059F51               ;$059F4B |
     EOR.W #$FFFF                  ;$059F4D |
     INC A                         ;$059F50 |
 
 CODE_059F51:
-    STA.B DSP_ENVX                ;$059F51 |
+    STA.B $08                     ;$059F51 |
     CLC                           ;$059F53 |
     ADC.B $06                     ;$059F54 |
     CLC                           ;$059F56 |
@@ -4279,7 +4279,7 @@ CODE_059F51:
 CODE_059F6A:
     LDA.B RAM_CommandWaitLoop     ;$059F6A |
     SEC                           ;$059F6C |
-    SBC.B DSP_MVOLL               ;$059F6D |
+    SBC.B $0C                     ;$059F6D |
     INC A                         ;$059F6F |
     STA.B $10                     ;$059F70 |
     CLC                           ;$059F72 |
@@ -4396,8 +4396,8 @@ CODE_05A02D:
 
 CODE_JP_05A030:
     STZ.W HW_MCNT                 ;$05A030 |
-    LDA.B DSP_MVOLL               ;$05A033 |
-    STA.B DSP_ENVX                ;$05A035 |
+    LDA.B $0C                     ;$05A033 |
+    STA.B $08                     ;$05A035 |
 
 CODE_05A037:
     CLC                           ;$05A037 |
@@ -4408,7 +4408,7 @@ CODE_05A037:
     STA.W HW_MA                   ;$05A040 |
     LDA.B $28                     ;$05A043 |
     SEC                           ;$05A045 |
-    SBC.B DSP_ENVX                ;$05A046 |
+    SBC.B $08                     ;$05A046 |
     ASL A                         ;$05A048 |
     TAX                           ;$05A049 |
     LDA.L DATA16_05A27F,X         ;$05A04A |
@@ -4423,7 +4423,7 @@ CODE_05A037:
     LDA.W #$0000                  ;$05A061 |
 
 CODE_05A064:
-    STA.B $0A                     ;$05A064 |
+    STA.B Execute_AlreadyOnSNES   ;$05A064 |
     LDA.B $2A                     ;$05A066 |
     CLC                           ;$05A068 |
     ADC.W $2308                   ;$05A069 |
@@ -4433,7 +4433,7 @@ CODE_05A064:
 
 CODE_05A074:
     XBA                           ;$05A074 |
-    ORA.B $0A                     ;$05A075 |
+    ORA.B Execute_AlreadyOnSNES   ;$05A075 |
 
 CODE_05A077:
     DEC.B $12                     ;$05A077 |
@@ -4444,8 +4444,8 @@ CODE_05A07C:
     STA.W $7B80,Y                 ;$05A07C |
     INY                           ;$05A07F |
     INY                           ;$05A080 |
-    INC.B DSP_ENVX                ;$05A081 |
-    LDA.B DSP_ENVX                ;$05A083 |
+    INC.B $08                     ;$05A081 |
+    LDA.B $08                     ;$05A083 |
     CMP.B RAM_CommandWaitLoop     ;$05A085 |
     BNE CODE_05A037               ;$05A087 |
     RTS                           ;$05A089 |
@@ -4453,8 +4453,8 @@ CODE_05A07C:
 
 CODE_JP_05A08A:
     STZ.W HW_MCNT                 ;$05A08A |
-    LDA.B DSP_MVOLL               ;$05A08D |
-    STA.B DSP_ENVX                ;$05A08F |
+    LDA.B $0C                     ;$05A08D |
+    STA.B $08                     ;$05A08F |
 
 CODE_05A091:
     CLC                           ;$05A091 |
@@ -4465,7 +4465,7 @@ CODE_05A091:
     STA.W HW_MA                   ;$05A09A |
     LDA.B $28                     ;$05A09D |
     SEC                           ;$05A09F |
-    SBC.B DSP_ENVX                ;$05A0A0 |
+    SBC.B $08                     ;$05A0A0 |
     ASL A                         ;$05A0A2 |
     TAX                           ;$05A0A3 |
     LDA.L DATA16_05A27F,X         ;$05A0A4 |
@@ -4494,8 +4494,8 @@ CODE_05A0CB:
     STA.W $7B80,Y                 ;$05A0CB |
     INY                           ;$05A0CE |
     INY                           ;$05A0CF |
-    INC.B DSP_ENVX                ;$05A0D0 |
-    LDA.B DSP_ENVX                ;$05A0D2 |
+    INC.B $08                     ;$05A0D0 |
+    LDA.B $08                     ;$05A0D2 |
     CMP.B RAM_CommandWaitLoop     ;$05A0D4 |
     BNE CODE_05A091               ;$05A0D6 |
     RTS                           ;$05A0D8 |
@@ -4503,8 +4503,8 @@ CODE_05A0CB:
 
 CODE_JP_05A0D9:
     STZ.W HW_MCNT                 ;$05A0D9 |
-    LDA.B DSP_MVOLL               ;$05A0DC |
-    STA.B DSP_ENVX                ;$05A0DE |
+    LDA.B $0C                     ;$05A0DC |
+    STA.B $08                     ;$05A0DE |
 
 CODE_05A0E0:
     CLC                           ;$05A0E0 |
@@ -4515,7 +4515,7 @@ CODE_05A0E0:
     STA.W HW_MA                   ;$05A0E9 |
     LDA.B $28                     ;$05A0EC |
     SEC                           ;$05A0EE |
-    SBC.B DSP_ENVX                ;$05A0EF |
+    SBC.B $08                     ;$05A0EF |
     ASL A                         ;$05A0F1 |
     TAX                           ;$05A0F2 |
     LDA.L DATA16_05A27F,X         ;$05A0F3 |
@@ -4547,8 +4547,8 @@ CODE_05A11F:
     STA.W $7B80,Y                 ;$05A11F |
     INY                           ;$05A122 |
     INY                           ;$05A123 |
-    INC.B DSP_ENVX                ;$05A124 |
-    LDA.B DSP_ENVX                ;$05A126 |
+    INC.B $08                     ;$05A124 |
+    LDA.B $08                     ;$05A126 |
     CMP.B RAM_CommandWaitLoop     ;$05A128 |
     BNE CODE_05A0E0               ;$05A12A |
     RTS                           ;$05A12C |
@@ -4596,8 +4596,8 @@ CODE_05A167:
 
 CODE_JP_05A168:
     STZ.W HW_MCNT                 ;$05A168 |
-    LDA.B DSP_MVOLL               ;$05A16B |
-    STA.B DSP_ENVX                ;$05A16D |
+    LDA.B $0C                     ;$05A16B |
+    STA.B $08                     ;$05A16D |
 
 CODE_05A16F:
     ASL A                         ;$05A16F |
@@ -4609,9 +4609,9 @@ CODE_05A16F:
     STA.W HW_MA                   ;$05A179 |
     LDA.B $28                     ;$05A17C |
     SEC                           ;$05A17E |
-    SBC.B DSP_ENVX                ;$05A17F |
+    SBC.B $08                     ;$05A17F |
     SEC                           ;$05A181 |
-    SBC.B DSP_ENVX                ;$05A182 |
+    SBC.B $08                     ;$05A182 |
     ASL A                         ;$05A184 |
     TAX                           ;$05A185 |
     LDA.L DATA16_05A27F,X         ;$05A186 |
@@ -4626,7 +4626,7 @@ CODE_05A16F:
     LDA.W #$0000                  ;$05A19D |
 
 CODE_05A1A0:
-    STA.B $0A                     ;$05A1A0 |
+    STA.B Execute_AlreadyOnSNES   ;$05A1A0 |
     LDA.B $2A                     ;$05A1A2 |
     CLC                           ;$05A1A4 |
     ADC.W $2308                   ;$05A1A5 |
@@ -4636,7 +4636,7 @@ CODE_05A1A0:
 
 CODE_05A1B0:
     XBA                           ;$05A1B0 |
-    ORA.B $0A                     ;$05A1B1 |
+    ORA.B Execute_AlreadyOnSNES   ;$05A1B1 |
 
 CODE_05A1B3:
     DEC.B $12                     ;$05A1B3 |
@@ -4647,8 +4647,8 @@ CODE_05A1B8:
     STA.W $7B80,Y                 ;$05A1B8 |
     INY                           ;$05A1BB |
     INY                           ;$05A1BC |
-    INC.B DSP_ENVX                ;$05A1BD |
-    LDA.B DSP_ENVX                ;$05A1BF |
+    INC.B $08                     ;$05A1BD |
+    LDA.B $08                     ;$05A1BF |
     CMP.B RAM_CommandWaitLoop     ;$05A1C1 |
     BNE CODE_05A16F               ;$05A1C3 |
     RTS                           ;$05A1C5 |
@@ -4656,8 +4656,8 @@ CODE_05A1B8:
 
 CODE_JP_05A1C6:
     STZ.W HW_MCNT                 ;$05A1C6 |
-    LDA.B DSP_MVOLL               ;$05A1C9 |
-    STA.B DSP_ENVX                ;$05A1CB |
+    LDA.B $0C                     ;$05A1C9 |
+    STA.B $08                     ;$05A1CB |
 
 CODE_05A1CD:
     ASL A                         ;$05A1CD |
@@ -4669,9 +4669,9 @@ CODE_05A1CD:
     STA.W HW_MA                   ;$05A1D7 |
     LDA.B $28                     ;$05A1DA |
     SEC                           ;$05A1DC |
-    SBC.B DSP_ENVX                ;$05A1DD |
+    SBC.B $08                     ;$05A1DD |
     SEC                           ;$05A1DF |
-    SBC.B DSP_ENVX                ;$05A1E0 |
+    SBC.B $08                     ;$05A1E0 |
     ASL A                         ;$05A1E2 |
     TAX                           ;$05A1E3 |
     LDA.L DATA16_05A27F,X         ;$05A1E4 |
@@ -4700,8 +4700,8 @@ CODE_05A20B:
     STA.W $7B80,Y                 ;$05A20B |
     INY                           ;$05A20E |
     INY                           ;$05A20F |
-    INC.B DSP_ENVX                ;$05A210 |
-    LDA.B DSP_ENVX                ;$05A212 |
+    INC.B $08                     ;$05A210 |
+    LDA.B $08                     ;$05A212 |
     CMP.B RAM_CommandWaitLoop     ;$05A214 |
     BNE CODE_05A1CD               ;$05A216 |
     RTS                           ;$05A218 |
@@ -4709,8 +4709,8 @@ CODE_05A20B:
 
 CODE_JP_05A219:
     STZ.W HW_MCNT                 ;$05A219 |
-    LDA.B DSP_MVOLL               ;$05A21C |
-    STA.B DSP_ENVX                ;$05A21E |
+    LDA.B $0C                     ;$05A21C |
+    STA.B $08                     ;$05A21E |
 
 CODE_05A220:
     ASL A                         ;$05A220 |
@@ -4722,9 +4722,9 @@ CODE_05A220:
     STA.W HW_MA                   ;$05A22A |
     LDA.B $28                     ;$05A22D |
     SEC                           ;$05A22F |
-    SBC.B DSP_ENVX                ;$05A230 |
+    SBC.B $08                     ;$05A230 |
     SEC                           ;$05A232 |
-    SBC.B DSP_ENVX                ;$05A233 |
+    SBC.B $08                     ;$05A233 |
     ASL A                         ;$05A235 |
     TAX                           ;$05A236 |
     LDA.L DATA16_05A27F,X         ;$05A237 |
@@ -4756,8 +4756,8 @@ CODE_05A263:
     STA.W $7B80,Y                 ;$05A263 |
     INY                           ;$05A266 |
     INY                           ;$05A267 |
-    INC.B DSP_ENVX                ;$05A268 |
-    LDA.B DSP_ENVX                ;$05A26A |
+    INC.B $08                     ;$05A268 |
+    LDA.B $08                     ;$05A26A |
     CMP.B RAM_CommandWaitLoop     ;$05A26C |
     BNE CODE_05A220               ;$05A26E |
     RTS                           ;$05A270 |
@@ -5068,6 +5068,7 @@ CODE_05AAC7:
     LDA.W #$0020                  ;$05AAD1 |
     BRA CODE_05AB0E               ;$05AAD4 |
 
+
 CODE_05AAD6:
     LDA.W Shooting_State          ;$05AAD6 |
     BEQ CODE_05AAE0               ;$05AAD9 |
@@ -5116,6 +5117,7 @@ CODE_05AB1C:
 CODE_05AB25:
     RTL                           ;$05AB25 |
 
+
 DATA16_05AB26:
     dw $0000,$0001,$0002          ;$05AB26 |
 
@@ -5140,14 +5142,14 @@ CODE_FN_05AB2C:
     BEQ CODE_05AB7C               ;$05AB58 |
     CMP.W #$001A                  ;$05AB5A |
     BCS CODE_05AB7C               ;$05AB5D |
-    STA.B DSP_P                   ;$05AB5F |
+    STA.B CompressedDataAddr      ;$05AB5F |
     LDA.W Current_SubGame         ;$05AB61 |
     CMP.W #$0005                  ;$05AB64 |
     BNE CODE_05AB77               ;$05AB67 |
     LDA.B IdentifySNES            ;$05AB69 |
     CMP.W #$0014                  ;$05AB6B |
     BCC CODE_05AB7C               ;$05AB6E |
-    LDA.B DSP_P                   ;$05AB70 |
+    LDA.B CompressedDataAddr      ;$05AB70 |
     CMP.W #$0014                  ;$05AB72 |
     BCC CODE_05AB7C               ;$05AB75 |
 
@@ -5184,12 +5186,12 @@ CODE_05AB94:
 CODE_05ABA0:
     CMP.W #$00FF                  ;$05ABA0 |
     BEQ CODE_05ABC7               ;$05ABA3 |
-    STA.B DSP_P                   ;$05ABA5 |
+    STA.B CompressedDataAddr      ;$05ABA5 |
     INY                           ;$05ABA7 |
     INY                           ;$05ABA8 |
     TYA                           ;$05ABA9 |
     XBA                           ;$05ABAA |
-    ORA.B DSP_P                   ;$05ABAB |
+    ORA.B CompressedDataAddr      ;$05ABAB |
     TXY                           ;$05ABAD |
     STA.W $7417,Y                 ;$05ABAE |
     LDA.B IdentifySNES            ;$05ABB1 |
@@ -5202,6 +5204,7 @@ CODE_05ABA0:
 
 CODE_05ABBE:
     RTL                           ;$05ABBE |
+
 
 CODE_05ABBF:
     STA.W $7417,Y                 ;$05ABBF |
@@ -5235,6 +5238,7 @@ CODE_FL_05ABDA:
     STA.W $7435                   ;$05ABEF |
     BRA CODE_05AC0D               ;$05ABF2 |
 
+
 CODE_05ABF4:
     STZ.W $7435                   ;$05ABF4 |
     JSL.L CODE_FL_05AC69          ;$05ABF7 |
@@ -5250,6 +5254,7 @@ CODE_05ABFB:
 
 CODE_05AC0D:
     RTL                           ;$05AC0D |
+
 
 CODE_FL_05AC0E:
     STA.B SNES_WaitForCommand_waitForMessage;$05AC0E |
@@ -5274,19 +5279,19 @@ CODE_05AC21:
 CODE_05AC2D:
     CMP.W #$00FF                  ;$05AC2D |
     BEQ CODE_05AC50               ;$05AC30 |
-    STA.B DSP_P                   ;$05AC32 |
+    STA.B CompressedDataAddr      ;$05AC32 |
     INY                           ;$05AC34 |
     INY                           ;$05AC35 |
     TYA                           ;$05AC36 |
     XBA                           ;$05AC37 |
-    ORA.B DSP_P                   ;$05AC38 |
+    ORA.B CompressedDataAddr      ;$05AC38 |
     TXY                           ;$05AC3A |
     STA.W $7427,Y                 ;$05AC3B |
     LDA.B IdentifySNES            ;$05AC3E |
     XBA                           ;$05AC40 |
     AND.W #$00FF                  ;$05AC41 |
     ORA.W #$FF00                  ;$05AC44 |
-    LDX.B DSP_P                   ;$05AC47 |
+    LDX.B CompressedDataAddr      ;$05AC47 |
     SEC                           ;$05AC49 |
     RTL                           ;$05AC4A |
 
@@ -5337,7 +5342,7 @@ CODE_05AC8F:
 
 CODE_FL_05AC9C:
     STA.B IdentifySNES            ;$05AC9C |
-    STX.B DSP_P                   ;$05AC9E |
+    STX.B CompressedDataAddr      ;$05AC9E |
     LDA.W #$0000                  ;$05ACA0 |
     JSL.L CODE_FL_05AC5F          ;$05ACA3 |
     CPX.W #$001E                  ;$05ACA7 |
@@ -5352,7 +5357,7 @@ CODE_FL_05AC9C:
 
 CODE_05ACC0:
     STA.W KirbyAbilityTempPanelTimer;$05ACC0 |
-    LDA.B DSP_P                   ;$05ACC3 |
+    LDA.B CompressedDataAddr      ;$05ACC3 |
     BEQ CODE_05ACD0               ;$05ACC5 |
     LDA.W KirbyAbilityTempPanelTimer;$05ACC7 |
     ORA.W #$8000                  ;$05ACCA |
@@ -5710,7 +5715,7 @@ CODE_FN_05B0CE:
     STA.W Obj_YSpeed,Y            ;$05B0E5 |
     RTS                           ;$05B0E8 |
     LDX.W Obj_VAR0,Y              ;$05B0E9 |
-    LDA.W Obj_ID,X         ;$05B0EC |
+    LDA.W Obj_ID,X                ;$05B0EC |
     BMI CODE_05B0F6               ;$05B0EF |
     LDA.W Obj_VAR2,X              ;$05B0F1 |
     BPL CODE_05B0FB               ;$05B0F4 |
@@ -5975,8 +5980,8 @@ CODE_05B374:
 CODE_05B379:
     LDX.W Obj_VAR0,Y              ;$05B379 |
     LDA.L DATA16_05B421,X         ;$05B37C |
-    ORA.W $7366                   ;$05B380 |
-    STA.W $7366                   ;$05B383 |
+    ORA.W Screen_Shake            ;$05B380 |
+    STA.W Screen_Shake            ;$05B383 |
     LDA.L DATA16_05B461,X         ;$05B386 |
     STA.W Obj_VAR1,Y              ;$05B38A |
     LDA.W #$B39D                  ;$05B38D |
@@ -5995,16 +6000,16 @@ CODE_05B397:
     STA.B $16                     ;$05B3AF |
     STA.B $1A                     ;$05B3B1 |
     LDA.L DATA16_05B421,X         ;$05B3B3 |
-    AND.W $7366                   ;$05B3B7 |
+    AND.W Screen_Shake            ;$05B3B7 |
     BEQ CODE_05B3C2               ;$05B3BA |
     JSR.W (DATA16_05B411,X)       ;$05B3BC |
     BCS CODE_05B3C2               ;$05B3BF |
     RTL                           ;$05B3C1 |
 
 CODE_05B3C2:
-    LDA.W $7366                   ;$05B3C2 |
+    LDA.W Screen_Shake            ;$05B3C2 |
     AND.L DATA16_05B431,X         ;$05B3C5 |
-    STA.W $7366                   ;$05B3C9 |
+    STA.W Screen_Shake            ;$05B3C9 |
     STZ.W $305B                   ;$05B3CC |
     STZ.W $305D                   ;$05B3CF |
     LDX.B $39                     ;$05B3D2 |
@@ -6683,7 +6688,7 @@ DATA16_05BBB0:
 
 CODE_05BBBE:
     JSL.L CODE_FL_05E5D2          ;$05BBBE |
-    LDA.L DATA8_038081,X          ;$05BBC2 |
+    LDA.L PTR16_038081,X          ;$05BBC2 |
     STA.W Obj_DrawCallback,Y      ;$05BBC6 |
     LDA.W Obj_VAR0,Y              ;$05BBC9 |
     JSL.L CODE_FL_05E645          ;$05BBCC |
@@ -6963,7 +6968,7 @@ DATA16_05BEAF:
     LDA.L DATA16_05BEAB,X         ;$05BEBE |
     STA.B IdentifySNES            ;$05BEC2 |
     LDA.L DATA16_05BEAF,X         ;$05BEC4 |
-    STA.B DSP_P                   ;$05BEC8 |
+    STA.B CompressedDataAddr      ;$05BEC8 |
     LDA.L DATA16_05BEA7,X         ;$05BECA |
     JSL.L CallRNG_ModA            ;$05BECE |
     SEC                           ;$05BED2 |
@@ -6973,7 +6978,7 @@ DATA16_05BEAF:
     STA.W Obj_XPosition,Y         ;$05BED9 |
     LDA.W Obj_YPosition,Y         ;$05BEDC |
     CLC                           ;$05BEDF |
-    ADC.B DSP_P                   ;$05BEE0 |
+    ADC.B CompressedDataAddr      ;$05BEE0 |
     STA.W Obj_YPosition,Y         ;$05BEE2 |
     LDA.W #$00C0                  ;$05BEE5 |
     STA.W Obj_ZLayer,Y            ;$05BEE8 |
@@ -9345,10 +9350,10 @@ CODE_05D7DF:
     LDA.W Obj_XPosition,Y         ;$05D7ED |
     STA.B IdentifySNES            ;$05D7F0 |
     LDA.W Obj_YPosition,Y         ;$05D7F2 |
-    STA.B DSP_P                   ;$05D7F5 |
+    STA.B CompressedDataAddr      ;$05D7F5 |
     LDX.W $757D                   ;$05D7F7 |
     LDA.W Obj_XPositionMirror,X   ;$05D7FA |
-    STA.B DSP_SRCN                ;$05D7FD |
+    STA.B $04                     ;$05D7FD |
     LDA.W Obj_YPositionMirror,X   ;$05D7FF |
     STA.B $06                     ;$05D802 |
     JSL.L CODE_FL_059BC8          ;$05D804 |
@@ -10191,7 +10196,7 @@ CODE_JP_05E0CD:
     JSL.L CODE_FL_00E169          ;$05E0D7 |
     JMP.W CODE_JP_05E0CD          ;$05E0DB |
     LDX.W Obj_VAR0,Y              ;$05E0DE |
-    LDA.W Obj_ID,X         ;$05E0E1 |
+    LDA.W Obj_ID,X                ;$05E0E1 |
     BMI CODE_05E0E7               ;$05E0E4 |
     RTL                           ;$05E0E6 |
 
@@ -10651,7 +10656,7 @@ CODE_FL_05E5A9:
     STA.W Obj_XPosition,Y         ;$05E5AD |
     LDA.W Obj_YPositionMirror,X   ;$05E5B0 |
     CLC                           ;$05E5B3 |
-    ADC.B DSP_P                   ;$05E5B4 |
+    ADC.B CompressedDataAddr      ;$05E5B4 |
     STA.W Obj_YPosition,Y         ;$05E5B6 |
     LDA.W #$8000                  ;$05E5B9 |
     STA.W Obj_XPositionFraction,Y ;$05E5BC |
@@ -10813,7 +10818,7 @@ CODE_FL_05E6CB:
     LDY.W #$0000                  ;$05E6CE |
 
 CODE_05E6D1:
-    LDA.W Obj_ID,X         ;$05E6D1 |
+    LDA.W Obj_ID,X                ;$05E6D1 |
     CMP.W #$001D                  ;$05E6D4 |
     BNE CODE_05E6DE               ;$05E6D7 |
     JSL.L DestroyObject_L         ;$05E6D9 |
@@ -11440,7 +11445,7 @@ CODE_05EC14:
     LDA.W $7B80,Y                 ;$05EC14 |
     STA.L IdentifySNES+$7E0000,X  ;$05EC17 |
     LDA.W $7C60,Y                 ;$05EC1B |
-    STA.L DSP_VOLR+$7E0000,X      ;$05EC1E |
+    STA.L $7E0001,X               ;$05EC1E |
     INX                           ;$05EC22 |
     INX                           ;$05EC23 |
     INY                           ;$05EC24 |
@@ -11457,9 +11462,9 @@ CODE_05EC2F:
     LDA.W $7B80,Y                 ;$05EC2F |
     STA.L IdentifySNES+$7E0000,X  ;$05EC32 |
     LDA.W $7C60,Y                 ;$05EC36 |
-    STA.L DSP_VOLR+$7E0000,X      ;$05EC39 |
+    STA.L $7E0001,X               ;$05EC39 |
     LDA.W $7D40,Y                 ;$05EC3D |
-    STA.L DSP_P+$7E0000,X         ;$05EC40 |
+    STA.L CompressedDataAddr+$7E0000,X;$05EC40 |
     LDA.W $7E20,Y                 ;$05EC44 |
     STA.L $7E0003,X               ;$05EC47 |
     INX                           ;$05EC4B |
@@ -11547,7 +11552,7 @@ CODE_05ECE9:
 CODE_05ECF7:
     CMP.W #$00E0                  ;$05ECF7 |
     BCS CODE_05ED25               ;$05ECFA |
-    STA.B DSP_P                   ;$05ECFC |
+    STA.B CompressedDataAddr      ;$05ECFC |
     LDA.W Obj_XPosition,Y         ;$05ECFE |
     CLC                           ;$05ED01 |
     ADC.W Obj_XAcceleration,Y     ;$05ED02 |
@@ -11557,16 +11562,16 @@ CODE_05ECF7:
     LDA.W #$00FF                  ;$05ED0C |
 
 CODE_05ED0F:
-    STA.B DSP_SRCN                ;$05ED0F |
+    STA.B $04                     ;$05ED0F |
 
 CODE_05ED11:
-    STX.B DSP_EVOLL               ;$05ED11 |
-    LDA.B DSP_P                   ;$05ED13 |
+    STX.B $2C                     ;$05ED11 |
+    LDA.B CompressedDataAddr      ;$05ED13 |
     STA.B $28                     ;$05ED15 |
-    LDA.B DSP_SRCN                ;$05ED17 |
+    LDA.B $04                     ;$05ED17 |
     STA.B $2A                     ;$05ED19 |
     JSR.W CODE_FN_05EE5A          ;$05ED1B |
-    LDX.B DSP_EVOLL               ;$05ED1E |
+    LDX.B $2C                     ;$05ED1E |
     INX                           ;$05ED20 |
     CPX.B IdentifySNES            ;$05ED21 |
     BCC CODE_05ED11               ;$05ED23 |
@@ -11586,28 +11591,28 @@ CODE_05ED26:
     ADC.W Obj_XSpeed,Y            ;$05ED35 |
     CLC                           ;$05ED38 |
     ADC.W Obj_XPosition,Y         ;$05ED39 |
-    STA.B DSP_SRCN                ;$05ED3C |
+    STA.B $04                     ;$05ED3C |
     LDA.W Obj_YAcceleration,Y     ;$05ED3E |
     SEC                           ;$05ED41 |
     SBC.W Obj_YSpeed,Y            ;$05ED42 |
     BEQ CODE_05ED25               ;$05ED45 |
     BMI CODE_05ED25               ;$05ED47 |
     LSR A                         ;$05ED49 |
-    STA.B DSP_P                   ;$05ED4A |
+    STA.B CompressedDataAddr      ;$05ED4A |
     CLC                           ;$05ED4C |
     ADC.W Obj_YSpeed,Y            ;$05ED4D |
     CLC                           ;$05ED50 |
     ADC.W Obj_YPosition,Y         ;$05ED51 |
     STA.B $06                     ;$05ED54 |
     STZ.W HW_MCNT                 ;$05ED56 |
-    LDA.B DSP_P                   ;$05ED59 |
+    LDA.B CompressedDataAddr      ;$05ED59 |
     STA.W HW_MA                   ;$05ED5B |
     LDA.W Obj_VAR4,Y              ;$05ED5E |
     ASL A                         ;$05ED61 |
     STA.W HW_MB                   ;$05ED62 |
     LDA.B $06                     ;$05ED65 |
     SEC                           ;$05ED67 |
-    SBC.B DSP_P                   ;$05ED68 |
+    SBC.B CompressedDataAddr      ;$05ED68 |
     TAX                           ;$05ED6A |
     CLC                           ;$05ED6B |
     ADC.W $2307                   ;$05ED6C |
@@ -11617,7 +11622,7 @@ CODE_05ED26:
 CODE_05ED74:
     CMP.W #$00E0                  ;$05ED74 |
     BCS CODE_05ED25               ;$05ED77 |
-    STA.B DSP_ENVX                ;$05ED79 |
+    STA.B $08                     ;$05ED79 |
     LDA.W Obj_VAR5,Y              ;$05ED7B |
     ASL A                         ;$05ED7E |
     STA.W HW_MB                   ;$05ED7F |
@@ -11630,7 +11635,7 @@ CODE_05ED74:
     LDA.W #$00DF                  ;$05ED8E |
 
 CODE_05ED91:
-    STA.B $0A                     ;$05ED91 |
+    STA.B Execute_AlreadyOnSNES   ;$05ED91 |
     STZ.B SNES_WaitForCommand_waitForMessage;$05ED93 |
     LDA.B IdentifySNES            ;$05ED95 |
     STA.B $16                     ;$05ED97 |
@@ -11645,7 +11650,7 @@ CODE_05EDA0:
     ROL.B $1A                     ;$05EDA6 |
     SEC                           ;$05EDA8 |
     LDA.B $18                     ;$05EDA9 |
-    SBC.B DSP_P                   ;$05EDAB |
+    SBC.B CompressedDataAddr      ;$05EDAB |
     TAY                           ;$05EDAD |
     LDA.B $1A                     ;$05EDAE |
     SBC.W #$0000                  ;$05EDB0 |
@@ -11660,16 +11665,16 @@ CODE_05EDBB:
     LDA.W #$0000                  ;$05EDBE |
 
 CODE_JP_05EDC1:
-    STA.B DSP_MVOLL               ;$05EDC1 |
+    STA.B $0C                     ;$05EDC1 |
     CLC                           ;$05EDC3 |
-    ADC.B DSP_P                   ;$05EDC4 |
+    ADC.B CompressedDataAddr      ;$05EDC4 |
     ASL A                         ;$05EDC6 |
     TAX                           ;$05EDC7 |
     LDA.L DATA8_05EF0B,X          ;$05EDC8 |
     STA.W HW_MA                   ;$05EDCC |
-    LDA.B DSP_P                   ;$05EDCF |
+    LDA.B CompressedDataAddr      ;$05EDCF |
     SEC                           ;$05EDD1 |
-    SBC.B DSP_MVOLL               ;$05EDD2 |
+    SBC.B $0C                     ;$05EDD2 |
     ASL A                         ;$05EDD4 |
     TAX                           ;$05EDD5 |
     LDA.L DATA8_05EF0B,X          ;$05EDD6 |
@@ -11699,23 +11704,23 @@ CODE_JP_05EDC1:
     ADC.B $18                     ;$05EE0C |
     ADC.W HW_MR                   ;$05EE0E |
     STA.B $18                     ;$05EE11 |
-    LDA.B DSP_SRCN                ;$05EE13 |
+    LDA.B $04                     ;$05EE13 |
     SEC                           ;$05EE15 |
     SBC.B $18                     ;$05EE16 |
     STA.B $28                     ;$05EE18 |
     PHA                           ;$05EE1A |
-    LDA.B DSP_SRCN                ;$05EE1B |
+    LDA.B $04                     ;$05EE1B |
     CLC                           ;$05EE1D |
     ADC.B $18                     ;$05EE1E |
     STA.B $2A                     ;$05EE20 |
     PHA                           ;$05EE22 |
     LDA.B $06                     ;$05EE23 |
     SEC                           ;$05EE25 |
-    SBC.B DSP_MVOLL               ;$05EE26 |
-    STA.B DSP_EVOLL               ;$05EE28 |
-    CMP.B DSP_ENVX                ;$05EE2A |
+    SBC.B $0C                     ;$05EE26 |
+    STA.B $2C                     ;$05EE28 |
+    CMP.B $08                     ;$05EE2A |
     BCC CODE_05EE35               ;$05EE2C |
-    CMP.B $0A                     ;$05EE2E |
+    CMP.B Execute_AlreadyOnSNES   ;$05EE2E |
     BCS CODE_05EE35               ;$05EE30 |
     JSR.W CODE_FN_05EE5A          ;$05EE32 |
 
@@ -11724,21 +11729,21 @@ CODE_05EE35:
     STA.B $2A                     ;$05EE36 |
     PLA                           ;$05EE38 |
     STA.B $28                     ;$05EE39 |
-    LDA.B DSP_MVOLL               ;$05EE3B |
+    LDA.B $0C                     ;$05EE3B |
     BEQ CODE_05EE4F               ;$05EE3D |
     CLC                           ;$05EE3F |
     ADC.B $06                     ;$05EE40 |
-    STA.B DSP_EVOLL               ;$05EE42 |
-    CMP.B DSP_ENVX                ;$05EE44 |
+    STA.B $2C                     ;$05EE42 |
+    CMP.B $08                     ;$05EE44 |
     BCC CODE_05EE4F               ;$05EE46 |
-    CMP.B $0A                     ;$05EE48 |
+    CMP.B Execute_AlreadyOnSNES   ;$05EE48 |
     BCS CODE_05EE4F               ;$05EE4A |
     JSR.W CODE_FN_05EE5A          ;$05EE4C |
 
 CODE_05EE4F:
-    LDA.B DSP_MVOLL               ;$05EE4F |
+    LDA.B $0C                     ;$05EE4F |
     INC A                         ;$05EE51 |
-    CMP.B DSP_P                   ;$05EE52 |
+    CMP.B CompressedDataAddr      ;$05EE52 |
     BCS CODE_05EE59               ;$05EE54 |
     JMP.W CODE_JP_05EDC1          ;$05EE56 |
 
@@ -11746,7 +11751,7 @@ CODE_05EE59:
     RTL                           ;$05EE59 |
 
 CODE_FN_05EE5A:
-    LDA.B DSP_EVOLL               ;$05EE5A |
+    LDA.B $2C                     ;$05EE5A |
     ASL A                         ;$05EE5C |
     ASL A                         ;$05EE5D |
     TAY                           ;$05EE5E |

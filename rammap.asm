@@ -353,7 +353,7 @@ skip $1871-$17D7
 ; === $7E1871 ===
 ; 2 bytes
 ; Inputs used when playing a title screen demo.
-TitleDemo_Inputs: skip 2
+TitleDemo_CurrentInputs: skip 2
 
 ; === $7E1873 ===
 ; 2 bytes

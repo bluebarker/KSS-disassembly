@@ -102,7 +102,7 @@ DATA8_0480FD:
     STA.W Obj_YAcceleration,Y     ;$048131 |
     LDA.W $36FA,Y                 ;$048134 |
     STA.W Obj_VAR1,Y              ;$048137 |
-    LDA.W Current_Lives,Y                 ;$04813A |
+    LDA.W Current_Lives,Y         ;$04813A |
     BEQ CODE_048166               ;$04813D |
     BMI CODE_048166               ;$04813F |
     LDA.W Wheelie_Rider           ;$048141 |
@@ -142,7 +142,7 @@ CODE_048177:
 
 CODE_FL_048184:
     LDY.W #$0004                  ;$048184 |
-    LDA.W Obj_ID,Y         ;$048187 |
+    LDA.W Obj_ID,Y                ;$048187 |
     BMI CODE_0481E1               ;$04818A |
     CMP.W #$0002                  ;$04818C |
     BEQ CODE_04819B               ;$04818F |
@@ -244,12 +244,12 @@ CODE_JP_04827B:
     ASL A                         ;$048280 |
     TAX                           ;$048281 |
     LDA.L DATA8_C4E048,X          ;$048282 |
-    STA.W CurrentScriptPointer         ;$048286 |
+    STA.W CurrentScriptPointer    ;$048286 |
     LDA.L DATA8_C4E06E,X          ;$048289 |
     AND.W #$00FF                  ;$04828D |
-    STA.W CurrentScriptPointer+2                   ;$048290 |
+    STA.W $602A                   ;$048290 |
     TYX                           ;$048293 |
-    JML.W [CurrentScriptPointer]       ;$048294 |
+    JML.W [CurrentScriptPointer]  ;$048294 |
     LDX.B $39                     ;$048297 |
     LDA.W AbilityTable,X          ;$048299 |
     ASL A                         ;$04829C |
@@ -299,11 +299,11 @@ CODE_JP_0482E7:
 CODE_JP_0482EA:
     LDA.B [$99],Y                 ;$0482EA |
     STA.W $6340                   ;$0482EC |
-    STA.W CurrentScriptPointer         ;$0482EF |
+    STA.W CurrentScriptPointer    ;$0482EF |
     LDA.W $63BA                   ;$0482F2 |
-    STA.W CurrentScriptPointer+2                   ;$0482F5 |
+    STA.W $602A                   ;$0482F5 |
     LDY.B $39                     ;$0482F8 |
-    JML.W [CurrentScriptPointer]       ;$0482FA |
+    JML.W [CurrentScriptPointer]  ;$0482FA |
 
 CODE_FL_0482FD:
     LDA.W $748D,Y                 ;$0482FD |
@@ -546,7 +546,7 @@ CODE_FN_0484CA:
 CODE_0484E8:
     LDA.W $745D,Y                 ;$0484E8 |
     BNE CODE_0484F4               ;$0484EB |
-    LDA.W Current_Lives,Y                 ;$0484ED |
+    LDA.W Current_Lives,Y         ;$0484ED |
     BEQ CODE_0484F9               ;$0484F0 |
 
 CODE_0484F2:
@@ -571,7 +571,7 @@ CODE_048507:
     LDA.B $39                     ;$04850C |
     EOR.W #$0006                  ;$04850E |
     TAX                           ;$048511 |
-    STZ.W Current_Lives,X                 ;$048512 |
+    STZ.W Current_Lives,X         ;$048512 |
     LDA.W #$866E                  ;$048515 |
     STA.W Obj_TickCallbackAddr,X  ;$048518 |
     LDA.W #$0003                  ;$04851B |
@@ -1465,7 +1465,7 @@ CODE_048DDE:
     LDA.W #$8DEC                  ;$048DE6 |
     STA.W Obj_TickCallbackAddr,Y  ;$048DE9 |
     JSL.L AS_BeginAltInterpreter  ;$048DEC |
-    LDA.W $3739                   ;$048DF0 |
+    LDA.W ObjCurrent              ;$048DF0 |
     EOR.W #$0006                  ;$048DF3 |
     TAX                           ;$048DF6 |
     LDA.W Obj_XPosition,X         ;$048DF7 |
@@ -1596,7 +1596,7 @@ CODE_048EEC:
     LDA.W #$0003                  ;$048F1B |
     LDX.W #$0046                  ;$048F1E |
     JSL.L CODE_FL_009AEB          ;$048F21 |
-    LDA.W Current_Lives,Y                 ;$048F25 |
+    LDA.W Current_Lives,Y         ;$048F25 |
     BEQ CODE_048F2C               ;$048F28 |
     BPL CODE_048F33               ;$048F2A |
 
@@ -1643,11 +1643,11 @@ CODE_048F94:
     JML.L DestroyObject_L         ;$048F9C |
     LDA.W Obj_XPositionMirror,Y   ;$048FA0 |
     SEC                           ;$048FA3 |
-    SBC.W $735E                   ;$048FA4 |
+    SBC.W Screen_EntityPosX       ;$048FA4 |
     TAX                           ;$048FA7 |
     LDA.W Obj_YPositionMirror,Y   ;$048FA8 |
     SEC                           ;$048FAB |
-    SBC.W $7360                   ;$048FAC |
+    SBC.W Screen_EntityPosY       ;$048FAC |
     TAY                           ;$048FAF |
     LDA.W #$0024                  ;$048FB0 |
     JML.L CODE_FL_05E690          ;$048FB3 |
@@ -1805,13 +1805,13 @@ CODE_JL_0490FD:
 
 CODE_049112:
     LDA.B [$99],Y                 ;$049112 |
-    STA.W CurrentScriptPointer         ;$049114 |
+    STA.W CurrentScriptPointer    ;$049114 |
     LDA.B $9B                     ;$049117 |
     AND.W #$00FF                  ;$049119 |
     STA.W Obj_TickCallbackBank,X  ;$04911C |
-    STA.W CurrentScriptPointer+2                   ;$04911F |
+    STA.W $602A                   ;$04911F |
     TXY                           ;$049122 |
-    JML.W [CurrentScriptPointer]       ;$049123 |
+    JML.W [CurrentScriptPointer]  ;$049123 |
     LDX.W #$002A                  ;$049126 |
     JSL.L CODE_FL_039414          ;$049129 |
     LDA.W $74ED,Y                 ;$04912D |
@@ -2936,7 +2936,7 @@ CODE_049BDD:
     JMP.W CODE_JP_049C34          ;$049BDD |
 
 CODE_JP_049BE0:
-    LDA.W Current_Lives,Y                 ;$049BE0 |
+    LDA.W Current_Lives,Y         ;$049BE0 |
     BEQ CODE_049C1C               ;$049BE3 |
     LDA.W #$00D7                  ;$049BE5 |
     JSL.L PlaySFX                 ;$049BE8 |
@@ -4405,7 +4405,7 @@ CODE_04ABA3:
     RTL                           ;$04ABA9 |
 
 CODE_04ABAA:
-    LDA.W $7360                   ;$04ABAA |
+    LDA.W Screen_EntityPosY       ;$04ABAA |
     SEC                           ;$04ABAD |
     SBC.W Obj_YPosition,Y         ;$04ABAE |
     STA.W $76AF,Y                 ;$04ABB1 |
@@ -7411,7 +7411,7 @@ CODE_04CBF8:
     RTL                           ;$04CBFE |
 
 CODE_04CBFF:
-    LDA.W $7360                   ;$04CBFF |
+    LDA.W Screen_EntityPosY       ;$04CBFF |
     SEC                           ;$04CC02 |
     SBC.W Obj_YPosition,Y         ;$04CC03 |
     STA.W $76AF,Y                 ;$04CC06 |
@@ -10506,7 +10506,7 @@ CODE_04ED37:
     JSL.L AS_BeginAltInterpreter  ;$04ED5E |
     BCS CODE_04ED73               ;$04ED62 |
     LDX.W $7519,Y                 ;$04ED64 |
-    LDA.W Obj_ID,X         ;$04ED67 |
+    LDA.W Obj_ID,X                ;$04ED67 |
     BMI CODE_04ED73               ;$04ED6A |
     JSL.L CODE_FL_03BA8D          ;$04ED6C |
     JMP.W CODE_JL_04830C          ;$04ED70 |
@@ -10546,7 +10546,7 @@ CODE_JP_04ED97:
     JSL.L AS_BeginAltInterpreter  ;$04EDBE |
     BCS CODE_04EDDD               ;$04EDC2 |
     LDX.W $7519,Y                 ;$04EDC4 |
-    LDA.W Obj_ID,X         ;$04EDC7 |
+    LDA.W Obj_ID,X                ;$04EDC7 |
     BMI CODE_04EDD3               ;$04EDCA |
     JSL.L CODE_FL_03BA5E          ;$04EDCC |
     JMP.W CODE_JL_04830C          ;$04EDD0 |
