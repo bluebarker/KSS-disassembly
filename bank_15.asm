@@ -2173,7 +2173,7 @@ CODE_15A1AA:
     LDA.W Obj_XPosition,Y         ;$CAA1CC |
     STA.B IdentifySNES            ;$CAA1CF |
     LDA.W Obj_YPosition,Y         ;$CAA1D1 |
-    STA.B DSP_P                   ;$CAA1D4 |
+    STA.B CompressedDataAddr                   ;$CAA1D4 |
     LDA.W #$001C                  ;$CAA1D6 |
     STA.W ObjSlotMinimum          ;$CAA1D9 |
     LDA.W #$0026                  ;$CAA1DC |
@@ -2185,7 +2185,7 @@ CODE_15A1AA:
     LDA.W #$0001                  ;$CAA1EE |
     STA.W ObjVar3_Temp            ;$CAA1F1 |
     STZ.W ObjVar4_Temp            ;$CAA1F4 |
-    LDY.B DSP_P                   ;$CAA1F7 |
+    LDY.B CompressedDataAddr                   ;$CAA1F7 |
     LDX.B IdentifySNES            ;$CAA1F9 |
     LDA.W #$0010                  ;$CAA1FB |
     JSL.L CreateNewObject         ;$CAA1FE |
@@ -2721,7 +2721,7 @@ CODE_15AB81:
     PLA                           ;$CAAB8A |
     XBA                           ;$CAAB8B |
     AND.W #$00FF                  ;$CAAB8C |
-    STA.B DSP_P                   ;$CAAB8F |
+    STA.B CompressedDataAddr                   ;$CAAB8F |
     LDA.W Obj_XPositionMirror,X   ;$CAAB91 |
     SEC                           ;$CAAB94 |
     SBC.W Obj_XPositionMirror,Y   ;$CAAB95 |
@@ -2740,7 +2740,7 @@ CODE_15AB9E:
     INC A                         ;$CAABAE |
 
 CODE_15ABAF:
-    CMP.B DSP_P                   ;$CAABAF |
+    CMP.B CompressedDataAddr                   ;$CAABAF |
     BCS CODE_15ABB8               ;$CAABB1 |
     LDA.W #$0000                  ;$CAABB3 |
     BRA CODE_15ABBB               ;$CAABB6 |
@@ -2862,7 +2862,7 @@ CODE_95AE54:
     LDA.W #$0004                  ;$CAAE62 |
     JML.L CODE_FL_CABD7D          ;$CAAE65 |
     LDA.W #$0030                  ;$CAAE69 |
-    STA.B DSP_P                   ;$CAAE6C |
+    STA.B CompressedDataAddr                   ;$CAAE6C |
     LDX.W #$000E                  ;$CAAE6E |
 
 CODE_95AE71:
@@ -2875,7 +2875,7 @@ CODE_95AE71:
 CODE_95AE7C:
     INX                           ;$CAAE7C |
     INX                           ;$CAAE7D |
-    CMP.B DSP_P                   ;$CAAE7E |
+    CMP.B CompressedDataAddr                   ;$CAAE7E |
     BCC CODE_95AE71               ;$CAAE80 |
     RTL                           ;$CAAE82 |
     LDA.W #$FFFF                  ;$CAAE83 |
@@ -3362,7 +3362,7 @@ CODE_95B358:
     LDA.W #$3000                  ;$CAB35F |
     STA.B IdentifySNES            ;$CAB362 |
     LDA.W #$007E                  ;$CAB364 |
-    STA.B DSP_P                   ;$CAB367 |
+    STA.B CompressedDataAddr                   ;$CAB367 |
     LDA.W $7A91                   ;$CAB369 |
     ASL A                         ;$CAB36C |
     ASL A                         ;$CAB36D |
@@ -3377,7 +3377,7 @@ CODE_95B358:
     ASL A                         ;$CAB381 |
     TAX                           ;$CAB382 |
     LDA.L DATA8_CAB3ED,X          ;$CAB383 |
-    STA.B DSP_SRCN                ;$CAB387 |
+    STA.B CompressedDataAddr+2                ;$CAB387 |
     LDA.W #$3000                  ;$CAB389 |
     STA.B $06                     ;$CAB38C |
     PLX                           ;$CAB38E |
@@ -3396,13 +3396,13 @@ CODE_95B396:
     LDA.B #$7E                    ;$CAB3A7 |
     STA.B P1_ResetRepeat          ;$CAB3A9 |
     REP #$20                      ;$CAB3AB |
-    LDA.B DSP_SRCN                ;$CAB3AD |
+    LDA.B CompressedDataAddr+2                ;$CAB3AD |
     STA.B Screen_TilePosX                     ;$CAB3AF |
     JSL.L WriteToDMABuffer     ;$CAB3B1 |
-    LDA.B DSP_SRCN                ;$CAB3B5 |
+    LDA.B CompressedDataAddr+2                ;$CAB3B5 |
     CLC                           ;$CAB3B7 |
     ADC.W #$0020                  ;$CAB3B8 |
-    STA.B DSP_SRCN                ;$CAB3BB |
+    STA.B CompressedDataAddr+2                ;$CAB3BB |
     LDA.B $06                     ;$CAB3BD |
     CLC                           ;$CAB3BF |
     ADC.W #$002C                  ;$CAB3C0 |
@@ -3430,7 +3430,7 @@ CODE_95B396:
     ADC.W #$4000                  ;$CAB406 |
     STA.B RAM_CommandWaitLoop     ;$CAB409 |
     LDY.W #$0000                  ;$CAB40B |
-    LDA.B DSP_P                   ;$CAB40E |
+    LDA.B CompressedDataAddr                   ;$CAB40E |
     BNE CODE_95B41D               ;$CAB410 |
     CPY.W #$0000                  ;$CAB412 |
     BNE CODE_95B41D               ;$CAB415 |
@@ -3447,7 +3447,7 @@ CODE_95B426:
     LDX.B RAM_CommandWaitLoop     ;$CAB426 |
     JSL.L WriteTile               ;$CAB428 |
     INC.B RAM_CommandWaitLoop     ;$CAB42C |
-    LDA.B DSP_SRCN                ;$CAB42E |
+    LDA.B CompressedDataAddr+2                ;$CAB42E |
     BNE CODE_95B43D               ;$CAB430 |
     CPY.W #$0000                  ;$CAB432 |
     BNE CODE_95B43D               ;$CAB435 |
@@ -3481,7 +3481,7 @@ CODE_95B466:
     LDX.B RAM_CommandWaitLoop     ;$CAB466 |
     JSL.L WriteTile               ;$CAB468 |
     INC.B RAM_CommandWaitLoop     ;$CAB46C |
-    LDA.B DSP_ENVX                ;$CAB46E |
+    LDA.B DecompressDest+1                ;$CAB46E |
     BNE CODE_95B47D               ;$CAB470 |
     CPY.W #$0000                  ;$CAB472 |
     BNE CODE_95B47D               ;$CAB475 |
@@ -3498,7 +3498,7 @@ CODE_95B486:
     LDX.B RAM_CommandWaitLoop     ;$CAB486 |
     JSL.L WriteTile               ;$CAB488 |
     INC.B RAM_CommandWaitLoop     ;$CAB48C |
-    LDA.B $0A                     ;$CAB48E |
+    LDA.B Execute_AlreadyOnSNES                     ;$CAB48E |
     BNE CODE_95B49D               ;$CAB490 |
     CPY.W #$0000                  ;$CAB492 |
     BNE CODE_95B49D               ;$CAB495 |
@@ -3515,7 +3515,7 @@ CODE_95B4A6:
     LDX.B RAM_CommandWaitLoop     ;$CAB4A6 |
     JSL.L WriteTile               ;$CAB4A8 |
     INC.B RAM_CommandWaitLoop     ;$CAB4AC |
-    LDA.B DSP_MVOLL               ;$CAB4AE |
+    LDA.B Execute_AlreadyOnSNES+2               ;$CAB4AE |
     BNE CODE_95B4BD               ;$CAB4B0 |
     CPY.W #$0000                  ;$CAB4B2 |
     BNE CODE_95B4BD               ;$CAB4B5 |
@@ -3546,7 +3546,7 @@ CODE_95B4C6:
     ADC.W #$4000                  ;$CAB4DC |
     STA.B RAM_CommandWaitLoop     ;$CAB4DF |
     LDY.W #$0000                  ;$CAB4E1 |
-    LDA.B DSP_SRCN                ;$CAB4E4 |
+    LDA.B CompressedDataAddr+2                ;$CAB4E4 |
     BNE CODE_15B4F3               ;$CAB4E6 |
     CPY.W #$0000                  ;$CAB4E8 |
     BNE CODE_15B4F3               ;$CAB4EB |
@@ -3582,7 +3582,7 @@ CODE_15B51C:
     LDX.B RAM_CommandWaitLoop     ;$CAB51C |
     JSL.L WriteTile               ;$CAB51E |
     INC.B RAM_CommandWaitLoop     ;$CAB522 |
-    LDA.B DSP_ENVX                ;$CAB524 |
+    LDA.B DecompressDest+1                ;$CAB524 |
     BNE CODE_15B533               ;$CAB526 |
     CPY.W #$0000                  ;$CAB528 |
     BNE CODE_15B533               ;$CAB52B |
@@ -3600,7 +3600,7 @@ CODE_15B53C:
     LDX.B RAM_CommandWaitLoop     ;$CAB53C |
     JSL.L WriteTile               ;$CAB53E |
     INC.B RAM_CommandWaitLoop     ;$CAB542 |
-    LDA.B $0A                     ;$CAB544 |
+    LDA.B Execute_AlreadyOnSNES                     ;$CAB544 |
     BNE CODE_15B553               ;$CAB546 |
     CPY.W #$0000                  ;$CAB548 |
     BNE CODE_15B553               ;$CAB54B |
@@ -3618,7 +3618,7 @@ CODE_15B55C:
     LDX.B RAM_CommandWaitLoop     ;$CAB55C |
     JSL.L WriteTile               ;$CAB55E |
     INC.B RAM_CommandWaitLoop     ;$CAB562 |
-    LDA.B DSP_MVOLL               ;$CAB564 |
+    LDA.B Execute_AlreadyOnSNES+2               ;$CAB564 |
     BNE CODE_15B573               ;$CAB566 |
     CPY.W #$0000                  ;$CAB568 |
     BNE CODE_15B573               ;$CAB56B |
@@ -3638,8 +3638,8 @@ CODE_15B57C:
     INC.B RAM_CommandWaitLoop     ;$CAB582 |
     LDY.B $39                     ;$CAB584 |
     RTL                           ;$CAB586 |
-    STA.B DSP_P                   ;$CAB587 |
-    STX.B DSP_SRCN                ;$CAB589 |
+    STA.B CompressedDataAddr                   ;$CAB587 |
+    STX.B CompressedDataAddr+2                ;$CAB589 |
     TYA                           ;$CAB58B |
     ASL A                         ;$CAB58C |
     ASL A                         ;$CAB58D |
@@ -3647,14 +3647,14 @@ CODE_15B57C:
     ASL A                         ;$CAB58F |
     ASL A                         ;$CAB590 |
     CLC                           ;$CAB591 |
-    ADC.B DSP_SRCN                ;$CAB592 |
+    ADC.B CompressedDataAddr+2                ;$CAB592 |
     CLC                           ;$CAB594 |
     ADC.W #$4000                  ;$CAB595 |
     DEC.B IdentifySNES            ;$CAB598 |
     CLC                           ;$CAB59A |
     ADC.B IdentifySNES            ;$CAB59B |
-    STA.B DSP_SRCN                ;$CAB59D |
-    LDA.B DSP_P                   ;$CAB59F |
+    STA.B CompressedDataAddr+2                ;$CAB59D |
+    LDA.B CompressedDataAddr                   ;$CAB59F |
 
 CODE_95B5A1:
     LDX.W #$000A                  ;$CAB5A1 |
@@ -3663,10 +3663,10 @@ CODE_95B5A1:
     ASL A                         ;$CAB5AB |
     TAX                           ;$CAB5AC |
     LDA.L DATA8_EFE604,X          ;$CAB5AD |
-    LDX.B DSP_SRCN                ;$CAB5B1 |
+    LDX.B CompressedDataAddr+2                ;$CAB5B1 |
     JSL.L WriteTile               ;$CAB5B3 |
     LDA.W $32E4                   ;$CAB5B7 |
-    DEC.B DSP_SRCN                ;$CAB5BA |
+    DEC.B CompressedDataAddr+2                ;$CAB5BA |
     DEC.B IdentifySNES            ;$CAB5BC |
     BPL CODE_95B5A1               ;$CAB5BE |
     LDY.B $39                     ;$CAB5C0 |
@@ -4162,10 +4162,10 @@ CODE_95BD27:
     PLA                           ;$CABD3A |
     XBA                           ;$CABD3B |
     AND.W #$00FF                  ;$CABD3C |
-    STA.B DSP_SRCN                ;$CABD3F |
+    STA.B CompressedDataAddr+2                ;$CABD3F |
     DEC A                         ;$CABD41 |
     ASL A                         ;$CABD42 |
-    STA.B DSP_ENVX                ;$CABD43 |
+    STA.B DecompressDest+1                ;$CABD43 |
     TYA                           ;$CABD45 |
     ASL A                         ;$CABD46 |
     ASL A                         ;$CABD47 |
@@ -4185,7 +4185,7 @@ CODE_95BD27:
     STA.B $1A                     ;$CABD5C |
 
 CODE_95BD5E:
-    LDY.B DSP_ENVX                ;$CABD5E |
+    LDY.B DecompressDest+1                ;$CABD5E |
 
 CODE_95BD60:
     LDA.B [SNES_WaitForCommand_waitForMessage],Y;$CABD60 |
@@ -4193,7 +4193,7 @@ CODE_95BD60:
     DEY                           ;$CABD64 |
     DEY                           ;$CABD65 |
     BPL CODE_95BD60               ;$CABD66 |
-    LDA.B DSP_SRCN                ;$CABD68 |
+    LDA.B CompressedDataAddr+2                ;$CABD68 |
     ASL A                         ;$CABD6A |
     CLC                           ;$CABD6B |
     ADC.B SNES_WaitForCommand_waitForMessage;$CABD6C |
@@ -6342,7 +6342,7 @@ CODE_95E457:
 
 CODE_95E4F7:
     LDA.W #$FFFC                  ;$CAE4F7 |
-    STA.B DSP_P                   ;$CAE4FA |
+    STA.B CompressedDataAddr                   ;$CAE4FA |
     JSR.W CODE_FN_15E529          ;$CAE4FC |
     LDA.W #$E57D                  ;$CAE4FF |
     LDX.W #$00CA                  ;$CAE502 |
@@ -6355,7 +6355,7 @@ CODE_95E4F7:
     ASL A                         ;$CAE513 |
     CMP.W #$01B0                  ;$CAE514 |
     BCS CODE_95E51B               ;$CAE517 |
-    STA.B DSP_P                   ;$CAE519 |
+    STA.B CompressedDataAddr                   ;$CAE519 |
 
 CODE_95E51B:
     JSR.W CODE_FN_15E529          ;$CAE51B |
@@ -6400,7 +6400,7 @@ CODE_95E52C:
     DEX                           ;$CAE575 |
     DEX                           ;$CAE576 |
     DEX                           ;$CAE577 |
-    CPX.B DSP_P                   ;$CAE578 |
+    CPX.B CompressedDataAddr                   ;$CAE578 |
     BNE CODE_95E52C               ;$CAE57A |
     RTS                           ;$CAE57C |
     PHB                           ;$CAE57D |
@@ -7654,12 +7654,12 @@ CODE_95F3D2:
     RTL                           ;$CAF3D8 |
     STZ.B IdentifySNES            ;$CAF3D9 |
     LDA.W $778C                   ;$CAF3DB |
-    STA.B DSP_P                   ;$CAF3DE |
+    STA.B CompressedDataAddr                   ;$CAF3DE |
     LDA.W $7794                   ;$CAF3E0 |
     CLC                           ;$CAF3E3 |
     ADC.W #$0008                  ;$CAF3E4 |
     STA.W $7794                   ;$CAF3E7 |
-    STA.B DSP_SRCN                ;$CAF3EA |
+    STA.B CompressedDataAddr+2                ;$CAF3EA |
     JSL.L CODE_FL_CAF449          ;$CAF3EC |
     LDA.B IdentifySNES            ;$CAF3F0 |
     STA.W Standard_Palette        ;$CAF3F2 |
@@ -7682,7 +7682,7 @@ CODE_95F40F:
     STA.B IdentifySNES            ;$CAF412 |
     TYX                           ;$CAF414 |
     LDA.L DATA8_EFDE72,X          ;$CAF415 |
-    STA.B DSP_P                   ;$CAF419 |
+    STA.B CompressedDataAddr                   ;$CAF419 |
     JSL.L CODE_FL_CAF449          ;$CAF41B |
     LDA.B IdentifySNES            ;$CAF41F |
     STA.W $0602,Y                 ;$CAF421 |
@@ -7692,12 +7692,12 @@ CODE_95F40F:
     JML.L WaitForSnesNMI          ;$CAF428 |
     LDA.W $778C                   ;$CAF42C |
     STA.B IdentifySNES            ;$CAF42F |
-    STZ.B DSP_P                   ;$CAF431 |
+    STZ.B CompressedDataAddr                   ;$CAF431 |
     LDA.W $778E                   ;$CAF433 |
     CLC                           ;$CAF436 |
     ADC.W #$0010                  ;$CAF437 |
     STA.W $778E                   ;$CAF43A |
-    STA.B DSP_SRCN                ;$CAF43D |
+    STA.B CompressedDataAddr+2                ;$CAF43D |
     JSL.L CODE_FL_CAF449          ;$CAF43F |
     LDA.B IdentifySNES            ;$CAF443 |
     STA.W Standard_Palette        ;$CAF445 |
@@ -7713,7 +7713,7 @@ CODE_95F458:
     STZ.W $2250                   ;$CAF458 |
     LDA.W #$0100                  ;$CAF45B |
     SEC                           ;$CAF45E |
-    SBC.B DSP_SRCN                ;$CAF45F |
+    SBC.B CompressedDataAddr+2                ;$CAF45F |
     STA.W HW_MA                   ;$CAF461 |
     LDA.B IdentifySNES            ;$CAF464 |
     AND.W #$7C00                  ;$CAF466 |
@@ -7730,15 +7730,15 @@ CODE_95F458:
     STA.W HW_MB                   ;$CAF481 |
     CLC                           ;$CAF484 |
     LDY.W $2307                   ;$CAF485 |
-    LDA.B DSP_SRCN                ;$CAF488 |
+    LDA.B CompressedDataAddr+2                ;$CAF488 |
     STA.W HW_MA                   ;$CAF48A |
-    LDA.B DSP_P                   ;$CAF48D |
+    LDA.B CompressedDataAddr                   ;$CAF48D |
     AND.W #$001F                  ;$CAF48F |
     STA.W HW_MB                   ;$CAF492 |
     TYA                           ;$CAF495 |
     ADC.W $2307                   ;$CAF496 |
     STA.B IdentifySNES            ;$CAF499 |
-    LDA.B DSP_P                   ;$CAF49B |
+    LDA.B CompressedDataAddr                   ;$CAF49B |
     AND.W #$03E0                  ;$CAF49D |
     STA.W HW_MB                   ;$CAF4A0 |
     PLA                           ;$CAF4A3 |
@@ -7746,7 +7746,7 @@ CODE_95F458:
     AND.W #$03E0                  ;$CAF4A7 |
     ORA.B IdentifySNES            ;$CAF4AA |
     STA.B IdentifySNES            ;$CAF4AC |
-    LDA.B DSP_P                   ;$CAF4AE |
+    LDA.B CompressedDataAddr                   ;$CAF4AE |
     AND.W #$7C00                  ;$CAF4B0 |
     STA.W HW_MB                   ;$CAF4B3 |
     PLA                           ;$CAF4B6 |

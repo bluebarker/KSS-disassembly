@@ -6688,7 +6688,7 @@ DATA16_05BBB0:
 
 CODE_05BBBE:
     JSL.L CODE_FL_05E5D2          ;$05BBBE |
-    LDA.L PTR16_038081,X          ;$05BBC2 |
+    LDA.L DATA16_038081,X         ;$05BBC2 |
     STA.W Obj_DrawCallback,Y      ;$05BBC6 |
     LDA.W Obj_VAR0,Y              ;$05BBC9 |
     JSL.L CODE_FL_05E645          ;$05BBCC |

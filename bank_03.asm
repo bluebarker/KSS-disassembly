@@ -31,9 +31,9 @@ CODE_038031:
     STA.W ObjVar1_Temp            ;$038035 |
     LDA.B IdentifySNES            ;$038038 |
     STA.W ObjVar4_Temp            ;$03803A |
-    LDA.L LOOSE_OP_038061,X       ;$03803D |
+    LDA.L DATA8_038062-1,X        ;$03803D |
     STA.W ObjSlotMinimum          ;$038041 |
-    LDA.L DATA16_038065,X         ;$038044 |
+    LDA.L DATA8_038065,X          ;$038044 |
     STA.W ObjSlotMaximum          ;$038048 |
     LDX.B $39                     ;$03804B |
     LDA.B $18                     ;$03804D |
@@ -48,10 +48,17 @@ CODE_038056:
     TAX                           ;$03805A |
     LDA.W #$0006                  ;$03805B |
     JSL.L CreateNewObject         ;$03805E |
-    dw $066B,$0E00,$0E00,$1600    ;$038062 |
-    dw $BE00                      ;$03806A |
-    db $C4,$6E                    ;$03806C |
+
+DATA8_038062:
+    db $6B,$06,$00                ;$038062 |
+
+DATA8_038065:
+    db $0E,$00,$0E,$00,$16,$00    ;$038065 |
+
+CODE_03806B:
+    LDX.W Obj_VAR3,Y              ;$03806B |
     JMP.W (PTR16_038071,X)        ;$03806E |
+
 PTR16_038071:
     dw CODE_038087                ;$038071 |
     dw CODE_0381C3                ;$038073 |
@@ -62,14 +69,13 @@ PTR16_038071:
 PTR16_03807D:
     dw CODE_0385E8                ;$03807D |
     dw DATA8_03AB78               ;$03807F |
-PTR16_038081:
-    dw CODE_03B5B9                ;$038081 |
-    dw CODE_03B569                ;$038083 |
-    dw LOOSE_OP_03B591            ;$038085 |
+
+DATA16_038081:
+    dw $B5B9,$B569,$B591          ;$038081 |
 
 CODE_038087:
     LDX.W Obj_VAR2,Y              ;$038087 |
-    LDA.L PTR16_038081,X          ;$03808A |
+    LDA.L DATA16_038081,X         ;$03808A |
     STA.W Obj_DrawCallback,Y      ;$03808E |
     LDX.W Obj_VAR4,Y              ;$038091 |
     JMP.W (DATA8_038097,X)        ;$038094 |
@@ -414,7 +420,7 @@ DATA8_0383C0:
     LDX.W #$00C5                  ;$0383C9 |
     JSL.L CODE_FL_00E1CC          ;$0383CC |
     LDX.W Obj_VAR2,Y              ;$0383D0 |
-    LDA.L PTR16_038081,X          ;$0383D3 |
+    LDA.L DATA16_038081,X         ;$0383D3 |
     STA.W Obj_DrawCallback,Y      ;$0383D7 |
     LDA.W #$841F                  ;$0383DA |
     LDX.W #$0003                  ;$0383DD |
@@ -533,7 +539,7 @@ DATA8_038511:
     JSL.L CODE_FL_05E5D2          ;$038513 |
     LDA.W $36FA,X                 ;$038517 |
     STA.W Obj_VAR1,Y              ;$03851A |
-    LDA.L PTR16_038081,X          ;$03851D |
+    LDA.L DATA16_038081,X         ;$03851D |
     STA.W Obj_DrawCallback,Y      ;$038521 |
     LDA.W #$00C0                  ;$038524 |
     STA.W Obj_ZLayer,Y            ;$038527 |
@@ -6402,8 +6408,6 @@ CODE_03B55F:
     LDY.B $39                     ;$03B560 |
     LDX.W #$000A                  ;$03B562 |
     JSL.L CODE_FL_03F3A3          ;$03B565 |
-
-CODE_03B569:
     BCC CODE_03B575               ;$03B569 |
     PLP                           ;$03B56B |
     BNE CODE_03B55E               ;$03B56C |
@@ -6460,8 +6464,6 @@ CODE_03B5B3:
 CODE_03B5B5:
     PHP                           ;$03B5B5 |
     LDA.W $7451,Y                 ;$03B5B6 |
-
-CODE_03B5B9:
     INC A                         ;$03B5B9 |
     CMP.W #$0007                  ;$03B5BA |
     BCS CODE_03B5CA               ;$03B5BD |

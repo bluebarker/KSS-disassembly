@@ -806,7 +806,7 @@ CODE_FL_078FEF:
     INY                           ;$078FFE |
 
 CODE_878FFF:
-    STY.B DSP_SRCN                ;$078FFF |
+    STY.B CompressedDataAddr+2                ;$078FFF |
     LDY.W #$0000                  ;$079001 |
 
 CODE_079004:
@@ -820,12 +820,12 @@ CODE_87900F:
     STA.B IdentifySNES            ;$07900F |
     TYA                           ;$079011 |
     BNE CODE_87901B               ;$079012 |
-    LDA.B DSP_SRCN                ;$079014 |
+    LDA.B CompressedDataAddr+2                ;$079014 |
     BNE CODE_87901B               ;$079016 |
     LDY.W #$000A                  ;$079018 |
 
 CODE_87901B:
-    STY.B DSP_P                   ;$07901B |
+    STY.B CompressedDataAddr                   ;$07901B |
     LDA.W #$0009                  ;$07901D |
     STA.B $31                     ;$079020 |
     LDA.W #$0006                  ;$079022 |
@@ -849,7 +849,7 @@ CODE_87901B:
     JML.L SA1_ExecuteSNES         ;$07904F |
 CODE_879053:
     LDY.W #$0006                  ;$079053 |
-    LDA.B DSP_SRCN                ;$079056 |
+    LDA.B CompressedDataAddr+2                ;$079056 |
     BNE CODE_879061               ;$079058 |
     LDA.W #$1B1B                  ;$07905A |
     STA.B [SNES_WaitForCommand_waitForMessage];$07905D |
@@ -865,7 +865,7 @@ CODE_879069:
     INC.B SNES_WaitForCommand_waitForMessage        ;$07906B |
     INC.B SNES_WaitForCommand_waitForMessage        ;$07906D |
     SEP #$20                                        ;$07906F |
-    LDX.B DSP_P                                     ;$079071 |
+    LDX.B CompressedDataAddr                                     ;$079071 |
     LDA.L DATA8_0790D7,X                            ;$079073 |
     STA.B [SNES_WaitForCommand_waitForMessage]      ;$079077 |
     LDA.L DATA8_0790E2,X                            ;$079079 |
@@ -2232,7 +2232,7 @@ CODE_07D8A5:
     LDA.W #$0013                  ;$07D8B7 |
     STA.B IdentifySNES            ;$07D8BA |
     LDA.W #$0013                  ;$07D8BC |
-    STA.B DSP_P                   ;$07D8BF |
+    STA.B CompressedDataAddr                   ;$07D8BF |
     LDA.W #$7AF3                  ;$07D8C1 |
     LDX.W #$0000                  ;$07D8C4 |
     JSL.L CODE_FL_07E6F8          ;$07D8C7 |
@@ -2240,7 +2240,7 @@ CODE_07D8A5:
     LDA.W #$0013                  ;$07D8CD |
     STA.B IdentifySNES            ;$07D8D0 |
     LDA.W #$0014                  ;$07D8D2 |
-    STA.B DSP_P                   ;$07D8D5 |
+    STA.B CompressedDataAddr                   ;$07D8D5 |
     LDA.W #$7AF7                  ;$07D8D7 |
     LDX.W #$0000                  ;$07D8DA |
     JSL.L CODE_FL_07E6F8          ;$07D8DD |
@@ -2248,7 +2248,7 @@ CODE_07D8A5:
     LDA.W #$0013                  ;$07D8E3 |
     STA.B IdentifySNES            ;$07D8E6 |
     LDA.W #$0015                  ;$07D8E8 |
-    STA.B DSP_P                   ;$07D8EB |
+    STA.B CompressedDataAddr                   ;$07D8EB |
     LDA.W #$7AFB                  ;$07D8ED |
     LDX.W #$0000                  ;$07D8F0 |
     JSL.L CODE_FL_07E6F8          ;$07D8F3 |
@@ -3793,8 +3793,8 @@ CODE_FL_07E730:
     ASL A                         ;$07E730 |
     TAX                           ;$07E731 |
     LDA.L DATA8_EFE61A,X          ;$07E732 |
-    STA.B DSP_SRCN                ;$07E736 |
-    LDA.B DSP_P                   ;$07E738 |
+    STA.B CompressedDataAddr+2                ;$07E736 |
+    LDA.B CompressedDataAddr                   ;$07E738 |
     XBA                           ;$07E73A |
     LSR A                         ;$07E73B |
     LSR A                         ;$07E73C |
@@ -3804,7 +3804,7 @@ CODE_FL_07E730:
     CLC                           ;$07E741 |
     ADC.W #$3C00                  ;$07E742 |
     TAX                           ;$07E745 |
-    LDA.B DSP_SRCN                ;$07E746 |
+    LDA.B CompressedDataAddr+2                ;$07E746 |
     JML.L WriteTile               ;$07E748 |
 
 CODE_FN_07E74C:

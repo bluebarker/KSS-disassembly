@@ -12016,7 +12016,7 @@ CODE_FL_02F168:
 
 DATA8_02F170:
     db $76,$F1,$B7,$F1            ;$02F170 |
-    LDA.W PTR24_00B9F1            ;$02F174 |
+    LDA.W AS_Script_Pointers_index57 ;$02F174 |
     ORA.W #$E275                  ;$02F177 |
     JSR.W LOOSE_OP_02C23A         ;$02F17A |
     JSR.W $21D0                   ;$02F17D |
