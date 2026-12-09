@@ -309,9 +309,9 @@
 0036BC,MWW_Last_Ability_Selected
 0036FC,Kirby_FacingDirection
 0036FE,Helper_FacingDirection
-003714,SA1_ScrapPointer1
-003718,SA1_ScrapPointer2
-00371C,SA1_ScrapPointer3
+003714,ScrapPointer1
+003718,ScrapPointer2
+00371C,ScrapPointer3
 003731,DMA_Buffer_TempStorage
 003739,ObjCurrent
 00373B,AS_LoopIndex

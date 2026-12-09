@@ -1378,17 +1378,32 @@ skip 2
 Kirby_FacingDirection: skip 2
 Helper_FacingDirection: skip 2
 
-; $003700 is the start of several temp RAM addresses that the SA-1 uses
+; $003700 onward is the start of several temp RAM addresses that the SA-1 uses
 
-; Unidentified
-skip $3714-$3700
+; === $003700 - $00370F ===
+; 2 bytes each
+; Scratch RAM?
+Scratch0: skip 2
+Scratch1: skip 2
+Scratch2: skip 2
+Scratch3: skip 2
+Scratch4: skip 2
+Scratch5: skip 2
+Scratch6: skip 2
+Scratch7: skip 2
+Scratch8: skip 2
+
+; === $003710 - $003714 ===
+; Used to calculate something with Kirby's X and Y positions?
+; Read/written at $06E878
+skip 4
 
 ; === $003714 - $00371C ===
 ; 4 bytes each
 ; Scrap RAM for, in most use cases, indirect pointers to other tables.
-SA1_ScrapPointer1: skip 4
-SA1_ScrapPointer2: skip 4
-SA1_ScrapPointer3: skip 4
+ScrapPointer1: skip 4
+ScrapPointer2: skip 4
+ScrapPointer3: skip 4
 
 ; Unidentified
 skip $3731-$3720
@@ -1428,10 +1443,17 @@ AS_LastAltInstr: skip 2
 Current_RNG: skip 2
 
 ; === $003745 ===
-; 10 bytes
-; Scratch RAM.
-; $3749, $374B, and $374D are often used for storing arguments from A/X/Y passed into function calls.
-SA1_Scratch: skip 4
+; 4 bytes
+; The "program counter" for VWF text data.
+Text_PC: skip 3
+
+; === $003748 ===
+; 1 byte
+; Temp byte used for the SA-1 to tell the CPU what data bank to switch to when decompressing data?
+Stash_DB: skip 1
+
+; === $003749 ===
+; Often used for storing arguments for A/X/Y between the S-CPU and SA-1.
 Stash_A: skip 2
 Stash_X: skip 2
 Stash_Y: skip 2
@@ -1441,8 +1463,12 @@ skip $379C-$374F
 
 ; === $00379C ===
 ; 2 bytes
-; Pointer to the table that determines Kirby's physics properties.
+; Pointer to the table that determines Kirby/Helper's physics properties.
 Kirby_CurrentPhysics: skip 2
+Helper_CurrentPhysics: skip 2
+
+; Unidentified
+skip $37D0-$37A0
 
 ; === $0037D0 ===
 ; SA-1 program stack
