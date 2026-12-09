@@ -591,7 +591,7 @@ CODE_878E5C:
     RTL                           ;$078E66 |
 
 CODE_078E67:
-    LDA.W SaveFile_Number         ;$078E67 |
+    LDA.W SaveFile_Index         ;$078E67 |
     AND.W #$00FF                  ;$078E6A |
     CMP.W #$0003                  ;$078E6D |
     BCC CODE_878E75               ;$078E70 |
@@ -661,7 +661,7 @@ CODE_878ED3:
     LDY.B $39                     ;$078EED |
     LDA.W Obj_VAR0,Y              ;$078EEF |
     SEP #$20                      ;$078EF2 |
-    STA.W SaveFile_Number         ;$078EF4 |
+    STA.W SaveFile_Index         ;$078EF4 |
     REP #$20                      ;$078EF7 |
     LDA.W $7A93                   ;$078EF9 |
     STA.W $7A8F                   ;$078EFC |

@@ -1721,7 +1721,7 @@ CODE_029083:
     LDA.W Obj_YPosition,Y         ;$029099 |
     SEC                           ;$02909C |
     SBC.W #$000C                  ;$02909D |
-    CMP.W Room_Size_Y             ;$0290A0 |
+    CMP.W CurrentRoom_BoundaryBottom             ;$0290A0 |
     BPL CODE_0290AD               ;$0290A3 |
 
 CODE_0290A5:
@@ -1988,7 +1988,7 @@ CODE_02933F:
     JMP.W CODE_JP_029E98          ;$02933F |
 
 CODE_FL_029342:
-    LDA.W Room_Bound_Offset_Y     ;$029342 |
+    LDA.W CurrentRoom_BoundaryTop     ;$029342 |
     CMP.W Obj_YPosition,Y         ;$029345 |
     BMI CODE_029359               ;$029348 |
     STA.W Obj_YPosition,Y         ;$02934A |
@@ -2776,7 +2776,7 @@ CODE_0299CA:
     LDA.W ButtonMap_P2Attack,Y    ;$0299D6 |
     AND.W $368E,Y                 ;$0299D9 |
     BEQ CODE_0299F6               ;$0299DC |
-    LDA.W Room_Bound_Offset_Y     ;$0299DE |
+    LDA.W CurrentRoom_BoundaryTop     ;$0299DE |
     CMP.W Obj_YPosition,Y         ;$0299E1 |
     BPL CODE_029A0C               ;$0299E4 |
     BRA CODE_0299F0               ;$0299E6 |
@@ -3289,7 +3289,7 @@ CODE_FL_029D2F:
     LDA.L DATA8_C4E0BA,X          ;$029DF1 |
     STA.W $379A,Y                 ;$029DF5 |
     LDA.L DATA8_C4E0E0,X          ;$029DF8 |
-    STA.W SA1_Stack,Y             ;$029DFC |
+    STA.W $379E,Y                 ;$029DFC |
     PLX                           ;$029DFF |
     PLA                           ;$029E00 |
     JSL.L CODE_FL_059B3E          ;$029E01 |

@@ -853,16 +853,16 @@
           <Value exs:type="ns1:Label" Name="Camera_BGTilesDrawnY" Comment="" />
         </sys:Item>
         <sys:Item Key="13152">
-          <Value exs:type="ns1:Label" Name="Room_Bound_Offset_Y" Comment="" />
+          <Value exs:type="ns1:Label" Name="CurrentRoom_BoundaryTop" Comment="" />
         </sys:Item>
         <sys:Item Key="13154">
-          <Value exs:type="ns1:Label" Name="Room_Size_Y" Comment="" />
+          <Value exs:type="ns1:Label" Name="CurrentRoom_BoundaryBottom" Comment="" />
         </sys:Item>
         <sys:Item Key="13156">
-          <Value exs:type="ns1:Label" Name="Room_Bound_Offset_X" Comment="" />
+          <Value exs:type="ns1:Label" Name="CurrentRoom_BoundaryLeft" Comment="" />
         </sys:Item>
         <sys:Item Key="13158">
-          <Value exs:type="ns1:Label" Name="Room_Size_X" Comment="" />
+          <Value exs:type="ns1:Label" Name="CurrentRoom_BoundaryRight" Comment="" />
         </sys:Item>
         <sys:Item Key="13160">
           <Value exs:type="ns1:Label" Name="CurrentRoom_BottomFadeStart" Comment="" />
@@ -1498,7 +1498,7 @@
           <Value exs:type="ns1:Label" Name="MWW_Ability_Quantity" Comment="" />
         </sys:Item>
         <sys:Item Key="32512">
-          <Value exs:type="ns1:Label" Name="SaveFile_Number" Comment="" />
+          <Value exs:type="ns1:Label" Name="SaveFile_Index" Comment="" />
         </sys:Item>
         <sys:Item Key="32518">
           <Value exs:type="ns1:Label" Name="SaveFile_Subgame" Comment="" />

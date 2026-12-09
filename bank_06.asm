@@ -5387,9 +5387,9 @@ CODE_06B827:
     LDY.B $39                     ;$06B827 |
     LDA.W Obj_XPosition,Y         ;$06B829 |
     BMI CODE_06B838               ;$06B82C |
-    CMP.W Room_Bound_Offset_X     ;$06B82E |
+    CMP.W CurrentRoom_BoundaryLeft     ;$06B82E |
     BCC CODE_06B838               ;$06B831 |
-    CMP.W Room_Size_X             ;$06B833 |
+    CMP.W CurrentRoom_BoundaryRight             ;$06B833 |
     BCC CODE_06B84B               ;$06B836 |
 
 CODE_06B838:
@@ -5674,7 +5674,7 @@ CODE_FL_06BA8F:
     BPL CODE_06BAB2               ;$06BA99 |
     LDY.B $39                     ;$06BA9B |
     LDA.W Obj_XPositionMirror,Y   ;$06BA9D |
-    CMP.W Room_Size_X             ;$06BAA0 |
+    CMP.W CurrentRoom_BoundaryRight             ;$06BAA0 |
     BCC CODE_06BACE               ;$06BAA3 |
     LDY.B $39                     ;$06BAA5 |
     LDA.W #$FFF8                  ;$06BAA7 |
@@ -5687,7 +5687,7 @@ CODE_06BAB2:
     LDY.B $39                     ;$06BAB2 |
     LDA.W Obj_XPositionMirror,Y   ;$06BAB4 |
     BMI CODE_06BACB               ;$06BAB7 |
-    CMP.W Room_Bound_Offset_X     ;$06BAB9 |
+    CMP.W CurrentRoom_BoundaryLeft     ;$06BAB9 |
     BEQ CODE_06BAC0               ;$06BABC |
     BCS CODE_06BACE               ;$06BABE |
 
@@ -5712,7 +5712,7 @@ CODE_FN_06BAD1:
     BEQ CODE_06BAE5               ;$06BAD9 |
     LDA.W Obj_YPositionMirror,Y   ;$06BADB |
     BMI CODE_06BAE5               ;$06BADE |
-    CMP.W Room_Size_Y             ;$06BAE0 |
+    CMP.W CurrentRoom_BoundaryBottom             ;$06BAE0 |
     BCS CODE_06BAF9               ;$06BAE3 |
 
 CODE_06BAE5:
@@ -7321,7 +7321,7 @@ CODE_FL_06C827:
     STX.B $C0                     ;$06C838 |
     PHP                           ;$06C83A |
     LDY.B $39                     ;$06C83B |
-    LDA.W Room_Size_X             ;$06C83D |
+    LDA.W CurrentRoom_BoundaryRight             ;$06C83D |
     CMP.W Obj_XPosition,Y         ;$06C840 |
     BCS CODE_06C852               ;$06C843 |
     SEC                           ;$06C845 |
@@ -7373,7 +7373,7 @@ CODE_FL_06C881:
     STX.B $C0                     ;$06C892 |
     PHP                           ;$06C894 |
     LDY.B $39                     ;$06C895 |
-    LDA.W Room_Bound_Offset_X     ;$06C897 |
+    LDA.W CurrentRoom_BoundaryLeft     ;$06C897 |
     CMP.W Obj_XPosition,Y         ;$06C89A |
     BCC CODE_06C8AC               ;$06C89D |
     SEC                           ;$06C89F |

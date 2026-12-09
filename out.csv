@@ -255,13 +255,13 @@
 00335C,Camera_FGTilesDrawnY
 00335E,Camera_BGTilesDrawnY
 003360,CurrentRoom_BoundaryTop
-003360,Room_Bound_Offset_Y
+003360,CurrentRoom_BoundaryTop
 003362,CurrentRoom_BoundaryBottom
-003362,Room_Size_Y
+003362,CurrentRoom_BoundaryBottom
 003364,CurrentRoom_BoundaryLeft
-003364,Room_Bound_Offset_X
+003364,CurrentRoom_BoundaryLeft
 003366,CurrentRoom_BoundaryRight
-003366,Room_Size_X
+003366,CurrentRoom_BoundaryRight
 003368,CurrentRoom_BottomFadeStart
 00336C,CurrentRoom_CameraYMin
 00336E,CurrentRoom_CameraYMax
@@ -472,6 +472,6 @@
 007AE5,SB_GCO_Boss_Status
 007B1B,MWW_Abilities_Saved
 007B1E,MWW_Ability_Quantity
-007F00,SaveFile_Number
+007F00,SaveFile_Index
 007F06,SaveFile_Subgame
 007F0A,SaveFile_GamesFinished

@@ -4490,10 +4490,10 @@ CODE_FL_03A750:
     LDA.W $7491,Y                 ;$03A750 |
     CMP.W #$000C                  ;$03A753 |
     BEQ CODE_03A7B8               ;$03A756 |
-    LDA.W Room_Bound_Offset_X     ;$03A758 |
+    LDA.W CurrentRoom_BoundaryLeft     ;$03A758 |
     CMP.W Obj_XPosition,Y         ;$03A75B |
     BPL CODE_03A78A               ;$03A75E |
-    LDA.W Room_Size_X             ;$03A760 |
+    LDA.W CurrentRoom_BoundaryRight             ;$03A760 |
     CMP.W Obj_XPosition,Y         ;$03A763 |
     BEQ CODE_03A76A               ;$03A766 |
     BPL CODE_03A7B8               ;$03A768 |
@@ -4511,7 +4511,7 @@ CODE_03A76A:
     BNE CODE_03A7BF               ;$03A782 |
 
 CODE_03A784:
-    LDA.W Room_Size_X             ;$03A784 |
+    LDA.W CurrentRoom_BoundaryRight             ;$03A784 |
     DEC A                         ;$03A787 |
     BRA CODE_03A7A8               ;$03A788 |
 
@@ -4528,7 +4528,7 @@ CODE_03A78A:
     BNE CODE_03A7BF               ;$03A7A2 |
 
 CODE_03A7A4:
-    LDA.W Room_Bound_Offset_X     ;$03A7A4 |
+    LDA.W CurrentRoom_BoundaryLeft     ;$03A7A4 |
     INC A                         ;$03A7A7 |
 
 CODE_03A7A8:
@@ -4550,12 +4550,12 @@ CODE_03A7BF:
     RTL                           ;$03A7C5 |
 
 CODE_FL_03A7C6:
-    LDA.W Room_Bound_Offset_X     ;$03A7C6 |
+    LDA.W CurrentRoom_BoundaryLeft     ;$03A7C6 |
     INC A                         ;$03A7C9 |
     CMP.W Obj_XPosition,Y         ;$03A7CA |
     SEC                           ;$03A7CD |
     BEQ CODE_03A7DB               ;$03A7CE |
-    LDA.W Room_Size_X             ;$03A7D0 |
+    LDA.W CurrentRoom_BoundaryRight             ;$03A7D0 |
     DEC A                         ;$03A7D3 |
     CMP.W Obj_XPosition,Y         ;$03A7D4 |
     SEC                           ;$03A7D7 |
@@ -4586,10 +4586,10 @@ CODE_03A7F8:
     BNE CODE_03A83C               ;$03A803 |
 
 CODE_03A805:
-    LDA.W Room_Bound_Offset_Y     ;$03A805 |
+    LDA.W CurrentRoom_BoundaryTop     ;$03A805 |
     CMP.W Obj_YPosition,Y         ;$03A808 |
     BMI CODE_03A83C               ;$03A80B |
-    LDA.W Room_Bound_Offset_Y     ;$03A80D |
+    LDA.W CurrentRoom_BoundaryTop     ;$03A80D |
     CLC                           ;$03A810 |
     ADC.W #$FFD0                  ;$03A811 |
     CMP.W Obj_YPosition,Y         ;$03A814 |
@@ -4603,7 +4603,7 @@ CODE_03A805:
 CODE_03A826:
     LDA.W #$0000                  ;$03A826 |
     STA.W Obj_YSpeed,Y            ;$03A829 |
-    LDA.W Room_Bound_Offset_Y     ;$03A82C |
+    LDA.W CurrentRoom_BoundaryTop     ;$03A82C |
     CLC                           ;$03A82F |
     ADC.W #$FFE3                  ;$03A830 |
     STA.W Obj_YPosition,Y         ;$03A833 |
@@ -6706,7 +6706,7 @@ CODE_FL_03B731:
     CLC                           ;$03B737 |
     BNE CODE_03B78A               ;$03B738 |
     LDA.W Obj_YPosition,Y         ;$03B73A |
-    CMP.W Room_Bound_Offset_Y     ;$03B73D |
+    CMP.W CurrentRoom_BoundaryTop     ;$03B73D |
     CLC                           ;$03B740 |
     BMI CODE_03B78A               ;$03B741 |
     LDX.W #$0000                  ;$03B743 |
@@ -9018,7 +9018,7 @@ CODE_03C8A1:
 
 CODE_FN_03C8A2:
     LDA.W Obj_YPosition,Y         ;$03C8A2 |
-    CMP.W Room_Bound_Offset_Y     ;$03C8A5 |
+    CMP.W CurrentRoom_BoundaryTop     ;$03C8A5 |
     CLC                           ;$03C8A8 |
     BMI CODE_03C8BE               ;$03C8A9 |
     LDA.W $368E,Y                 ;$03C8AB |

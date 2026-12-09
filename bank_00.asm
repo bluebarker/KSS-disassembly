@@ -566,7 +566,7 @@ CODE_FL_008486:					;			|
 	PLX							;$00849F	|
 	PLA							;$0084A0	|
 	RTI							;$0084A1	|
-	
+
 
 
 
@@ -7577,7 +7577,7 @@ CODE_FL_00B4C6:					;-----------|
 	JSR CODE_FL_00B4CA			;$00B4C6	|
 	RTL							;$00B4C9	|
 CODE_FL_00B4CA:					;			|
-	LDY.B ObjCurrent						;$00B4CA	|
+	LDY.B ObjCurrent			;$00B4CA	|
 	LDA.W Obj_Pose,Y			;$00B4CC	|
 	BMI CODE_FL_00B4FD			;$00B4CF	|
 	LDX.W Obj_VAR2,Y			;$00B4D1	|
@@ -8544,7 +8544,7 @@ CODE_FL_00BE18:					;			|
 CODE_FL_00BE4D:
 	LDA.W #!SubGame_DynaBlade	;$00BE4D	|
 	STA CurrentGameState		;$00BE50	|
-	LDA SaveFile_Number			;$00BE53	|
+	LDA SaveFile_Index			;$00BE53	|
 	AND #$00FF					;$00BE56	|
 	TAX							;$00BE59	|
 	LDA.l SaveIndices,X			;$00BE5A	|
@@ -12109,12 +12109,12 @@ Reset_SNES_Debug:				;-----------| Alternative SNES reset vector, used for the d
 	PEA $7F7F					;$00DDBE	|\ 
 	PLB							;$00DDC1	||
 	PLB							;$00DDC2	||
-	STZ $0000					;$00DDC3	|| Clear out the tilemap in $SaveFile_Number00-$7F0FFF.
+	STZ $0000					;$00DDC3	|| Clear out the tilemap in $SaveFile_Index00-$7F0FFF.
 	LDA #$0FFF					;$00DDC6	||
 	LDX #$0000					;$00DDC9	||
 	LDY #$0001					;$00DDCC	||
 	MVN $7F,$7F					;$00DDCF	|/
-	LDX #$0190					;$00DDD2	|\ Loop to write the tilemap into $SaveFile_Number00. 
+	LDX #$0190					;$00DDD2	|\ Loop to write the tilemap into $SaveFile_Index00. 
 	LDA #$0000					;$00DDD5	||  A = tile number, Y = YXPCCCTT, X = VRAM address.
 	LDY #$0002					;$00DDD8	||\ Number of pages...
 	STY $26						;$00DDDB	||/
@@ -12148,7 +12148,7 @@ Reset_SNES_Debug:				;-----------| Alternative SNES reset vector, used for the d
 	BNE .tilePageLoop			;$00DE04	|//
 	PLB							;$00DE06	|
 	%LoadLongToAX(DATA_00DE1D)
-	JSL LoadDMATable			;$00DE0D	| This table writes $SaveFile_Number00 into the the VRAM tilemap.
+	JSL LoadDMATable			;$00DE0D	| This table writes $SaveFile_Index00 into the the VRAM tilemap.
 	RTS							;$00DE11	|
 
 
@@ -12160,7 +12160,7 @@ DATA_00DE12:					;$00DE12	| DMA table for the debug VRAM viewer, to clear the BG
 	dw $0000
 
 DATA_00DE1D:					;$00DE1D	| DMA table for the debug VRAM viewer, to upload the BG1/3 tilemap.
-	db $03 : dw $1000 : dl $7F0000 : dw $5400		; Transfer 0x1000 bytes from $SaveFile_Number00 to $5400.
+	db $03 : dw $1000 : dl $7F0000 : dw $5400		; Transfer 0x1000 bytes from $SaveFile_Index00 to $5400.
 	db $FF
 
 
@@ -14506,7 +14506,7 @@ ValidateSaves:					;-----------| Routine to validate save file integrity. If a s
 	CMP #$0003					;$00EEFF	|
 	BNE .notAllInvalid			;$00EF02	|
 	SEP #$20					;$00EF04	|\ 
-	STZ SaveFile_Number		;$00EF06	|| For when creating a new SRAM?
+	STZ SaveFile_Index		;$00EF06	|| For when creating a new SRAM?
 	STZ $7F01					;$00EF09	||
 	REP #$20					;$00EF0C	|/
   .notAllInvalid:				;			|

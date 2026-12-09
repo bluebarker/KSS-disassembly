@@ -1414,9 +1414,9 @@ SetRoomBounds:
 	ASL A                         ;$018B57	|
 	STA.W $3338                   ;$018B58	|
 	LDA.W #$0014                  ;$018B5B	|
-	STA.W Room_Bound_Offset_X     ;$018B5E	|
+	STA.W CurrentRoom_BoundaryLeft     ;$018B5E	|
 	LDA.W #$0014                  ;$018B61	|
-	STA.W Room_Bound_Offset_Y     ;$018B64	|
+	STA.W CurrentRoom_BoundaryTop     ;$018B64	|
 	LDA.B $51                     ;$018B67	|
 	STY.W HW_MA                   ;$018B69	|
 	STA.W HW_MB                   ;$018B6C	|
@@ -1435,7 +1435,7 @@ CODE_818B82:
 	STA.W $336A                   ;$018B82	|
 	CLC                           ;$018B85	|
 	ADC.W #$00F4                  ;$018B86	|
-	STA.W Room_Size_X             ;$018B89	|
+	STA.W CurrentRoom_BoundaryRight             ;$018B89	|
 	LDA.B $57                     ;$018B8C	|
 	STA.W HW_MB                   ;$018B8E	|
 	SEC                           ;$018B91	|
@@ -1453,7 +1453,7 @@ CODE_818BA4:
 	STA.W $3368                   ;$018BA4	|
 	CLC                           ;$018BA7	|
 	ADC.W #!StatusBar_Start+$08   ;$018BA8	|
-	STA.W Room_Size_Y             ;$018BAB	|
+	STA.W CurrentRoom_BoundaryBottom             ;$018BAB	|
 	LDA.W #$0001                  ;$018BAE	|
 	STA.W $2250                   ;$018BB1	|
 	LDA.W #$4000                  ;$018BB4	|
@@ -1468,7 +1468,7 @@ CODE_818BA4:
 	BEQ CODE_818BD6               ;$018BCB	|
 	LDA.W #$7F00                  ;$018BCD	|
 	STA.W $336A                   ;$018BD0	|
-	STA.W Room_Size_X             ;$018BD3	|
+	STA.W CurrentRoom_BoundaryRight             ;$018BD3	|
 
 CODE_818BD6:
 	RTL                           ;$018BD6	|
@@ -2640,16 +2640,16 @@ CODE_0194CA:
 	CLC                           ;$0194EC	|
 	ADC.B $00                     ;$0194ED	|
 	STA.W $3350                   ;$0194EF	|
-	LDA.W Room_Bound_Offset_X     ;$0194F2	|
+	LDA.W CurrentRoom_BoundaryLeft     ;$0194F2	|
 	CMP.B $55                     ;$0194F5	|
 	BCC CODE_019508               ;$0194F7	|
 	CLC                           ;$0194F9	|
 	ADC.B $00                     ;$0194FA	|
-	STA.W Room_Bound_Offset_X     ;$0194FC	|
-	LDA.W Room_Size_X             ;$0194FF	|
+	STA.W CurrentRoom_BoundaryLeft     ;$0194FC	|
+	LDA.W CurrentRoom_BoundaryRight             ;$0194FF	|
 	CLC                           ;$019502	|
 	ADC.B $00                     ;$019503	|
-	STA.W Room_Size_X             ;$019505	|
+	STA.W CurrentRoom_BoundaryRight             ;$019505	|
 
 CODE_019508:
 	LDA.W $3370                   ;$019508	|
@@ -5044,7 +5044,7 @@ CODE_81A5DC:
 	STA.W $3370                   ;$01A5DC	|
 	CLC                           ;$01A5DF	|
 	ADC.W #$000C                  ;$01A5E0	|
-	STA.W Room_Bound_Offset_X                   ;$01A5E3	|
+	STA.W CurrentRoom_BoundaryLeft                   ;$01A5E3	|
 	LDA.W $3372                   ;$01A5E6	|
 	CLC                           ;$01A5E9	|
 	ADC.W $790E,Y                 ;$01A5EA	|
@@ -5056,7 +5056,7 @@ CODE_81A5F5:
 	STA.W $3372                   ;$01A5F5	|
 	CLC                           ;$01A5F8	|
 	ADC.W #$00F4                  ;$01A5F9	|
-	STA.W Room_Size_X                   ;$01A5FC	|
+	STA.W CurrentRoom_BoundaryRight                   ;$01A5FC	|
 	RTL                           ;$01A5FF	|
 
 CODE_FL_01A600:
@@ -5082,9 +5082,9 @@ CODE_81A619:
 	STA.W $3372                   ;$01A61F	|
 	CLC                           ;$01A622	|
 	ADC.W #$000C                  ;$01A623	|
-	STA.W Room_Bound_Offset_X                   ;$01A626	|
+	STA.W CurrentRoom_BoundaryLeft                   ;$01A626	|
 	ADC.W #$00E8                  ;$01A629	|
-	STA.W Room_Size_X                   ;$01A62C	|
+	STA.W CurrentRoom_BoundaryRight                   ;$01A62C	|
 	RTL                           ;$01A62F	|
 
 CODE_FL_01A630:
@@ -5107,11 +5107,11 @@ CODE_81A645:
 	STA.W $336E                   ;$01A64B	|
 	CLC                           ;$01A64E	|
 	ADC.W #$000C                  ;$01A64F	|
-	STA.W Room_Bound_Offset_Y     ;$01A652	|
+	STA.W CurrentRoom_BoundaryTop     ;$01A652	|
 	LDA.W $336E                   ;$01A655	|
 	CLC                           ;$01A658	|
 	ADC.W #!StatusBar_Start+$08   ;$01A659	|
-	STA.W Room_Size_Y             ;$01A65C	|
+	STA.W CurrentRoom_BoundaryBottom             ;$01A65C	|
 	RTL                           ;$01A65F	|
 
 CODE_FL_01A660:
@@ -5133,15 +5133,15 @@ CODE_FN_01A66F:
 	STA.W $336E                   ;$01A67E	|
 	CLC                           ;$01A681	|
 	ADC.W #!StatusBar_Start+$08   ;$01A682	|
-	STA.W Room_Size_Y             ;$01A685	|
+	STA.W CurrentRoom_BoundaryBottom             ;$01A685	|
 	LDA.W $336A                   ;$01A688	|
 	STA.W $3372                   ;$01A68B	|
 	ADC.W #$00F4                  ;$01A68E	|
-	STA.W Room_Size_X             ;$01A691	|
+	STA.W CurrentRoom_BoundaryRight             ;$01A691	|
 	LDA.W #$0014                  ;$01A694	|
-	STA.W Room_Bound_Offset_X     ;$01A697	|
+	STA.W CurrentRoom_BoundaryLeft     ;$01A697	|
 	LDA.W #$0014                  ;$01A69A	|
-	STA.W Room_Bound_Offset_Y     ;$01A69D	|
+	STA.W CurrentRoom_BoundaryTop     ;$01A69D	|
 	RTS                           ;$01A6A0	|
 
 CODE_FL_01A6A1:
@@ -5169,7 +5169,7 @@ CODE_01A6C3:
 	STA.W $336C                   ;$01A6C3	|
 	CLC                           ;$01A6C6	|
 	ADC.W #$000C                  ;$01A6C7	|
-	STA.W Room_Bound_Offset_Y                   ;$01A6CA	|
+	STA.W CurrentRoom_BoundaryTop                   ;$01A6CA	|
 	RTL                           ;$01A6CD	|
 	LDA.B $2C                     ;$01A6CE	|
 	CMP.W $3368                   ;$01A6D0	|
@@ -5180,7 +5180,7 @@ CODE_01A6D8:
 	STA.W $336E                   ;$01A6D8	|
 	CLC                           ;$01A6DB	|
 	ADC.W #$00BC                  ;$01A6DC	|
-	STA.W Room_Size_Y                   ;$01A6DF	|
+	STA.W CurrentRoom_BoundaryBottom                   ;$01A6DF	|
 	RTL                           ;$01A6E2	|
 	LDA.B $2A                     ;$01A6E3	|
 	BMI CODE_01A6EC               ;$01A6E5	|
@@ -5194,7 +5194,7 @@ CODE_01A6EF:
 	STA.W $3370                   ;$01A6EF	|
 	CLC                           ;$01A6F2	|
 	ADC.W #$000C                  ;$01A6F3	|
-	STA.W Room_Bound_Offset_X                   ;$01A6F6	|
+	STA.W CurrentRoom_BoundaryLeft                   ;$01A6F6	|
 	RTL                           ;$01A6F9	|
 	LDA.B $2A                     ;$01A6FA	|
 	CMP.W $336A                   ;$01A6FC	|
@@ -5205,7 +5205,7 @@ CODE_01A704:
 	STA.W $3372                   ;$01A704	|
 	CLC                           ;$01A707	|
 	ADC.W #$00F4                  ;$01A708	|
-	STA.W Room_Size_X                   ;$01A70B	|
+	STA.W CurrentRoom_BoundaryRight                   ;$01A70B	|
 	RTL                           ;$01A70E	|
 
 CODE_FL_01A70F:
@@ -5215,9 +5215,9 @@ CODE_FL_01A70F:
 	STA.W $3372                   ;$01A718	|
 	CLC                           ;$01A71B	|
 	ADC.W #$00F4                  ;$01A71C	|
-	STA.W Room_Size_X             ;$01A71F	|
+	STA.W CurrentRoom_BoundaryRight             ;$01A71F	|
 	LDA.W #$0014                  ;$01A722	|
-	STA.W Room_Bound_Offset_X     ;$01A725	|
+	STA.W CurrentRoom_BoundaryLeft     ;$01A725	|
 	RTL                           ;$01A728	|
 
 CODE_FL_01A729:
@@ -5227,9 +5227,9 @@ CODE_FL_01A729:
 	STA.W $336E                   ;$01A732	|
 	CLC                           ;$01A735	|
 	ADC.W #!StatusBar_Start+$08   ;$01A736	|
-	STA.W Room_Size_Y             ;$01A739	|
+	STA.W CurrentRoom_BoundaryBottom             ;$01A739	|
 	LDA.W #$0014                  ;$01A73C	|
-	STA.W Room_Bound_Offset_Y     ;$01A73F	|
+	STA.W CurrentRoom_BoundaryTop     ;$01A73F	|
 	RTL                           ;$01A742	|
 
 CODE_FN_01A743:
@@ -6848,10 +6848,10 @@ CODE_01B5AE:
     ADC.B $1A                     ;$01B5AF |
     STA.B $1A                     ;$01B5B1 |
     LDA.B $16                     ;$01B5B3 |
-    CMP.W Room_Size_X                   ;$01B5B5 |
+    CMP.W CurrentRoom_BoundaryRight                   ;$01B5B5 |
     BCS CODE_01B5C1               ;$01B5B8 |
     LDA.B $1A                     ;$01B5BA |
-    CMP.W Room_Size_Y                   ;$01B5BC |
+    CMP.W CurrentRoom_BoundaryBottom                   ;$01B5BC |
     BCC CODE_01B5CB               ;$01B5BF |
 
 CODE_01B5C1:
@@ -8041,7 +8041,7 @@ CODE_01BED0:
     JML.L DestroyUsedObject          ;$01BEFA |
     LDX.W Obj_XPosition,Y                 ;$01BEFE |
     LDA.W Obj_YPosition,Y                 ;$01BF01 |
-    CMP.W #Room_Size_Y                  ;$01BF04 |
+    CMP.W #CurrentRoom_BoundaryBottom                  ;$01BF04 |
     BCC CODE_01BF0E               ;$01BF07 |
     TYX                           ;$01BF09 |
     JML.L DestroyObject_L         ;$01BF0A |
@@ -8152,7 +8152,7 @@ CODE_01BFCD:
     JMP.W CODE_JP_01C01B          ;$01BFE5 |
     LDX.W Obj_XPosition,Y                 ;$01BFE8 |
     LDA.W Obj_YPosition,Y                 ;$01BFEB |
-    CMP.W #Room_Size_Y                  ;$01BFEE |
+    CMP.W #CurrentRoom_BoundaryBottom                  ;$01BFEE |
     BCC CODE_01BFF8               ;$01BFF1 |
     TYX                           ;$01BFF3 |
     JML.L DestroyObject_L         ;$01BFF4 |

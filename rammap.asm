@@ -1391,7 +1391,6 @@ Scratch4: skip 2
 Scratch5: skip 2
 Scratch6: skip 2
 Scratch7: skip 2
-Scratch8: skip 2
 
 ; === $003710 - $003714 ===
 ; Used to calculate something with Kirby's X and Y positions?
@@ -2037,7 +2036,16 @@ skip 2
 ; 744D 2b state above but for helper
 
 ; Unidentified
-skip $749D-$73A8
+skip $74C8-$73A8
+
+; === $0074C8 - $0074CA ===
+; 2 bytes each
+; Kirby/Helper's speed multiplier. Used when collecting Invincibility Candy.
+KirbySpeed_Mult: skip 2
+HelperSpeed_Mult: skip 2
+
+; Unidentified
+skip $749D-$74CC
 
 ; === $00749D ===
 ; 2 bytes
@@ -2098,7 +2106,15 @@ skip $7577-$756B
 Shooting_State: skip 2
 
 ; Unidentified
-skip $7735-$7579
+skip $75B1-$7579
+
+; === $0075B1 - $0075B3 ===
+; 2 bytes
+Kirby_Inv_Flash: skip 2
+Helper_Inv_Flash: skip 2
+
+; Unidentified
+skip $771D-$75B5
 
 ; 757B: obtained an ability? (this doesn't increment/decrement in every circumstance though?)
 ; when this is set to 1 while an ability hat or ability star is in play, the hat/star will disappear
@@ -2108,6 +2124,14 @@ skip $7735-$7579
 ; it also makes you go through enemies when you dash attack with yoyo?
 
 ; 75BB,X if set to D088, Kirby's sprite flashes in a similar way to shielding
+
+; === $00771D ===
+; 3 bytes
+; Persists across rooms. Marks when a cutscene has been completed.
+RoMK_Cutscenes_Done: skip 3
+
+; Unidentified
+skip $7735-$7720
 
 ; === $007735 ===
 ; 32 bytes
@@ -2169,6 +2193,54 @@ HUD_BossHP: skip 2
 ; Max HP for the Boss HP Meter. This is shared between all bosses, including minibosses.
 HUD_BossMaxHP: skip 2
 
+; Unidentified
+skip $7A2B-$7A1F
+
+; === $007A2B - $007A2D ===
+; Gourmet Race Timer
+Timer_Milliseconds: skip 1
+Timer_Seconds: skip 1
+Timer_Minutes: skip 1
+
+; Unidentified
+skip $7AE3-$7A2E
+
+; === $007AE3 ===
+; 2 bytes
+; Offset used to read each save file's table of data
+; 0x00 for File 1, 0x4F for File 2, 0x9E for File 3
+SaveFile_Offset: skip 2
+
+; === $007AE5 ===
+; 2 bytes
+; Each bit is used to mark the defeat of a boss from Spring Breeze or Great Cave
+; TODO: mark which bits correspond to each boss
+SB_GCO_Boss_Status: skip 2
+
+; Unidentified
+skip $7F00-$7AE7
+
+; The following is addressed for Save File 1
+; === $007F00 ===
+; 2 bytes
+; Save file index
+; 0x00 for File 1, 0x01 for File 2, 0x02 for File 3
+SaveFile_Index: skip 2
+
+skip 4
+
+; === $007F06 ===
+; 2 bytes
+; Subgame to be displayed on the file select screen
+SaveFile_Subgame: skip 2
+
+skip 2
+
+; === $007F0A ===
+; 2 bytes
+; The subgames that have been completed in the save file
+SaveFile_GamesFinished: skip 2
+
 ; 7a1f: 2b boss hp meter
 ; 7a23: 1 byte, MetaKnight cutscene portrait (only used in RoMK). Next byte is frame copy
 ; 7a28: 1b controls the HUD visibility and layering
@@ -2193,4 +2265,3 @@ HUD_BossMaxHP: skip 2
 ; 7B0F: 4b treasure count
 ; 7B25: 2b subgame menu cursor option
 ; 7B27: 2b romk chapter to load when pressing continue (but this address could be used on other subgames, worth checking)
-; 7B29: 2b subgame timer to start cutscene
