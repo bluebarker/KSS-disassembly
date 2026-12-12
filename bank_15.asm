@@ -351,7 +351,7 @@ AS_CA8337:
 
 AS_CA834B:
     db $C0                        ;$CA834B |
-    dl CreateChildObject                ;$CA834C |
+    dl Preset_CreateChildObject2                ;$CA834C |
     db $18,$40                    ;$CA834F |
     dw $0010,$0034,$00A2,$0000    ;$CA8351 |
     dw $0006                      ;$CA8359 |
@@ -361,7 +361,7 @@ AS_CA834B:
 
 AS_CA8362:
     db $C0                        ;$CA8362 |
-    dl CreateChildObject                ;$CA8363 |
+    dl Preset_CreateChildObject2                ;$CA8363 |
     db $18,$40                    ;$CA8366 |
     dw $0010,$0034,$00A2,$0000    ;$CA8368 |
     dw $0007                      ;$CA8370 |
@@ -371,7 +371,7 @@ AS_CA8362:
 
 AS_CA8379:
     db $C0                        ;$CA8379 |
-    dl CreateChildObject                ;$CA837A |
+    dl Preset_CreateChildObject2                ;$CA837A |
     db $18,$40                    ;$CA837D |
     dw $0010,$0034,$00A2,$0000    ;$CA837F |
     dw $0008                      ;$CA8387 |
@@ -381,7 +381,7 @@ AS_CA8379:
 
 AS_CA8390:
     db $C0                        ;$CA8390 |
-    dl CreateChildObject                ;$CA8391 |
+    dl Preset_CreateChildObject2                ;$CA8391 |
     db $18,$40                    ;$CA8394 |
     dw $0010,$0034,$00A2,$0000    ;$CA8396 |
     dw $0009                      ;$CA839E |

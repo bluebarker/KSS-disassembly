@@ -2023,7 +2023,7 @@ InitializeObjectScript:			;-----------| Initialize script for object. X = Object
 	AND #$8000					;$008F5A	|
 	STA.W Obj_Table62BC,X		;$008F5D	|
 	JSR RemoveTickCallback		;$008F60	|
-  .End:							;			| The address used for when tick callback is removed
+  .End:							;			| Also the address used for when tick callback is removed
 	RTL							;$008F63	|
 
 CODE_FL_008F64:					;-----------|
@@ -2054,7 +2054,7 @@ CODE_FL_008F7E:
 	JSL InitializeObjectScript	;$008F84	|
 	LDA.W Obj_Table62BC,X		;$008F88	|
 	BMI CODE_FL_008F91			;$008F8B	|
-	CPX.B ObjCurrent						;$008F8D	|
+	CPX.B ObjCurrent			;$008F8D	|
 	BNE CODE_FL_008F9A			;$008F8F	|
 CODE_FL_008F91:					;			|
 	TYA							;$008F91	|
@@ -2405,27 +2405,24 @@ MAYBE_UnlinkObject:
 	LDY.W Obj_Table61BC,X		;$0091F4	|
 	TXA							;$0091F7	|
 	CMP $602C,Y					;$0091F8	|
-	BNE CODE_FL_00920E			;$0091FB	|
+	BNE .CODE_FL_00920E			;$0091FB	|
 	TYA							;$0091FD	|
 	LDY.W Obj_Table60BC,X		;$0091FE	|
 	CMP.W Obj_Table61BC,Y		;$009201	|
-	BEQ CODE_FL_009209			;$009204	|
+	BEQ .CODE_FL_009209			;$009204	|
 	LDY #$FFFF					;$009206	|
-CODE_FL_009209:					;			|
+  .CODE_FL_009209:				;			|
 	TAX							;$009209	|
 	TYA							;$00920A	|
 	STA $602C,X					;$00920B	|
-CODE_FL_00920E:					;			|
+  .CODE_FL_00920E:				;			|
 	PLX							;$00920E	|
 	CPX $6018					;$00920F	|
-	BNE CODE_FL_00921A			;$009212	|
+	BNE .CODE_FL_00921A			;$009212	|
 	LDA.W Obj_NextInList,X		;$009214	|
 	STA $6018					;$009217	|
-CODE_FL_00921A:					;			|
+  .CODE_FL_00921A:				;			|
 	RTS							;$00921A	|
-
-
-
 
 
 CODE_FL_00921B:
@@ -2433,23 +2430,20 @@ CODE_FL_00921B:
 	DEC A						;$00921C	|
 	CMP.W Obj_Table61BC,X		;$00921D	|
 	CLC							;$009220	|
-	BEQ CODE_FL_009239			;$009221	|
+	BEQ .CODE_FL_009239			;$009221	|
 	PHA							;$009223	|
-	CPX.B ObjCurrent						;$009224	|
-	BNE CODE_FL_009231			;$009226	|
+	CPX.B ObjCurrent			;$009224	|
+	BNE .CODE_FL_009231			;$009226	|
 	LDA.W Obj_Category,X		;$009228	|
 	ORA #$4000					;$00922B	|
 	STA.W Obj_Category,X		;$00922E	|
-CODE_FL_009231:					;			|
+  .CODE_FL_009231:				;			|
 	JSR MAYBE_UnlinkObject		;$009231	|
 	PLY							;$009234	|
 	JSR CODE_FL_009180			;$009235	|
 	SEC							;$009238	|
-CODE_FL_009239:					;			|
+  .CODE_FL_009239:				;			|
 	RTL							;$009239	|
-
-
-
 
 
 AS_ReadByte:
@@ -2496,7 +2490,7 @@ RemoveTickCallback:
 MoveCurrentScriptToSCPU:
 	PHA							;$00926C	|
 	PHX							;$00926D	|
-	LDX.B ObjCurrent						;$00926E	|
+	LDX.B ObjCurrent			;$00926E	|
 	LDA #$2000					;$009270	|
 	TSB.B AS_PC+2				;$009273	|
 	ORA.W Obj_ScriptBank,X		;$009275	|
@@ -3567,17 +3561,17 @@ AS_DecPose:						;-----------| ActionScript instruction 7x
 AS_AsmCall:						;-----------| ActionScript instruction Cx
 	INC.B AS_PC					;$009963	|
 	LDA.B [AS_PC]				;$009965	|
-	STA CurrentScriptPointer					;$009967	|
+	STA CurrentScriptPointer	;$009967	|
 	INC.B AS_PC					;$00996A	|
 	INC.B AS_PC					;$00996C	|
 	LDA.B [AS_PC]				;$00996E	|
-	STA CurrentScriptPointer+2					;$009970	|
+	STA CurrentScriptPointer+2	;$009970	|
 CODE_FL_009973:					;			|
 	TYX							;$009973	|
-	LDA.W Obj_ScriptWorkRegister,Y					;$009974	|
+	LDA.W Obj_ScriptWorkRegister,Y ;$009974	|
 	JSL JumpToScript			;$009977	|
-	LDY.B ObjCurrent						;$00997B	|
-	STA.W Obj_ScriptWorkRegister,Y					;$00997D	|
+	LDY.B ObjCurrent			;$00997B	|
+	STA.W Obj_ScriptWorkRegister,Y ;$00997D	|
 	INC.B AS_PC					;$009980	|
 	RTS							;$009982	|
 
@@ -3589,10 +3583,10 @@ AS_PresetCall:					;-----------| ActionScript instruction Dx
 	ASL A						;$00998C	|
 	ADC $28						;$00998D	|
 	TAX							;$00998F	|
-	LDA.l DATA_00B84D,X			;$009990	|
-	STA CurrentScriptPointer					;$009994	|
-	LDA.l DATA_00B84D+2,X		;$009997	|
-	STA CurrentScriptPointer+2					;$00999B	|
+	LDA.L AS_Presets,X			;$009990	|
+	STA CurrentScriptPointer	;$009994	|
+	LDA.L AS_Presets+2,X		;$009997	|
+	STA CurrentScriptPointer+2	;$00999B	|
 	BRA CODE_FL_009973			;$00999E	|
 
 AS_SetZLayer:					;-----------| ActionScript instruction 33
@@ -3837,7 +3831,7 @@ CODE_FL_009B20:
 	RTL							;$009B24	|
 
 
-CODE_FL_009B25:					;-----------|
+Preset_CreateChildObject1:					;-----------|
 	STZ ObjSlotMinimum			;$009B25	|
 	LDA #$0030					;$009B28	|
 	STA ObjSlotMaximum			;$009B2B	|
@@ -3868,14 +3862,14 @@ CODE_FL_009B34:					;			|
 	AND #$7FFF					;$009B5F	|
 	JMP CreateNewObject			;$009B62	|
 
-CreateChildObject:				;-----------|
+Preset_CreateChildObject2:				;-----------|
 	JSR AS_ReadByte				;$009B65	|
 	STA ObjSlotMinimum			;$009B68	|
 	JSR AS_ReadByte				;$009B6B	|
 	STA ObjSlotMaximum			;$009B6E	|
 	BRA CODE_FL_009B2E			;$009B71	|
 
-CODE_FL_009B73:					;-----------|
+Preset_CreateChildObject3:					;-----------|
 	JSR AS_ReadByte				;$009B73	|
 	STA ObjSlotMinimum			;$009B76	|
 	INC A						;$009B79	|
@@ -3934,17 +3928,17 @@ CODE_FL_009BD6:					;-----------|
 	TAX							;$009BE4	|
 	JMP DestroyObject_L			;$009BE5	|
 
-CODE_FL_009BE8:					;-----------|
+Preset_DestroyObject:			;-----------|
 	JSR AS_ReadByte				;$009BE8	|
 	TAX							;$009BEB	|
 	JMP DestroyObject_L			;$009BEC	|
 
 CODE_FL_009BEF:					;-----------|
-	LDX ObjLinkedListStart					;$009BEF	|
+	LDX ObjLinkedListStart		;$009BEF	|
 CODE_FL_009BF2:					;			|
 	LDA.W Obj_NextInList,X		;$009BF2	|
 	PHA							;$009BF5	|
-	CPX.B ObjCurrent						;$009BF6	|
+	CPX.B ObjCurrent			;$009BF6	|
 	BEQ CODE_FL_009BFD			;$009BF8	|
 	JSR DestroyObject			;$009BFA	|
 CODE_FL_009BFD:					;			|
@@ -3994,11 +3988,11 @@ CODE_FL_009C38:					;			|
 
 CODE_FL_009C3C:					;-----------|
 	STA $00						;$009C3C	|
-	LDX ObjLinkedListStart					;$009C3E	|
+	LDX ObjLinkedListStart		;$009C3E	|
 CODE_FL_009C41:					;			|
 	LDY.W Obj_NextInList,X		;$009C41	|
 	PHY							;$009C44	|
-	CPX.B ObjCurrent						;$009C45	|
+	CPX.B ObjCurrent			;$009C45	|
 	BEQ CODE_FL_009C56			;$009C47	|
 	LDA.W Obj_Category,X		;$009C49	|
 	AND #$3FFF					;$009C4C	|
@@ -4008,10 +4002,10 @@ CODE_FL_009C41:					;			|
 CODE_FL_009C56:					;			|
 	PLX							;$009C56	|
 	BPL CODE_FL_009C41			;$009C57	|
-	LDY.B ObjCurrent						;$009C59	|
+	LDY.B ObjCurrent			;$009C59	|
 	RTL							;$009C5B	|
 
-CODE_FL_009C5C:					;-----------|
+Preset_009C5C:					;-----------|
 	JSR AS_ReadByte				;$009C5C	|
 	TAX							;$009C5F	|
 	JSR AS_ReadWord				;$009C60	|
@@ -4021,7 +4015,7 @@ CODE_FL_009C5C:					;-----------|
 	PLA							;$009C68	|
 	JMP CODE_FL_008F64			;$009C69	|
 
-CODE_FL_009C6C:					;-----------|
+Preset_LoadVRAMData:					;-----------|
 	JSR AS_ReadWord				;$009C6C	|
 	TAY							;$009C6F	|
 	JSR AS_ReadByte				;$009C70	|
@@ -4042,16 +4036,16 @@ CODE_FL_009C78:					;-----------|
 	STA.B Screen_TilePosX	;$009C8F	|
 	JMP WriteToDMABuffer		;$009C91	|
 
-CODE_FL_009C94:					;-----------|
+Preset_SetBGMode:					;-----------|
 	JSR AS_ReadByte				;$009C94	|
 	JMP UpdateSNESMode			;$009C97	|
 
-CODE_FL_009C9A:					;-----------|
+Preset_ConfigLayer:					;-----------|
 	JSR AS_ReadByte				;$009C9A	|
 	ASL A						;$009C9D	|
 	TAX							;$009C9E	|
 	LDA.w DATA_009CB5,X			;$009C9F	|
-	STA CurrentScriptPointer					;$009CA2	|
+	STA CurrentScriptPointer	;$009CA2	|
 	JSR AS_ReadByte				;$009CA5	|
 	PHA							;$009CA8	|
 	JSR AS_ReadWord				;$009CA9	|
@@ -4059,7 +4053,7 @@ CODE_FL_009C9A:					;-----------|
 	JSR AS_ReadWord				;$009CAD	|
 	TAY							;$009CB0	|
 	PLA							;$009CB1	|
-	JMP (CurrentScriptPointer)					;$009CB2	|
+	JMP (CurrentScriptPointer)	;$009CB2	|
 
 DATA_009CB5:
 	dw ConfigureLayer1
@@ -4067,7 +4061,7 @@ DATA_009CB5:
 	dw ConfigureLayer3
 
 
-CODE_FL_009CBB:					;-----------|
+Preset_SetSpriteParams:					;-----------|
 	JSR AS_ReadByte				;$009CBB	|
 	TAY							;$009CBE	|
 	JSR AS_ReadWord				;$009CBF	|
@@ -4077,28 +4071,28 @@ CODE_FL_009CBB:					;-----------|
 	JSR AS_ReadByte				;$009CC8	|
 	JMP UpdateVramSpritePageSize;$009CCB	|
 
-CODE_FL_009CCE:					;-----------|
+Preset_SetMainScreenLayers:					;-----------|
 	JSR AS_ReadByte				;$009CCE	|
 	SEP #$20					;$009CD1	|
-	STA $3072					;$009CD3	|
+	STA.W MainScreenDesignation	;$009CD3	|
 	REP #$20					;$009CD6	|
 	RTL							;$009CD8	|
 
 CODE_FL_009CD9:					;-----------|
 	JSR AS_ReadByte				;$009CD9	|
 	SEP #$20					;$009CDC	|
-	TSB $3072					;$009CDE	|
+	TSB.W MainScreenDesignation	;$009CDE	|
 	REP #$20					;$009CE1	|
 	RTL							;$009CE3	|
 
 CODE_FL_009CE4:					;-----------|
 	JSR AS_ReadByte				;$009CE4	|
 	SEP #$20					;$009CE7	|
-	TRB $3072					;$009CE9	|
+	TRB.W MainScreenDesignation	;$009CE9	|
 	REP #$20					;$009CEC	|
 	RTL							;$009CEE	|
 
-CODE_FL_009CEF:					;-----------|
+Preset_SetSubScreenLayers:					;-----------|
 	JSR AS_ReadByte				;$009CEF	|
 	SEP #$20					;$009CF2	|
 	STA $3073					;$009CF4	|
@@ -4234,7 +4228,7 @@ CODE_FL_009DDB:					;			|
 	RTL							;$009DDD	|
 
 
-CODE_FL_009DDE:					;-----------|
+Preset_EnableHDMA:					;-----------|
 	JSR AS_ReadByte				;$009DDE	|
 	PHA							;$009DE1	|
 	ASL A						;$009DE2	|
@@ -4302,22 +4296,22 @@ CODE_FL_009E1A:					;-----------|
 	JMP CODE_FL_009DF6			;$009E5B	|
 
 
-CODE_FL_009E5E:					;-----------|
+Preset_DisableHDMA:					;-----------|
 	JSR AS_ReadByte				;$009E5E	|
 	TAX							;$009E61	|
-DisableHdmaChannel:				;			|
+Preset_DisableHDMAChannel:				;			|
 	LDA.w All_Bits8,X			;$009E62	|
 	AND #$00FF					;$009E65	|
 	TRB HDMA_Enable				;$009E68	|
 	RTL							;$009E6B	|
 
-CODE_FL_009E6C:					;-----------|
+Preset_SetHDMAMask:					;-----------|
 	JSR AS_ReadByte				;$009E6C	|
 	AND #$00FF					;$009E6F	|
 	TSB HDMA_Mask				;$009E72	|
 	RTL							;$009E75	|
 
-CODE_FL_009E76:					;-----------|
+Preset_ClearHDMAMask:					;-----------|
 	JSR AS_ReadByte				;$009E76	|
 	AND #$00FF					;$009E79	|
 	TRB HDMA_Mask				;$009E7C	|
@@ -4355,7 +4349,7 @@ CODE_FL_009EA9:					;-----------|
 	REP #$20					;$009EB1	|
 	RTL							;$009EB3	|
 
-CODE_FL_009EB4:					;-----------|
+Preset_009EB4:					;-----------|
 	SEP #$20					;$009EB4	|
 	LDY #$0001					;$009EB6	|
 	LDA.B [AS_PC],Y					;$009EB9	|
@@ -4377,7 +4371,7 @@ CODE_FL_009EB4:					;-----------|
 	RTL							;$009ED8	|
 
 
-CODE_FL_009ED9:					;-----------|
+Preset_009ED9:					;-----------|
 	SEP #$20					;$009ED9	|
 	LDY #$0001					;$009EDB	|
 	CLC							;$009EDE	|
@@ -4484,7 +4478,7 @@ CODE_FL_009F6F:					;-----------|
 	STA.B AS_PC						;$009F82	|
 	RTL							;$009F84	|
 
-CODE_FL_009F85:					;-----------|
+Preset_SetMainScreenMask:					;-----------|
 	JSR AS_ReadByte			;$009F85	|
 	SEP #$20					;$009F88	|
 	STA $3074					;$009F8A	|
@@ -4505,7 +4499,7 @@ CODE_FL_009F9B:					;-----------|
 	REP #$20					;$009FA3	|
 	RTL							;$009FA5	|
 
-CODE_FL_009FA6:					;-----------|
+Preset_SetSubScreenMask:					;-----------|
 	JSR AS_ReadByte			;$009FA6	|
 	SEP #$20					;$009FA9	|
 	STA $3075					;$009FAB	|
@@ -4550,7 +4544,7 @@ CODE_FL_009FE9:					;			|
 	RTL							;$009FE9	|
 
 
-CODE_FL_009FEA:					;-----------|
+Preset_009FEA:					;-----------|
 	JSR AS_ReadWord			;$009FEA	|
 	STA $14						;$009FED	|
 	JSR AS_ReadByte			;$009FEF	|
@@ -4968,7 +4962,7 @@ CODE_FL_00A28F:					;-----------|
 	PLB							;$00A2AA	|
 	RTL							;$00A2AB	|
 
-CODE_FL_00A2AC:					;-----------|
+Preset_HaltUntilMatching:					;-----------|
 	JSR AS_ReadWord				;$00A2AC	|
 	STA $28						;$00A2AF	|
 	JSR AS_ReadWord				;$00A2B1	|
@@ -4984,7 +4978,7 @@ CODE_FL_00A2AC:					;-----------|
 CODE_FL_00A2C8:					;			|
 	RTL							;$00A2C8	|
 
-CODE_FL_00A2C9:					;-----------|
+Preset_00A2C9:					;-----------|
 	JSR AS_ReadWord				;$00A2C9	|
 	STA $28						;$00A2CC	|
 	JSR AS_ReadWord				;$00A2CE	|
@@ -5345,22 +5339,22 @@ CODE_FL_00A524:					;-----------|
 
 CODE_FL_00A555:					;-----------|
 	JSR AS_ReadByte				;$00A555	|
-	STA ObjSlotMinimum					;$00A558	|
+	STA ObjSlotMinimum			;$00A558	|
 	JSR AS_ReadByte				;$00A55B	|
-	STA ObjSlotMaximum					;$00A55E	|
+	STA ObjSlotMaximum			;$00A55E	|
 	JML CODE_FL_009B2E			;$00A561	|
 
 
 CODE_FL_00A565:					;-----------|
 	BIT $0000					;$00A565	|
 	BMI CODE_FL_00A57C			;$00A568	|
-	STA.B Stash_A						;$00A56A	|
-	STX.B Stash_X						;$00A56C	|
+	STA.B Stash_A				;$00A56A	|
+	STX.B Stash_X				;$00A56C	|
 	%LoadLongToAX(CODE_FL_00A578)
 	JML SNES_ExecuteSA1			;$00A574	|
 CODE_FL_00A578:					;			|
-	LDA.B Stash_A						;$00A578	|
-	LDX.B Stash_X						;$00A57A	|
+	LDA.B Stash_A				;$00A578	|
+	LDX.B Stash_X				;$00A57A	|
 CODE_FL_00A57C:					;			|
 	STZ $2250					;$00A57C	|
 	STA HW_MA					;$00A57F	|
@@ -8053,31 +8047,57 @@ CODE_FL_00B835:					;-----------|
 	STA $3031					;$00B849	|
 	RTS							;$00B84C	|
 
-DATA_00B84D:
-	dl ReadPlayMusic
-	dl ReadPlaySFX
-	dl CODE_FL_009C6C
-	dl CODE_FL_009C94
-	dl CODE_FL_009C9A
-	dl CODE_FL_009CBB
-	dl CODE_FL_009CCE
-	dl CODE_FL_009CEF
-	dl CODE_FL_009F85
-	dl CODE_FL_009FA6
-	dl CODE_FL_009FEA
-	dl CODE_FL_009B25
-	dl CreateChildObject
-	dl CODE_FL_009B73
-	dl CODE_FL_009BE8
-	dl CODE_FL_009C5C
-	dl CODE_FL_009DDE
-	dl CODE_FL_009E5E
-	dl CODE_FL_009E6C
-	dl CODE_FL_009E76
-	dl CODE_FL_009EB4
-	dl CODE_FL_009ED9
-	dl CODE_FL_00A2AC
-	dl CODE_FL_00A2C9
+AS_Presets:						; Pointer table for all of the subroutines that can be called by PresetCall.
+	dl Preset_PlayMusic				; 00 - Load song `arg`
+	dl Preset_PlaySFX				; 01 - Load sound effect `arg`
+	dl Preset_LoadVRAMData			; 02 - Load VRAM data from list of (transfermode, size, src, dst)
+	dl Preset_SetBGMode				; 03 - Set background mode
+	dl Preset_ConfigLayer			; 04 - Configure layer `arg1` (tilemap size=`arg2`, tilemap VRAM address=`arg3`, tileset VRAM address=`arg4`)
+	dl Preset_SetSpriteParams		; 05 - Set sprite sizes and VRAM address
+	dl Preset_SetMainScreenLayers	; 06 - Set main screen layers to `arg` (hardware register TM)
+	dl Preset_SetSubScreenLayers	; 07 - Set sub screen layers to `arg` (hardware register TS)
+	dl Preset_SetMainScreenMask		; 08 - Set main screen window masking layers to `arg` (hardware register TMW)
+	dl Preset_SetSubScreenMask		; 09 - Set sub screen window masking layers to `arg` (hardware register TSW)
+	dl Preset_009FEA				; 0A - Copy `arg3` bytes from `arg1` into [$0500+(`arg2` * 2)]
+	dl Preset_CreateChildObject1	; 0B - Create child object in any slot between 0 and 24 with script `arg1`, offset by (`arg2`, `arg3`), with VAR0=`arg4`, VAR1=(`arg5` + this.VAR1), VAR2=this.slot, VAR3=0, VAR4=0
+	dl Preset_CreateChildObject2	; 0C - Create child object in any slot between `arg1` and `arg2`, with script `arg3`, offset by (`arg4`, `arg5`), with VAR0=`arg6`, VAR1=(`arg7` + this.VAR1), VAR2=this.slot, VAR3=0, VAR4=0
+	dl Preset_CreateChildObject3	; 0D - Create child object in slot `arg1` with script `arg2`, offset by (`arg3`, `arg4`), with VAR0=`arg5`, VAR1=(`arg6` + this.VAR1), VAR2=this.slot, VAR3=0, VAR4=0
+	dl Preset_DestroyObject			; 0E - Destroy object in slot `arg`
+	dl Preset_009C5C				; 0F - Unknown ASM $009C5C
+	dl Preset_EnableHDMA			; 10 - Enable HDMA channel `arg1` with transfer mode `arg2` to hardware register `arg3`, with source `arg4`
+	dl Preset_DisableHDMA			; 11 - Disable HDMA channel `arg`
+	dl Preset_SetHDMAMask			; 12 - Set flags in $3093
+	dl Preset_ClearHDMAMask			; 13 - Clear flags in $3093
+	dl Preset_009EB4				; 14 - Set RGB fixed color for color math
+	dl Preset_009ED9				; 15 - Add RGB fixed color for color math
+	dl Preset_HaltUntilMatching		; 16 - Block script execution until value at address `arg1` is equal to `arg2`
+	dl Preset_00A2C9				; 17 - REG = `arg2` - [`arg1`]
+
+	; Constants for use with the PresetCall ActionScript macro
+	!Preset_PlayMusic 				= $00
+	!Preset_PlaySFX 				= $01
+	!Preset_LoadVRAMData 			= $02
+	!Preset_SetBGMode 				= $03
+	!Preset_ConfigLayer 			= $04
+	!Preset_SetSpriteParams 		= $05
+	!Preset_SetMainScreenLayers 	= $06
+	!Preset_SetSubScreenLayers 		= $07
+	!Preset_SetMainScreenMask 		= $08
+	!Preset_SetSubScreenMask 		= $09
+	!Preset_009FEA 					= $0A
+	!Preset_CreateChildObject1 		= $0B
+	!Preset_CreateChildObject2 		= $0C
+	!Preset_CreateChildObject3 		= $0D
+	!Preset_DestroyObject 			= $0E
+	!Preset_009C5C 					= $0F
+	!Preset_EnableHDMA 				= $10
+	!Preset_DisableHDMA 			= $11
+	!Preset_SetHDMAMask 			= $12
+	!Preset_ClearHDMAMask 			= $13
+	!Preset_009EB4 					= $14
+	!Preset_009ED9 					= $15
+	!Preset_HaltUntilMatching 		= $16
+	!Preset_00A2C9 					= $17
 
 AS_Script_Pointers:				; Pointer table for all AS scripts in the game, though most are just ASM. 4th byte is a flag that is the same usage as RAM address Obj_ScriptBank.
 	; It could be nice to develop a macro or other process to auto-populate this list when building ActionScripts instead of it being static in the code. Something to consider.
@@ -8324,16 +8344,16 @@ CODE_FL_00BC29:					;-----------| SA-1: continue point after SNES finishes loadi
 	JSL CODE_FL_00CE43			;$00BC43	|
 	%LoadLongToAX(CheckStartErrs)
 	JSL SA1_ExecuteSNES			;$00BC4D	|/
-	LDA.W #!GameState_TitleScreen			;$00BC51	|
+	LDA.W #!GameState_TitleScreen ;$00BC51	|
 	STA CurrentGameState		;$00BC54	|
-	STZ ReloadMapOnUnpause					;$00BC57	|
-	INC ReloadMapOnUnpause					;$00BC5A	|
-	STZ $7398					;$00BC5D	|
+	STZ ReloadMapOnUnpause		;$00BC57	|
+	INC ReloadMapOnUnpause		;$00BC5A	|
+	STZ.W TitleDemo_GameState	;$00BC5D	|
 CODE_FL_00BC60:					;-----------| Routine to handle switching game modes. Cutscenes/previews enter at the point below.
 	JSL CODE_FL_00D87F			;$00BC60	|
 	BRA CODE_FL_00BC69			;$00BC64	|
 CODE_FL_00BC66:					;-----------| Entry point for opening cutscenes/subgame previews.
-	INC $7398					;$00BC66	|
+	INC.W TitleDemo_GameState	;$00BC66	|
 CODE_FL_00BC69:					;			|
 	STZ $33C6					;$00BC69	|
 	INC $33C6					;$00BC6C	|
@@ -8354,7 +8374,7 @@ CODE_FL_00BC69:					;			|
 	JMP CODE_FL_00BCCE			;$00BC95	|
 
 CODE_FL_00BC98:					;-----------| Used to JSL to the selected game mode from the below table.
-	JMP [CurrentScriptPointer]					;$00BC98	|
+	JMP [CurrentScriptPointer]	;$00BC98	|
 
 GameState_LUT:					;$00BC9B	| Pointers to various game modes for the SA-1 chip.
 	dl CODE_FL_00BDE3				; 00 - Main opening cutscene/title
@@ -8377,20 +8397,20 @@ GameState_LUT:					;$00BC9B	| Pointers to various game modes for the SA-1 chip.
 
 CODE_FL_00BCCE:					;-----------| 
 	JSL UpdateVramSprSize		;$00BCCE	|
-	LDA $7398					;$00BCD2	|
+	LDA.W TitleDemo_GameState	;$00BCD2	|
 	BNE CODE_FL_00BCDA			;$00BCD5	|
 	JMP CODE_FL_00BC60			;$00BCD7	|
 CODE_FL_00BCDA:					;			|
-	DEC $7398					;$00BCDA	|
+	DEC.W TitleDemo_GameState	;$00BCDA	|
 	RTL							;$00BCDD	|
 
 
 CODE_FL_00BCDE:					;-----------| 
 	JSL UpdtLyrsCtrl			;$00BCDE	|
-	JSL $05971F					;$00BCE2	|
+	JSL CODE_FL_05971F			;$00BCE2	|
 	JSR CheckSoftReset			;$00BCE6	|
-	JSL $03ECEB					;$00BCE9	|
-	JSL $048184					;$00BCED	|
+	JSL CODE_FL_03ECEB			;$00BCE9	|
+	JSL CODE_FL_048184			;$00BCED	|
 	JSR CODE_FL_00BD60			;$00BCF1	|
 	JSL ProcessObjects			;$00BCF4	|
 	%LoadLongToAX(VWF_TextLoopEntry)
@@ -8454,7 +8474,7 @@ CODE_FL_00BD7B:					;			|
 	RTL							;$00BD81	|
 
 AS_Script_0000:
-	%AS_MOV_reg_var(0)
+	%AS_MOV_reg_var(!Obj_ID)
 	%AS_MultiJMP(AS_MainIntroCutscene,
 		AS_MainTitleScreen,
 		AS_MinigameTitleDemo,
@@ -8474,7 +8494,7 @@ AS_MainIntroCutscene:
 AS_MainTitleScreen:
 	%AS_JML(AS_InitTitleScreen)
 AS_Tutorial:
-	%AS_MOV_var_imm16($00, $0000)
+	%AS_MOV_var_imm16(!Obj_ID, $0000)
 	%AS_JML($D1A39A)
 AS_Corkboard:
 	%AS_JML($CAAC12)
@@ -8483,7 +8503,7 @@ AS_SubgameTitle:
 	dl CODE_87D5CD
 AS_GameOver:
 	%AS_MOV_reg_abs(Current_Continues)
-	%AS_MOV_var_reg(0)
+	%AS_MOV_var_reg(!Obj_ID)
 	%AS_JML($CAD6DF)
 AS_MinigameTitleDemo:
 	%AS_JML($CB94BC)
@@ -10123,7 +10143,7 @@ CheckStartErrs:					;-----------| Routine to check for controller/system errors 
 	JSL CODE_FL_01DE76			;$00CD3F	|
 	SEP #$20					;$00CD43	|
 	LDA #$06					;$00CD45	|\ Main screen: layers 2/3
-	STA $3072					;$00CD47	|/
+	STA.W MainScreenDesignation	;$00CD47	|/
 	LDA #$00					;$00CD4A	|\ 
 	STA $3076					;$00CD4C	||
 	LDA #$82					;$00CD4F	||
@@ -10441,7 +10461,7 @@ CODE_FL_00CFF6:					;-----------|
 	PLY							;$00CFFE	|
 	RTL							;$00CFFF	|
 
-ReadPlayMusic:					;-----------| Read byte to load music from
+Preset_PlayMusic:					;-----------| Read byte to load music from
 	JSR AS_ReadByte				;$00D000	|
 PlayMusic:						;-----------| Routine to load music
 	SEP #$20					;$00D003	|
@@ -10595,7 +10615,7 @@ LoadToSPC:						;-----------|
 
 
 
-ReadPlaySFX:
+Preset_PlaySFX:
 	JSR AS_ReadByte				;$00D12A	|
 PlaySFX:						;-----------|
 	SEP #$30					;$00D12D	|
@@ -11839,7 +11859,7 @@ CODE_FL_00DB8B:
 
 CODE_FL_00DB92:
 	LDX #$0007					;$00DB92	|
-	JSL DisableHdmaChannel		;$00DB95	|
+	JSL Preset_DisableHDMAChannel		;$00DB95	|
 	SEP #$20					;$00DB99	|
 	LDA #$DF					;$00DB9B	|
 	AND $306B					;$00DB9D	|
@@ -12199,10 +12219,8 @@ Reset_SA1_Debug:				;-----------| Alternative SA-1 reset vector, used for the de
 	JMP [Execute_on_SNES]		;$00DE68	|/
 
 
-
-
-
-CODE_FL_00DE6B:					;-----------| Subroutine to do... Something. Has a whole LOT of alternative entry points.
+; Jumped to from CurrentScriptPointer at $009258
+CODE_FL_00DE6B:					;-----------|
 	LDX.B ObjCurrent						;$00DE6B	|
 	INC.W Obj_Pose,X			;$00DE6D	|
 	JMP CODE_FL_00E181			;$00DE70	|
@@ -12562,7 +12580,7 @@ CODE_FL_00E163:					;-----------|
 	LDA #$0040					;$00E163	|
 	JMP CODE_FL_00E17F			;$00E166	|
 CODE_FL_00E169:					;-----------|
-	LDX.B ObjCurrent						;$00E169	|
+	LDX.B ObjCurrent			;$00E169	|
 	TAY							;$00E16B	|
 	AND #$00FF					;$00E16C	|
 	CMP #$00FF					;$00E16F	|
@@ -12574,7 +12592,7 @@ CODE_FL_00E177:					;			|
 	AND #$FF00					;$00E17B	|
 	XBA							;$00E17E	|
 CODE_FL_00E17F:					;			|
-	LDX.B ObjCurrent						;$00E17F	|
+	LDX.B ObjCurrent			;$00E17F	|
 CODE_FL_00E181:					;			|
 	DEC A						;$00E181	|
 	STA.W Obj_ScriptTimer,X		;$00E182	|
@@ -13259,7 +13277,7 @@ CODE_FL_00E5C3:					;			|
 	EOR #$FFFF					;$00E5C8	|
 	INC A						;$00E5CB	|
 CODE_FL_00E5CC:					;			|
-	LDY.B ObjCurrent						;$00E5CC	|
+	LDY.B ObjCurrent			;$00E5CC	|
 CODE_FL_00E5CE:
 	STA Obj_XAcceleration,Y		;$00E5CE	|
 	TXA							;$00E5D1	|
@@ -13281,21 +13299,21 @@ CODE_FL_00E5E1:					;			|
 	EOR #$FFFF					;$00E5E6	|
 	INC A						;$00E5E9	|
 CODE_FL_00E5EA:					;			|
-	LDY.B ObjCurrent						;$00E5EA	|
+	LDY.B ObjCurrent			;$00E5EA	|
 CODE_FL_00E5EC:
-	STA Obj_XAcceleration,Y					;$00E5EC	|
+	STA Obj_XAcceleration,Y		;$00E5EC	|
 	TXA							;$00E5EF	|
 	JMP CODE_FL_00E17F			;$00E5F0	|
 
 CODE_FL_00E5F3:
-	STA Obj_YAcceleration,Y					;$00E5F3	|
+	STA Obj_YAcceleration,Y		;$00E5F3	|
 	TXA							;$00E5F6	|
 	JMP CODE_FL_00E17F			;$00E5F7	|
 
 CODE_FL_00E5FA:
 	PHA							;$00E5FA	|
 	PHX							;$00E5FB	|
-	LDX.B ObjCurrent						;$00E5FC	|
+	LDX.B ObjCurrent			;$00E5FC	|
 	TYA							;$00E5FE	|
 	ORA.W Obj_VAR1,X			;$00E5FF	|
 	TAY							;$00E602	|
@@ -13316,38 +13334,38 @@ CODE_FL_00E60E:					;			|
 	INC A						;$00E616	|
 CODE_FL_00E617:					;			|
 	PHY							;$00E617	|
-	LDY.B ObjCurrent						;$00E618	|
-	STA Obj_XAcceleration,Y					;$00E61A	|
+	LDY.B ObjCurrent			;$00E618	|
+	STA Obj_XAcceleration,Y		;$00E61A	|
 	TXA							;$00E61D	|
-	STA Obj_YAcceleration,Y					;$00E61E	|
+	STA Obj_YAcceleration,Y		;$00E61E	|
 	PLA							;$00E621	|
 	AND #$00FF					;$00E622	|
 	JMP CODE_FL_00E17F			;$00E625	|
 
 CODE_FL_00E628:
 	PHY							;$00E628	|
-	LDY.B ObjCurrent						;$00E629	|
+	LDY.B ObjCurrent			;$00E629	|
 	JSL CODE_FL_00E640			;$00E62B	|
 	PLA							;$00E62F	|
 	JML CODE_FL_00E17F			;$00E630	|
 
 CODE_FL_00E634:
 	PHY							;$00E634	|
-	LDY.B ObjCurrent						;$00E635	|
+	LDY.B ObjCurrent			;$00E635	|
 	JSL CODE_FL_00E648			;$00E637	|
 	PLA							;$00E63B	|
 	JML CODE_FL_00E17F			;$00E63C	|
 
 CODE_FL_00E640:
-	STA Obj_XSpeed,Y					;$00E640	|
+	STA Obj_XSpeed,Y			;$00E640	|
 	TXA							;$00E643	|
-	STA Obj_XAcceleration,Y					;$00E644	|
+	STA Obj_XAcceleration,Y		;$00E644	|
 	RTL							;$00E647	|
 
 CODE_FL_00E648:
-	STA Obj_YSpeed,Y					;$00E648	|
+	STA Obj_YSpeed,Y			;$00E648	|
 	TXA							;$00E64B	|
-	STA Obj_YAcceleration,Y					;$00E64C	|
+	STA Obj_YAcceleration,Y		;$00E64C	|
 	RTL							;$00E64F	|
 
 CODE_FL_00E650:
@@ -13362,47 +13380,47 @@ CODE_FL_00E658:
 CODE_FL_00E65B:					;			|
 	CPY #$4000					;$00E65B	|
 	BEQ CODE_FL_00E672			;$00E65E	|
-	LDY.B ObjCurrent						;$00E660	|
+	LDY.B ObjCurrent			;$00E660	|
 	EOR #$FFFF					;$00E662	|
 	INC A						;$00E665	|
-	STA Obj_XSpeed,Y					;$00E666	|
+	STA Obj_XSpeed,Y			;$00E666	|
 	TXA							;$00E669	|
 	EOR #$FFFF					;$00E66A	|
 	INC A						;$00E66D	|
-	STA Obj_XAcceleration,Y					;$00E66E	|
+	STA Obj_XAcceleration,Y		;$00E66E	|
 	RTL							;$00E671	|
 
 CODE_FL_00E672:
-	LDY.B ObjCurrent						;$00E672	|
-	STA Obj_XSpeed,Y					;$00E674	|
+	LDY.B ObjCurrent			;$00E672	|
+	STA Obj_XSpeed,Y			;$00E674	|
 	TXA							;$00E677	|
-	STA Obj_XAcceleration,Y					;$00E678	|
+	STA Obj_XAcceleration,Y		;$00E678	|
 	RTL							;$00E67B	|
 
 CODE_FL_00E67C:
-	LDA Obj_XSpeed,Y					;$00E67C	|
+	LDA Obj_XSpeed,Y			;$00E67C	|
 	EOR #$FFFF					;$00E67F	|
 	INC A						;$00E682	|
-	STA Obj_XSpeed,Y					;$00E683	|
+	STA Obj_XSpeed,Y			;$00E683	|
 	RTL							;$00E686	|
 
 CODE_FL_00E687:
-	LDA Obj_YSpeed,Y					;$00E687	|
+	LDA Obj_YSpeed,Y			;$00E687	|
 	EOR #$FFFF					;$00E68A	|
 	INC A						;$00E68D	|
-	STA Obj_YSpeed,Y					;$00E68E	|
+	STA Obj_YSpeed,Y			;$00E68E	|
 	RTL							;$00E691	|
 
 CODE_FL_00E692:
 	CLC							;$00E692	|
-	ADC.W Screen_TilePosX	;$00E693	|
-	STA.W Screen_TilePosX	;$00E696	|
+	ADC.W Screen_TilePosX		;$00E693	|
+	STA.W Screen_TilePosX		;$00E696	|
 	RTL							;$00E699	|
 
 CODE_FL_00E69A:
 	CLC							;$00E69A	|
-	ADC.W Screen_TilePosY	;$00E69B	|
-	STA.W Screen_TilePosY	;$00E69E	|
+	ADC.W Screen_TilePosY		;$00E69B	|
+	STA.W Screen_TilePosY		;$00E69E	|
 	RTL							;$00E6A1	|
 
 CODE_FL_00E6A2:
@@ -13417,7 +13435,7 @@ CODE_FL_00E6AA:
 	STA $303F					;$00E6AE	|
 	RTL							;$00E6B1	|
 
-DestroyUsedObject:				;			| Destroy an objects instance if it has been "used" in a prior instance (essentially making it not spawn)
+DestroyUsedObject:				;			| Destroy an object's instance if it has been "used" in a prior instance (essentially making it not spawn)
 	LDX.B ObjCurrent			;$00E6B2	| e.g. food was already eaten, boss was already defeated, etc.
 	LDA.W #EndScript			;$00E6B4	|
 	STA.W Obj_TickLoopCallback,X ;$00E6B7	|
@@ -13436,7 +13454,7 @@ CODE_FL_00E6CC:					;			|
 	LDX $307F					;$00E6CF	|
 	LDY $3081					;$00E6D2	|
 	JSL CODE_FL_00A668			;$00E6D5	|
-	LDY.B ObjCurrent						;$00E6D9	|
+	LDY.B ObjCurrent			;$00E6D9	|
 	RTL							;$00E6DB	|
 
 CODE_FL_00E6DC:
@@ -13492,7 +13510,7 @@ CODE_FL_00E736:					;			|
 
 CODE_FL_00E737:
 	DEC A						;$00E737	|
-	LDY.B ObjCurrent						;$00E738	|
+	LDY.B ObjCurrent			;$00E738	|
 	SEP #$20					;$00E73A	|
 	STA.W Obj_VAR4,Y			;$00E73C	|
 	REP #$20					;$00E73F	|
@@ -13535,7 +13553,7 @@ CODE_FL_00E780:					;			|
 
 CODE_FL_00E781:
 	DEC A						;$00E781	|
-	LDY.B ObjCurrent						;$00E782	|
+	LDY.B ObjCurrent			;$00E782	|
 	SEP #$20					;$00E784	|
 	STA.W Obj_VAR7,Y			;$00E786	|
 	REP #$20					;$00E789	|
@@ -13550,7 +13568,7 @@ CODE_FL_00E781:
 
 CODE_FL_00E799:
 	JSL PlaySFX					;$00E799	|
-	LDY.B ObjCurrent						;$00E79D	|
+	LDY.B ObjCurrent			;$00E79D	|
 	RTL							;$00E79F	|
 
 CODE_FL_00E7A0:
@@ -13570,12 +13588,12 @@ CODE_FL_00E7A0:
 CODE_FL_00E7BC:					;			|
 	LDA $00						;$00E7BC	|
 	JSL CODE_FL_009AEB			;$00E7BE	|
-	LDY.B ObjCurrent						;$00E7C2	|
+	LDY.B ObjCurrent			;$00E7C2	|
 	RTL							;$00E7C4	|
 
 CODE_FL_00E7C5:
 	JSL CODE_FL_009AEB			;$00E7C5	|
-	LDY.B ObjCurrent						;$00E7C9	|
+	LDY.B ObjCurrent			;$00E7C9	|
 	RTL							;$00E7CB	|
 
 CODE_FL_00E7CC:
@@ -13638,19 +13656,19 @@ CODE_FL_00E81F:
 	JSR CODE_FL_00E849			;$00E821	|
 	CLC							;$00E824	|
 	ADC $00						;$00E825	|
-	STA Obj_XPosition,Y					;$00E827	|
+	STA Obj_XPosition,Y			;$00E827	|
 	STA $6892,Y					;$00E82A	|
 	LDA #$8000					;$00E82D	|
-	STA Obj_XPositionFraction,Y					;$00E830	|
+	STA Obj_XPositionFraction,Y	;$00E830	|
 	RTL							;$00E833	|
 	STA $00						;$00E834	|
 	JSR CODE_FL_00E849			;$00E836	|
 	CLC							;$00E839	|
 	ADC $00						;$00E83A	|
-	STA Obj_YPosition,Y					;$00E83C	|
+	STA Obj_YPosition,Y			;$00E83C	|
 	STA $690C,Y					;$00E83F	|
 	LDA #$8000					;$00E842	|
-	STA Obj_YPositionFraction,Y					;$00E845	|
+	STA Obj_YPositionFraction,Y	;$00E845	|
 	RTL							;$00E848	|
 
 CODE_FL_00E849:
@@ -13664,17 +13682,17 @@ CODE_FL_00E849:
 	LDA $02						;$00E85B	|
 	JSL CODE_FL_00A593			;$00E85D	|
 	LDA $32E4					;$00E861	|
-	LDY.B ObjCurrent						;$00E864	|
+	LDY.B ObjCurrent			;$00E864	|
 	RTS							;$00E866	|
 
 CODE_FL_00E867:
 	JSL PlayMusic				;$00E867	|
-	LDY.B ObjCurrent						;$00E86B	|
+	LDY.B ObjCurrent			;$00E86B	|
 	RTL							;$00E86D	|
 
 CODE_FL_00E86E:
 	JSL PlaySFX					;$00E86E	|
-	LDY.B ObjCurrent						;$00E872	|
+	LDY.B ObjCurrent			;$00E872	|
 	RTL							;$00E874	|
 
 CODE_FL_00E875:

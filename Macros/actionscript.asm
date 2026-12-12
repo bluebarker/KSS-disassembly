@@ -233,48 +233,48 @@ macro AS_AddPositionY(imm16)
     dw <imm16>
 endmacro 
 
-macro AS_SetLayerXOffset(imm8, imm16)
-    db $2A, <imm8>
-    dw <imm16>
+macro AS_SetLayerXOffset(layernum, offset)
+    db $2A, <layernum>
+    dw <offset>
 endmacro
 
-macro AS_SetLayerYOffset(imm8, imm16)
-    db $2B, <imm8>
-    dw <imm16>
+macro AS_SetLayerYOffset(layernum, offset)
+    db $2B, <layernum>
+    dw <offset>
 endmacro
 
-macro AS_AddLayerXOffset(imm8, imm16)
-    db $2C, <imm8>
-    dw <imm16>
+macro AS_AddLayerXOffset(layernum, offset)
+    db $2C, <layernum>
+    dw <offset>
 endmacro
 
-macro AS_AddLayerYOffset(imm8, imm16)
-    db $2D, <imm8>
-    dw <imm16>
+macro AS_AddLayerYOffset(layernum, offset)
+    db $2D, <layernum>
+    dw <offset>
 endmacro
 
-macro AS_ResetBackgroundScroll(imm8)
-    db $2D, <imm8>
+macro AS_ResetBackgroundScroll(layernum)
+    db $2D, <layernum>
 endmacro
 
-macro AS_SetBackgroundXScroll(imm8, imm16)
-    db $2F, <imm8>
-    dw <imm16>
+macro AS_SetBackgroundXScroll(layernum, scroll)
+    db $2F, <layernum>
+    dw <scroll>
 endmacro
 
-macro AS_SetBackgroundYScroll(imm8, imm16)
-    db $30, <imm8>
-    dw <imm16>
+macro AS_SetBackgroundYScroll(layernum, scroll)
+    db $30, <layernum>
+    dw <scroll>
 endmacro
 
-macro AS_AddBackgroundXScroll(imm8, imm16)
-    db $31, <imm8>
-    dw <imm16>
+macro AS_AddBackgroundXScroll(layernum, scroll)
+    db $31, <layernum>
+    dw <scroll>
 endmacro
 
-macro AS_AddBackgroundYScroll(imm8, imm16)
-    db $32, <imm8>
-    dw <imm16>
+macro AS_AddBackgroundYScroll(layernum, scroll)
+    db $32, <layernum>
+    dw <scroll>
 endmacro
 
 macro AS_SetZLayer(imm16)
@@ -296,7 +296,7 @@ macro AS_UNDEFINED(hex)
     db <hex>
 endmacro 
 
-
+; wait opcodes
 macro AS_SetPose_imm8(imm8, wait)
     db $40|(<wait>&$0F), <imm8>
 endmacro

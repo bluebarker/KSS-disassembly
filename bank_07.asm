@@ -10,198 +10,198 @@ GFX_DededeSprite:
 
 AS_InitTitleScreen:
     %AS_JSR(AS_07895F)
-    %AS_PresetCall($06, $00)            ; Set main screen layers to `arg` (hardware register TM)
+    %AS_PresetCall(!Preset_SetMainScreenLayers, 0)
         db $13
     %AS_SetPose_imm8(0, 0)
     %AS_JMP(AS_DelayTitleScreenSkip)
 
 AS_078812:
     %AS_JSR(AS_07895F)
-    %AS_ASMCall(CODE_078FA9, $00)
+    %AS_ASMCall(CODE_078FA9, 0)
         dw $0000
         dw CODE_8789F5
-    %AS_ASMCall(CODE_078FA9, $00)
+    %AS_ASMCall(CODE_078FA9, 0)
         dw $0000
         dw CODE_878BBA
-    %AS_Wait($20)
-    %AS_PresetCall($06, $00)
+    %AS_Wait(32)
+    %AS_PresetCall(!Preset_SetMainScreenLayers, 0)
         db $13
-    %AS_ASMCall(CODE_078FA9, $00)
+    %AS_ASMCall(CODE_078FA9, 0)
         dw $0000
         dw CODE_878CE5
-    %AS_ASMCall(CODE_078FA9, $00)
+    %AS_ASMCall(CODE_078FA9, 0)
         dw $0002
         dw CODE_878CE5
-    %AS_Wait($10)
-    %AS_SetPose_imm8($00, $00)
-    %AS_ASMCall(CODE_078FA9, $00)
+    %AS_Wait(16)
+    %AS_SetPose_imm8(0, 0)
+    %AS_ASMCall(CODE_078FA9, 0)
         dw $0004
         dw CODE_878CE5
-    %AS_ASMCall(CODE_FL_00A3F1, $00)
+    %AS_ASMCall(CODE_FL_00A3F1, 0)
         dw $001F
         dw $0002
 
 AS_DelayTitleScreenSkip:                ; Add a delay before you can press a button to bring up file select
-    %AS_Wait($3C)
-    %AS_MOV_var_imm16($00, $0078)
+    %AS_Wait(60)
+    %AS_MOV_var_imm16(!Obj_ID, $0078)
 
 AS_078854:
-    %AS_BinOp_var($00, !ADD, $FFFF)
-    %AS_MOV_reg_var($00)
+    %AS_BinOp_var(!Obj_ID, !ADD, $FFFF)
+    %AS_MOV_reg_var(!Obj_ID)
     %AS_JNE(AS_InitializeFileSelect)
-    %AS_ASMCall(CODE_078E3F, $00)       ; inc $7396 : inc $7392
+    %AS_ASMCall(CODE_078E3F, 0)       ; inc $7396 : inc $7392
 
 AS_InitializeFileSelect:
-    %AS_ASMCall(CODE_FL_00A32B, $00)
+    %AS_ASMCall(CODE_FL_00A32B, 0)
         db $00
     %AS_MOV_reg_imm16($0000)
-    %AS_ASMCall(CODE_FL_00A26B, $01)    ; Check if buttons started being pressed this frame on controller REG
+    %AS_ASMCall(CODE_FL_00A26B, 1)    ; Check if buttons started being pressed this frame on controller REG
         dw $D0C0
     %AS_JEQ(AS_078854)
-    %AS_SetPose_imm8($FF, $00)
-    %AS_PresetCall($0A, $00)            ; ASMCALL $009FEA: Copy `arg3` bytes from `arg1` into [$0500+(`arg2` * 2)]
+    %AS_SetPose_imm8(-1, 0)
+    %AS_PresetCall(!Preset_009FEA, 0)
         dl $EB9125
         db $80
         dw $0100
-    %AS_ASMCall(CODE_078FA9, $00)
+    %AS_ASMCall(CODE_078FA9, 0)
         dw $0000
         dw CODE_8789C5
-    %AS_ASMCall(CODE_078FA9, $00)
+    %AS_ASMCall(CODE_078FA9, 0)
         dw $0001
         dw CODE_8789C5
-    %AS_ASMCall(CODE_078FA9, $00)
+    %AS_ASMCall(CODE_078FA9, 0)
         dw $0002
         dw CODE_8789C5
-    %AS_ASMCall(CODE_078E59, $00)
+    %AS_ASMCall(CODE_078E59, 0)
     %AS_OnTickCallback(CODE_079103)     ; Responsible for scrolling the file UI element in
     %AS_SetBackgroundYScroll($00, $F800)
-    %AS_Wait($1D)
+    %AS_Wait(29)
     %AS_SetBackgroundYScroll($00, $0000)
     %AS_StopMovement()
-    %AS_PresetCall($03, $00)            ; ASMCALL $009C94: Set background mode
+    %AS_PresetCall(!Preset_SetBGMode, 0)
         db $09
-    %AS_ASMCall(ReadPlayMusic, $00)     ; Music to be played on File Select (in this case it is nothing)
+    %AS_ASMCall(Preset_PlayMusic, 0)     ; Music to be played on File Select (in this case it is nothing)
         db $00
-    %AS_ASMCall(ReadPlaySFX, $01)       ; SFX to play when the files stop moving
+    %AS_ASMCall(Preset_PlaySFX, 1)       ; SFX to play when the files stop moving
         db $07
     %AS_SpriteMap($CC96AF)
     %AS_OnTickCallback(CODE_879123)
-    %AS_ASMCall(CODE_078E67, $01)
-    %AS_SetPose_imm8($07, $00)
-    %AS_ASMCall(CODE_078F6A, $01)
-    %AS_PresetCall($06, $00)            ; ASMCALL $009CCE: Set main screen layers to `arg` (hardware register TM)
+    %AS_ASMCall(CODE_078E67, 1)
+    %AS_SetPose_imm8(7, 0)
+    %AS_ASMCall(CODE_078F6A, 1)
+    %AS_PresetCall(!Preset_SetMainScreenLayers, 0)            ; Set main screen layers to `arg` (hardware register TM)
         db $17
 
 AS_FileSelectMainLoop:
-    %AS_ASMCall(FileSelectMainLoop, $01)
+    %AS_ASMCall(FileSelectMainLoop, 1)
     %AS_MultiJMP(AS_FileSelectMainLoop,
         AS_FileDeletePrompt,
         AS_FileSelected)
 
 AS_FileDeletePrompt:
-    %AS_ASMCall(CODE_878F03, $00)
+    %AS_ASMCall(CODE_878F03, 0)
     %AS_JEQ(AS_FileSelectMainLoop)
-    %AS_ASMCall(ReadPlaySFX, $00)
+    %AS_ASMCall(Preset_PlaySFX, 0)
         db $46
     %AS_OnTickCallback(InitializeObjectScript_End)
-    %AS_SetPose_imm8($FF, $00)
-    %AS_ASMCall(CODE_878F80, $00)
-    %AS_ASMCall(CODE_878F38, $00)
+    %AS_SetPose_imm8(-1, 0)
+    %AS_ASMCall(CODE_878F80, 0)
+    %AS_ASMCall(CODE_878F38, 0)
 
 AS_DeletePrompt_1:
     %AS_Wait($01)
-    %AS_ASMCall(CODE_878F4D, $00)
+    %AS_ASMCall(CODE_878F4D, 0)
     %AS_MultiJMP(AS_DeletePrompt_1,
     AS_ReturnToMainLoop,
     AS_DeleteYes_1)
 
 AS_DeleteYes_1:
-    %AS_ASMCall(CODE_878F3D, $00)
+    %AS_ASMCall(CODE_878F3D, 0)
 
 AS_DeletePrompt_2:
-    %AS_Wait($01)
-    %AS_ASMCall(CODE_878F4D, $00)
+    %AS_Wait(1)
+    %AS_ASMCall(CODE_878F4D, 0)
     %AS_MultiJMP(AS_DeletePrompt_2,
     AS_ReturnToMainLoop,
     AS_DeleteYes_2)
 
 AS_DeleteYes_2:
-    %AS_ASMCall(CODE_878F42, $00)
+    %AS_ASMCall(CODE_878F42, 0)
 
 AS_DeletePrompt_3:
-    %AS_Wait($01)
-    %AS_ASMCall(CODE_878F4D, $00)
+    %AS_Wait(1)
+    %AS_ASMCall(CODE_878F4D, 0)
     %AS_MultiJMP(AS_DeletePrompt_3,
     AS_ReturnToMainLoop,
     AS_ExecuteFileDeletion)
 
 AS_ExecuteFileDeletion:
-    %AS_ASMCall(ReadPlayMusic, $00)
+    %AS_ASMCall(Preset_PlayMusic, 0)
         db $0C
-    %AS_ASMCall(CODE_878F21, $00)
-    %AS_ASMCall(ReadPlayMusic, $00)
+    %AS_ASMCall(CODE_878F21, 0)
+    %AS_ASMCall(Preset_PlayMusic, 0)
         db $00
 
 AS_ReturnToMainLoop:
-    %AS_ASMCall(CODE_078F6A, $01)
+    %AS_ASMCall(CODE_078F6A, 1)
     %AS_OnTickCallback(CODE_879123)
-    %AS_SetPose_imm8($07, $00)
-    %AS_ASMCall(CODE_878F9F, $00)
+    %AS_SetPose_imm8(7, 0)
+    %AS_ASMCall(CODE_878F9F, 0)
     %AS_JMP(AS_FileSelectMainLoop)
 
 AS_FileSelected:
-    %AS_Wait($1E)
+    %AS_Wait(30)
     %AS_Loop_imm8($10)
-        %AS_ASMCall(FadeOut_Step, $00)
-        %AS_ASMCall(CODE_FL_00CE78, $01)
+        %AS_ASMCall(FadeOut_Step, 0)
+        %AS_ASMCall(CODE_FL_00CE78, 1)
         db -16
     %AS_EndLoop()
-    %AS_MOV_var_imm16($00, $0000)
+    %AS_MOV_var_imm16(!Obj_ID, $0000)
     %AS_SetPose_imm8(-1, 0)
-    %AS_ASMCall(UpdateVramSprSize, $00)
+    %AS_ASMCall(UpdateVramSprSize, 0)
     %AS_MOV_abs_imm16(ReloadRoom, $0001)
     %AS_Halt()
 
 AS_07895F:
-    %AS_ASMCall(CODE_FL_00D883, $00)
-    %AS_SetTickLoop($A6F1)
-    %AS_OnDraw($AB7E)
+    %AS_ASMCall(CODE_FL_00D883, 0)
+    %AS_SetTickLoop(CODE_FL_00A6F1)
+    %AS_OnDraw(CODE_FL_00AB7E)
     %AS_SpriteMap($CC96CD)
-    %AS_SetPose_imm8(-1, $00)
-    %AS_PresetCall($03, $00)            ; ASMCALL $009C94: Set background mode
+    %AS_SetPose_imm8(-1, 0)
+    %AS_PresetCall(!Preset_SetBGMode, 0)            ; ASMCALL $009C94: Set background mode
         db $02 
-    %AS_PresetCall($06, $00)            ; ASMCALL $009CCE: Set main screen layers to `arg` (hardware register TM)
+    %AS_PresetCall(!Preset_SetMainScreenLayers, 0)            ; ASMCALL $009CCE: Set main screen layers to `arg` (hardware register TM)
         db $10
-    %AS_PresetCall($04, $00)            ; ASMCALL $009C9A: Configure layer `arg1` (tilemap size=`arg2`, tilemap VRAM address=`arg3`, tileset VRAM address=`arg4`)
+    %AS_PresetCall(!Preset_ConfigLayer, 0)            ; ASMCALL $009C9A: Configure layer `arg1` (tilemap size=`arg2`, tilemap VRAM address=`arg3`, tileset VRAM address=`arg4`)
         db $00
         db $02
         dw $0000
         dw $4000
-    %AS_PresetCall($04, $00)
+    %AS_PresetCall(!Preset_ConfigLayer, 0)
         db $01
         db $00
         dw $2000
         dw $4800
-    %AS_PresetCall($04, $00)
+    %AS_PresetCall(!Preset_ConfigLayer, 0)
         db $02
         db $00
         dw $5000
         dw $5800
-    %AS_PresetCall($05, $00)            ; ASMCALL $009CBB: Set sprite sizes and VRAM address
+    %AS_PresetCall(!Preset_SetSpriteParams, 0)            ; ASMCALL $009CBB: Set sprite sizes and VRAM address
         db $00
         dw ObjVar0_Temp
         db $00
-    %AS_PresetCall($02, $00)            ; ASMCALL $009C6C: Load VRAM data from list of (transfermode, size, src, dst)
+    %AS_PresetCall(!Preset_LoadVRAMData, 0)            ; ASMCALL $009C6C: Load VRAM data from list of (transfermode, size, src, dst)
         dl DATA16_078DF6
-    %AS_PresetCall($0A, $00)            ; ASMCALL $009FEA: Copy `arg3` bytes from `arg1` into [$0500+(`arg2` * 2)]
+    %AS_PresetCall(!Preset_009FEA, 0)            ; ASMCALL $009FEA: Copy `arg3` bytes from `arg1` into [$0500+(`arg2` * 2)]
         dl $EB9325
         db $00
         dw $0100
-    %AS_PresetCall($0A, $00)
+    %AS_PresetCall(!Preset_009FEA, 0)
         dl $EFDE18
         db $91
         dw $001E
-    %AS_PresetCall($0A, $00)
+    %AS_PresetCall(!Preset_009FEA, 0)
         dl $EE9080
         db $A0
         dw $0080
@@ -215,9 +215,9 @@ AS_07895F:
     %AS_RTS()
 
 CODE_8789C5:
-    LDA.W #$A6EC                  ;$0789C5 |
+    LDA.W #EndScript                  ;$0789C5 |
     STA.W Obj_TickLoopCallback,Y  ;$0789C8 |
-    LDA.W #$AB90                  ;$0789CB |
+    LDA.W #CODE_FL_00AB90                  ;$0789CB |
     STA.W Obj_DrawCallback,Y      ;$0789CE |
     %LoadLongToAX($CC96AF)
     JSL.L CODE_FL_00E1CC          ;$0789D7 |
@@ -3385,7 +3385,7 @@ CODE_07E383:
     JSL.L CODE_FL_00E1CC          ;$07E389 |
     LDA.W #$FFFF                  ;$07E38D |
     STA.W Obj_Pose,Y              ;$07E390 |
-    LDA.W #$A8BA                  ;$07E393 |
+    LDA.W #CODE_FL_00A8BA         ;$07E393 |
     STA.W Obj_TickLoopCallback,Y  ;$07E396 |
     LDA.W Current_SubGame         ;$07E399 |
     CMP.W #!SubGame_SoundTest     ;$07E39C |
@@ -3417,7 +3417,7 @@ CODE_07E3C3:
     LDA.W #$0100                  ;$07E3C3 |
     STA.W $303B                   ;$07E3C6 |
     STA.W $3041                   ;$07E3C9 |
-    STA.W Screen_TilePosY                   ;$07E3CC |
+    STA.W Screen_TilePosY         ;$07E3CC |
     LDA.W #$0010                  ;$07E3CF |
     STA.W $733E                   ;$07E3D2 |
     LDA.W #$FFF0                  ;$07E3D5 |
@@ -3427,7 +3427,7 @@ CODE_07E3C3:
     STZ.W $733E                   ;$07E3E0 |
     STZ.W $7346                   ;$07E3E3 |
     JSL.L CODE_FL_00E0BB          ;$07E3E6 |
-    STZ.W Screen_TilePosY                   ;$07E3EA |
+    STZ.W Screen_TilePosY         ;$07E3EA |
     JML.L DestroyUsedObject       ;$07E3ED |
 
 CODE_07E3F1:
@@ -3963,15 +3963,15 @@ CODE_07E883:
     LDX.W #$0040                  ;$07E8AF |
     JSL.L CODE_FL_00E55E          ;$07E8B2 |
     LDA.W #$0000                  ;$07E8B6 |
-    STA.W Obj_YSpeed,Y                 ;$07E8B9 |
+    STA.W Obj_YSpeed,Y            ;$07E8B9 |
 
 CODE_07E8BC:
-    JSL.L CODE_FL_00E091          ;$07E8BC |	Softlock?
+    JSL.L CODE_FL_00E091          ;$07E8BC |
     BRA CODE_07E8BC               ;$07E8C0 |
 
-    LDA.W #$AB90                  ;$07E8C2 |
+    LDA.W #CODE_FL_00AB90         ;$07E8C2 |
     STA.W Obj_DrawCallback,Y      ;$07E8C5 |
-    LDA.W #$A8BA                  ;$07E8C8 |
+    LDA.W #CODE_FL_00A8BA         ;$07E8C8 |
     STA.W Obj_TickLoopCallback,Y  ;$07E8CB |
     LDA.W #$FFFF                  ;$07E8CE |
     LDX.W #$00FF                  ;$07E8D1 |
@@ -3994,10 +3994,10 @@ CODE_07E8BC:
     STA.W $7B2B                   ;$07E908 |
     JML.L DestroyUsedObject       ;$07E90B |
 
-    LDA.W #$AB90                  ;$07E90F |
+    LDA.W #CODE_FL_00AB90         ;$07E90F |
     STA.W Obj_DrawCallback,Y      ;$07E912 |
-    LDA.W #$A6EC                  ;$07E915 |
-    STA.W Obj_TickLoopCallback,Y   ;$07E918 |
+    LDA.W #EndScript              ;$07E915 |
+    STA.W Obj_TickLoopCallback,Y  ;$07E918 |
     LDA.W #$FFFF                  ;$07E91B |
     LDX.W #$00FF                  ;$07E91E |
     JSL.L CODE_FL_00E1CC          ;$07E921 |
@@ -4082,7 +4082,7 @@ Pal_07E9F5:
 
     LDA.W #CODE_FL_00AB90         ;$07EA15 |
     STA.W Obj_DrawCallback,Y      ;$07EA18 |
-    LDA.W #$A6EC                  ;$07EA1B |
+    LDA.W #EndScript                  ;$07EA1B |
     STA.W Obj_TickLoopCallback,Y  ;$07EA1E |
     LDA.W #$FFFF                  ;$07EA21 |
     LDX.W #$00FF                  ;$07EA24 |
@@ -4804,7 +4804,7 @@ CODE_07F1CC:
 CODE_07F207:
     LDA.W #$A72A                  ;$07F207 |
     STA.W Obj_TickLoopCallback,Y   ;$07F20A |
-    LDA.W #$AB90                  ;$07F20D |
+    LDA.W #CODE_FL_00AB90                  ;$07F20D |
     STA.W Obj_DrawCallback,Y      ;$07F210 |
     LDA.W #$FFFF                  ;$07F213 |
     LDX.W #$00FF                  ;$07F216 |
@@ -5169,9 +5169,9 @@ CODE_07F5BD:
     JML.L DestroyUsedObject       ;$07F5EC |
 
 CODE_07F5F0:
-    LDA.W #$AB90                  ;$07F5F0 |
+    LDA.W #CODE_FL_00AB90                  ;$07F5F0 |
     STA.W Obj_DrawCallback,Y      ;$07F5F3 |
-    LDA.W #$A6EC                  ;$07F5F6 |
+    LDA.W #EndScript                  ;$07F5F6 |
     STA.W Obj_TickLoopCallback,Y   ;$07F5F9 |
     LDA.W #$FFFF                  ;$07F5FC |
     LDX.W #$00FF                  ;$07F5FF |
@@ -5229,9 +5229,9 @@ CODE_FL_07F65D:
     RTL                           ;$07F67A |
 
 CODE_07F67B:
-    LDA.W #$AB90                  ;$07F67B |
+    LDA.W #CODE_FL_00AB90                  ;$07F67B |
     STA.W Obj_DrawCallback,Y      ;$07F67E |
-    LDA.W #$A6EC                  ;$07F681 |
+    LDA.W #EndScript                  ;$07F681 |
     STA.W Obj_TickLoopCallback,Y   ;$07F684 |
     LDA.W #$FFFF                  ;$07F687 |
     LDX.W #$00FF                  ;$07F68A |
@@ -5268,9 +5268,9 @@ CODE_07F6C5:
     BRA CODE_07F697               ;$07F6C5 |
 
 CODE_07F6C7:
-    LDA.W #$AB90                  ;$07F6C7 |
+    LDA.W #CODE_FL_00AB90                  ;$07F6C7 |
     STA.W Obj_DrawCallback,Y      ;$07F6CA |
-    LDA.W #$A6EC                  ;$07F6CD |
+    LDA.W #EndScript                  ;$07F6CD |
     STA.W Obj_TickLoopCallback,Y   ;$07F6D0 |
     LDA.W #$FFFF                  ;$07F6D3 |
     LDX.W #$00FF                  ;$07F6D6 |
@@ -5307,9 +5307,9 @@ CODE_07F711:
     BRA CODE_07F6E3               ;$07F711 |
 
 CODE_07F713:
-    LDA.W #$AB90                  ;$07F713 |
+    LDA.W #CODE_FL_00AB90                  ;$07F713 |
     STA.W Obj_DrawCallback,Y      ;$07F716 |
-    LDA.W #$A6EC                  ;$07F719 |
+    LDA.W #EndScript                  ;$07F719 |
     STA.W Obj_TickLoopCallback,Y   ;$07F71C |
     LDA.W #$FFFF                  ;$07F71F |
     LDX.W #$00FF                  ;$07F722 |
@@ -5335,9 +5335,9 @@ CODE_07F74A:
     BRA CODE_07F72F               ;$07F74A |
 
 CODE_07F74C:
-    LDA.W #$AB90                  ;$07F74C |
+    LDA.W #CODE_FL_00AB90                  ;$07F74C |
     STA.W Obj_DrawCallback,Y      ;$07F74F |
-    LDA.W #$A6EC                  ;$07F752 |
+    LDA.W #EndScript                  ;$07F752 |
     STA.W Obj_TickLoopCallback,Y   ;$07F755 |
     LDA.W #$FFFF                  ;$07F758 |
     LDX.W #$00FF                  ;$07F75B |
@@ -5446,9 +5446,9 @@ CODE_07F820:
     JMP.W CODE_JP_07F768          ;$07F820 |
 
 CODE_07F823:
-    LDA.W #$AB90                  ;$07F823 |
+    LDA.W #CODE_FL_00AB90                  ;$07F823 |
     STA.W Obj_DrawCallback,Y      ;$07F826 |
-    LDA.W #$A6EC                  ;$07F829 |
+    LDA.W #EndScript                  ;$07F829 |
     STA.W Obj_TickLoopCallback,Y  ;$07F82C |
     LDA.W #$FFFF                  ;$07F82F |
     LDX.W #$00FF                  ;$07F832 |
@@ -5495,7 +5495,7 @@ CODE_FL_07F87C:
     RTL                           ;$07F899 |
 
 CODE_07F89A:
-    LDA.W #$A6EC                  ;$07F89A |
+    LDA.W #EndScript                  ;$07F89A |
     STA.W Obj_TickLoopCallback,Y   ;$07F89D |
     LDA.W #$FFFF                  ;$07F8A0 |
     LDX.W #$00FF                  ;$07F8A3 |
