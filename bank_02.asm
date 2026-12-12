@@ -1531,7 +1531,7 @@ CODE_FN_028EDC:
 
 CODE_028F16:
     LDX.W #$0004                  ;$028F16 |
-    LDA.W Obj_ID,X                ;$028F19 |
+    LDA.W Obj_Category,X                ;$028F19 |
     BMI CODE_028F2B               ;$028F1C |
     LDA.W $75CB,X                 ;$028F1E |
     BEQ CODE_028F2B               ;$028F21 |
@@ -2740,7 +2740,7 @@ CODE_02998C:
     TYA                           ;$02998C |
     EOR.W #$0006                  ;$02998D |
     TAX                           ;$029990 |
-    LDA.W Obj_ID,X                ;$029991 |
+    LDA.W Obj_Category,X                ;$029991 |
     BMI CODE_02998B               ;$029994 |
     LDA.W $36EA,X                 ;$029996 |
     BEQ CODE_0299A3               ;$029999 |
@@ -2851,7 +2851,7 @@ CODE_029A5A:
     LDA.W Current_SubGame         ;$029A62 |
     CMP.W #$0002                  ;$029A65 |
     BEQ CODE_029A84               ;$029A68 |
-    LDA.W Obj_ID,X                ;$029A6A |
+    LDA.W Obj_Category,X                ;$029A6A |
     BPL CODE_029A84               ;$029A6D |
     LDA.W $746D,Y                 ;$029A6F |
     ORA.W $7471,Y                 ;$029A72 |
@@ -2913,7 +2913,7 @@ CODE_029AD1:
     AND.W ButtonMap_P2Jump,Y      ;$029AD4 |
     CLC                           ;$029AD7 |
     BNE CODE_029AF2               ;$029AD8 |
-    LDA.W Obj_ID,X                ;$029ADA |
+    LDA.W Obj_Category,X                ;$029ADA |
     BPL CODE_029ABB               ;$029ADD |
     LDA.W Current_SubGame         ;$029ADF |
     CMP.W #$0002                  ;$029AE2 |
@@ -2942,7 +2942,7 @@ CODE_029B09:
     LDA.W Current_SubGame         ;$029B0A |
     CMP.W #$0002                  ;$029B0D |
     BEQ CODE_029B17               ;$029B10 |
-    LDA.W Obj_ID,X                ;$029B12 |
+    LDA.W Obj_Category,X                ;$029B12 |
     BMI CODE_029B1E               ;$029B15 |
 
 CODE_029B17:

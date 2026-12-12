@@ -1494,7 +1494,7 @@ ObjVar4_Temp: skip 2
 ; === $00600A ===
 ; 2 bytes
 ; The index of the default script in AS_Script_Pointers
-; Written to Obj_ID, activating the object slot
+; Written to Obj_Category, activating the object slot
 ObjID_Temp: skip 2
 
 ; === $00600C - $00600E ===
@@ -1592,7 +1592,7 @@ skip 2
 ; Index for the object's default script in AS_Script_Pointers
 ; Also determines if an object slot is in use (FFFF means it's free)
 ; Part of the object variable pointer table at $008D6F
-Obj_ID: skip !Max_Obj_Count*2
+Obj_Category: skip !Max_Obj_Count*2
 ; 62B6  ?
 skip 2
 ; 62B8  ?

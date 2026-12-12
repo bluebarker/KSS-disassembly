@@ -650,7 +650,7 @@ CODE_068936:
 CODE_06893F:
     RTL                           ;$06893F |
     LDX.W Obj_VAR2,Y              ;$068940 |
-    LDA.W Obj_ID,X                ;$068943 |
+    LDA.W Obj_Category,X                ;$068943 |
     BPL CODE_06894B               ;$068946 |
     JMP.W CODE_JP_0689B9          ;$068948 |
 
@@ -2673,7 +2673,7 @@ CODE_FL_069F3A:
     LDX.W #$0006                  ;$069F42 |
 
 CODE_069F45:
-    LDA.W Obj_ID,X                ;$069F45 |
+    LDA.W Obj_Category,X                ;$069F45 |
     BMI CODE_069F62               ;$069F48 |
     LDA.W Obj_VAR3,X              ;$069F4A |
     CMP.W #$0030                  ;$069F4D |
@@ -3385,7 +3385,7 @@ CODE_FL_06A706:
     LDX.W #$0040                  ;$06A70B |
 
 CODE_06A70E:
-    LDA.W Obj_ID,X                ;$06A70E |
+    LDA.W Obj_Category,X                ;$06A70E |
     BMI CODE_06A723               ;$06A711 |
     CMP.W #$006E                  ;$06A713 |
     BNE CODE_06A723               ;$06A716 |
@@ -3920,7 +3920,7 @@ CODE_06ABCD:
     LDX.W #$0006                  ;$06ABD6 |
 
 CODE_06ABD9:
-    LDA.W Obj_ID,X                ;$06ABD9 |
+    LDA.W Obj_Category,X                ;$06ABD9 |
     BMI CODE_06ABEB               ;$06ABDC |
     LDA.W Obj_Pose,X              ;$06ABDE |
     CMP.W #$0180                  ;$06ABE1 |
@@ -3958,7 +3958,7 @@ CODE_06AC0D:
     LDX.W #$000E                  ;$06AC15 |
 
 CODE_06AC18:
-    LDA.W Obj_ID,X                ;$06AC18 |
+    LDA.W Obj_Category,X                ;$06AC18 |
     BMI CODE_06AC2A               ;$06AC1B |
     LDA.W Obj_Pose,X              ;$06AC1D |
     CMP.W #$009E                  ;$06AC20 |
@@ -9073,7 +9073,7 @@ CODE_06DF91:
 CODE_06DF9A:
     CMP.W #$0007                  ;$06DF9A |
     BCC CODE_06DF8D               ;$06DF9D |
-    LDA.W Obj_ID,Y                ;$06DF9F |
+    LDA.W Obj_Category,Y                ;$06DF9F |
     CMP.W #$0009                  ;$06DFA2 |
     BNE CODE_06DFBA               ;$06DFA5 |
     LDA.W Obj_VAR0,Y              ;$06DFA7 |
@@ -9580,7 +9580,7 @@ CODE_JP_06E2DE:
     BEQ CODE_06E31C               ;$06E2E0 |
     DEC A                         ;$06E2E2 |
     BEQ CODE_06E30E               ;$06E2E3 |
-    LDA.W Obj_ID,Y                ;$06E2E5 |
+    LDA.W Obj_Category,Y                ;$06E2E5 |
     CMP.W #$0009                  ;$06E2E8 |
     BEQ CODE_06E2F0               ;$06E2EB |
     JMP.W CODE_JP_06E46C          ;$06E2ED |
@@ -9600,7 +9600,7 @@ CODE_06E2F0:
     JMP.W CODE_JP_06E3DB          ;$06E30B |
 
 CODE_06E30E:
-    LDA.W Obj_ID,Y                ;$06E30E |
+    LDA.W Obj_Category,Y                ;$06E30E |
     CMP.W #$000B                  ;$06E311 |
     BEQ CODE_06E319               ;$06E314 |
 
@@ -9611,7 +9611,7 @@ CODE_06E319:
     JMP.W CODE_JP_06E3CA          ;$06E319 |
 
 CODE_06E31C:
-    LDA.W Obj_ID,Y                ;$06E31C |
+    LDA.W Obj_Category,Y                ;$06E31C |
     BPL CODE_06E324               ;$06E31F |
     JMP.W CODE_JP_06E46C          ;$06E321 |
 
@@ -10083,7 +10083,7 @@ CODE_FN_06E686:
     LDY.W #$0018                  ;$06E686 |
 
 CODE_JP_06E689:
-    LDA.W Obj_ID,Y                ;$06E689 |
+    LDA.W Obj_Category,Y                ;$06E689 |
     BMI CODE_06E6B5               ;$06E68C |
     CMP.W #$0009                  ;$06E68E |
     BNE CODE_06E6B5               ;$06E691 |
@@ -11552,7 +11552,7 @@ CODE_06F176:
     LDY.W #$0018                  ;$06F17B |
 
 CODE_06F17E:
-    LDA.W Obj_ID,Y                ;$06F17E |
+    LDA.W Obj_Category,Y                ;$06F17E |
     CMP.W #$000C                  ;$06F181 |
     BNE CODE_06F18E               ;$06F184 |
     LDA.W Obj_VAR0,Y              ;$06F186 |
@@ -11597,7 +11597,7 @@ CODE_06F1AA:
     LDX.W #$0018                  ;$06F1D3 |
 
 CODE_06F1D6:
-    LDA.W Obj_ID,X                ;$06F1D6 |
+    LDA.W Obj_Category,X                ;$06F1D6 |
     BMI CODE_06F1E3               ;$06F1D9 |
     LDA.W Obj_VAR0,X              ;$06F1DB |
     CMP.W ObjectSpawnList_Type,Y  ;$06F1DE |

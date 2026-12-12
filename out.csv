@@ -371,7 +371,7 @@
 0060BC,Obj_Table60BC
 00613C,Obj_Table613C
 0061BC,Obj_Table61BC
-00623C,Obj_ID
+00623C,Obj_Category
 0062BC,Obj_Table62BC
 00633C,Obj_TickCallbackAddr
 0063B6,Obj_TickCallbackBank

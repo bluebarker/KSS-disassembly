@@ -1825,7 +1825,7 @@ ObjectVariablePointers:			;$008D6F	|
 	dw Obj_VAR7					; 0E
 	dw Obj_VAR8					; 10
 	dw Obj_VAR9					; 12
-	dw Obj_ID			; 14
+	dw Obj_Category			; 14
 
 
 
@@ -1884,7 +1884,7 @@ InitializeObjects:				;-----------|
 	STA $6038					;$008E1E	|
 	LDX #$0078					;$008E21	|
 CODE_FL_008E24:					;			|
-	STA.W Obj_ID,X		;$008E24	|
+	STA.W Obj_Category,X		;$008E24	|
 	STA.W Obj_NextInList,X		;$008E27	|
 	STA.W Obj_Table60BC,X		;$008E2A	|
 	STA.W Obj_Table613C,X		;$008E2D	|
@@ -1971,7 +1971,7 @@ InitializeNewObject:			; X = Object slot
 	STA Obj_YPosition,X			;$008EF2	|
 	STA Obj_YPositionMirror,X	;$008EF5	|
 	LDA ObjID_Temp				;$008EF8	|
-	STA.W Obj_ID,X		        ;$008EFB	|
+	STA.W Obj_Category,X		        ;$008EFB	|
 	STZ.W Obj_Pose,X			;$008EFE	|
 	DEC.W Obj_Pose,X			;$008F01	|
 	STZ Obj_XSpeed,X			;$008F04	|
@@ -2102,9 +2102,9 @@ CODE_FL_008FC9:
 	STA.W Obj_Table61BC,X		;$008FCB	|
 	JSR CODE_FL_009180			;$008FCE	|
 	JSR CODE_FL_0091C2			;$008FD1	|
-	LDA.W Obj_ID,X		;$008FD4	|
+	LDA.W Obj_Category,X		;$008FD4	|
 	AND #$BFFF					;$008FD7	|
-	STA.W Obj_ID,X		;$008FDA	|
+	STA.W Obj_Category,X		;$008FDA	|
 	TXA							;$008FDD	|
 	RTL							;$008FDE	|
 
@@ -2113,9 +2113,9 @@ CODE_FL_008FDF:
 	TYA							;$008FE0	|
 	STA.W Obj_Table61BC,X		;$008FE1	|
 	JSR CODE_FL_009180			;$008FE4	|
-	LDA.W Obj_ID,X		;$008FE7	|
+	LDA.W Obj_Category,X		;$008FE7	|
 	ORA #$4000					;$008FEA	|
-	STA.W Obj_ID,X		;$008FED	|
+	STA.W Obj_Category,X		;$008FED	|
 	TXA							;$008FF0	|
 	RTL							;$008FF1	|
 
@@ -2268,7 +2268,7 @@ RunObjectScript:
 FindFreeObjectSlot:
 	LDX.W ObjSlotMinimum		;$009130	|
   .loop:						;			|
-	LDA.W Obj_ID,X				;$009133	|
+	LDA.W Obj_Category,X				;$009133	|
 	BMI .freeSlotFound			;$009136	| Check if the slot is marked as 0xFFFF.
 	INX							;$009138	| Keep iterating through the object list until a free slot is found.
 	INX							;$009139	|
@@ -2289,7 +2289,7 @@ DestroyObject:
 	BCS CODE_FL_00917B			;$009149	|
 	PHA							;$00914B	|
 	PHY							;$00914C	|
-	LDA.W Obj_ID,X				;$00914D	|
+	LDA.W Obj_Category,X				;$00914D	|
 	BMI CODE_FL_009179			;$009150	|
 	CPX #$0006					;$009152	|
 	BCC CODE_FL_009167			;$009155	|
@@ -2303,7 +2303,7 @@ CODE_FL_009164:					;			|
 CODE_FL_009167:					;			|
 	JSR MAYBE_UnlinkObject		;$009167	|
 	LDA #$FFFF					;$00916A	|
-	STA.W Obj_ID,X				;$00916D	|
+	STA.W Obj_Category,X				;$00916D	|
 	STA.W Obj_Table62BC,X		;$009170	|
 	STA.W Obj_NextInList,X		;$009173	|
 	STA.W Obj_Table60BC,X		;$009176	|
@@ -2437,9 +2437,9 @@ CODE_FL_00921B:
 	PHA							;$009223	|
 	CPX.B ObjCurrent						;$009224	|
 	BNE CODE_FL_009231			;$009226	|
-	LDA.W Obj_ID,X		;$009228	|
+	LDA.W Obj_Category,X		;$009228	|
 	ORA #$4000					;$00922B	|
-	STA.W Obj_ID,X		;$00922E	|
+	STA.W Obj_Category,X		;$00922E	|
 CODE_FL_009231:					;			|
 	JSR MAYBE_UnlinkObject		;$009231	|
 	PLY							;$009234	|
@@ -3962,7 +3962,7 @@ CODE_FL_009C01:					;-----------|
 	STX $02						;$009C0C	|
 	TAX							;$009C0E	|
 CODE_FL_009C0F:					;			|
-	LDA.W Obj_ID,X				;$009C0F	|
+	LDA.W Obj_Category,X				;$009C0F	|
 	BMI CODE_FL_009C19			;$009C12	|
 	PHX							;$009C14	|
 	JSR DestroyObject			;$009C15	|
@@ -3980,7 +3980,7 @@ CODE_FL_009C20:					;-----------|
 CODE_FL_009C26:					;			|
 	LDY.W Obj_NextInList,X		;$009C26	|
 	PHY							;$009C29	|
-	CMP.W Obj_ID,X				;$009C2A	|
+	CMP.W Obj_Category,X				;$009C2A	|
 	BNE CODE_FL_009C38			;$009C2D	|
 	CPX.B ObjCurrent			;$009C2F	|
 	BEQ CODE_FL_009C38			;$009C31	|
@@ -4000,7 +4000,7 @@ CODE_FL_009C41:					;			|
 	PHY							;$009C44	|
 	CPX.B ObjCurrent						;$009C45	|
 	BEQ CODE_FL_009C56			;$009C47	|
-	LDA.W Obj_ID,X		;$009C49	|
+	LDA.W Obj_Category,X		;$009C49	|
 	AND #$3FFF					;$009C4C	|
 	CMP $00						;$009C4F	|
 	BNE CODE_FL_009C56			;$009C51	|
@@ -5132,7 +5132,7 @@ CODE_FL_00A3AC:					;			|
 HideAllObjectsExceptA:			;-----------|
 	STA $00						;$00A3B6	|
 CODE_FL_00A3B8:					;			|
-	LDA.W Obj_ID,X					;$00A3B8	|
+	LDA.W Obj_Category,X					;$00A3B8	|
 	BMI CODE_FL_00A3C6			;$00A3BB	|
 	LDA.W Obj_SpriteMapBank,X					;$00A3BD	|
 	ORA #$8000					;$00A3C0	|
@@ -5981,7 +5981,7 @@ CODE_FL_00A9E0:					;			|
 CODE_FL_00A9FC:					;-----------|
 	LDX #$0000					;$00A9FC	|
 CODE_FL_00A9FF:					;			|
-	LDA.W Obj_ID,X				;$00A9FF	|
+	LDA.W Obj_Category,X				;$00A9FF	|
 	BMI CODE_FL_00AA1E			;$00AA02	|
 CODE_00AA04:
 	LDY.W Obj_SpriteMapBank,X	;$00AA04	|
@@ -6008,8 +6008,8 @@ CODE_FL_00AA26:
 	LDX #$0000					;$00AA29	|
 	TXA							;$00AA2C	|
 CODE_FL_00AA2D:					;			|
-	BIT.W Obj_ID,x				;$00AA2D	|
-	BMI CODE_FL_00AA60			;$00AA30	|
+	BIT.W Obj_Category,x		;$00AA2D	|
+	BMI CODE_FL_00AA60			;$00AA30	| Check if object slot is empty
 	BIT.W Obj_SpriteMapBank,x	;$00AA32	|
 	BMI CODE_FL_00AA60			;$00AA35	|
 	BVS CODE_FL_00AA60			;$00AA37	|
@@ -6050,7 +6050,7 @@ CODE_FL_00AA60:					;			|
 	STA $16						;$00AA76	|
 	ORA #$4000					;$00AA78	|
 	STA.W Obj_SpriteMapBank,X	;$00AA7B	|
-	STX.B ObjCurrent						;$00AA7E	|
+	STX.B ObjCurrent			;$00AA7E	|
 	LDA.W Obj_SpriteMapBank,X	;$00AA80	|
 	BMI CODE_FL_00AA26			;$00AA83	|
 	LDA [$14]					;$00AA85	|
@@ -8890,7 +8890,7 @@ CODE_FL_00C15F:					;			|
 	JSL CODE_FL_00BCDE			;$00C15F	|
 	LDX $7A75					;$00C163	|
 	BMI CODE_FL_00C15F			;$00C166	|
-	LDA.W Obj_ID,X				;$00C168	|
+	LDA.W Obj_Category,X				;$00C168	|
 	BMI CODE_FL_00C1AC			;$00C16B	|
 	LDA KirbyHP					;$00C16D	|
 	BMI CODE_FL_00C199			;$00C170	|
@@ -9335,7 +9335,7 @@ CODE_FL_00C57B:					;			|
 	INX							;$00C57C	|
 	CPX.W #!Max_Obj_Count*2		;$00C57D	|
 	BEQ CODE_FL_00C59C			;$00C580	|
-	LDA.W Obj_ID,X				;$00C582	|
+	LDA.W Obj_Category,X				;$00C582	|
 	CMP #$0000					;$00C585	|
 	BEQ CODE_FL_00C594			;$00C588	|
 	CMP #$0010					;$00C58A	|

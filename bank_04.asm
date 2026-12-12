@@ -142,7 +142,7 @@ CODE_048177:
 
 CODE_FL_048184:
     LDY.W #$0004                  ;$048184 |
-    LDA.W Obj_ID,Y                ;$048187 |
+    LDA.W Obj_Category,Y                ;$048187 |
     BMI CODE_0481E1               ;$04818A |
     CMP.W #$0002                  ;$04818C |
     BEQ CODE_04819B               ;$04818F |
@@ -10506,7 +10506,7 @@ CODE_04ED37:
     JSL.L AS_BeginAltInterpreter  ;$04ED5E |
     BCS CODE_04ED73               ;$04ED62 |
     LDX.W $7519,Y                 ;$04ED64 |
-    LDA.W Obj_ID,X                ;$04ED67 |
+    LDA.W Obj_Category,X                ;$04ED67 |
     BMI CODE_04ED73               ;$04ED6A |
     JSL.L CODE_FL_03BA8D          ;$04ED6C |
     JMP.W CODE_JL_04830C          ;$04ED70 |
@@ -10546,7 +10546,7 @@ CODE_JP_04ED97:
     JSL.L AS_BeginAltInterpreter  ;$04EDBE |
     BCS CODE_04EDDD               ;$04EDC2 |
     LDX.W $7519,Y                 ;$04EDC4 |
-    LDA.W Obj_ID,X                ;$04EDC7 |
+    LDA.W Obj_Category,X                ;$04EDC7 |
     BMI CODE_04EDD3               ;$04EDCA |
     JSL.L CODE_FL_03BA5E          ;$04EDCC |
     JMP.W CODE_JL_04830C          ;$04EDD0 |

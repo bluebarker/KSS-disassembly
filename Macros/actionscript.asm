@@ -1,6 +1,19 @@
 ; Compiler macros for KSS ActionScript commands
 ; For the complete list of ActionScript commands, see here: https://github.com/CataLatas/hal-actionscript-extractor/blob/main/KSS/DOCUMENTATION.txt
 
+; Constants for macros that take VAR as an input
+!Obj_ID         = 0
+!Obj_FaceDir    = 1
+!Obj_VAR2       = 2
+!Obj_VAR3       = 3
+!Obj_VAR4       = 4
+!Obj_VAR5       = 5
+!Obj_VAR6       = 6
+!Obj_VAR7       = 7
+!Obj_VAR8       = 8
+!Obj_VAR9       = 9
+
+
 macro AS_End()
     db $00
 endmacro
