@@ -2,7 +2,7 @@
     ORG $028000
 
 
-DATA8_028000:
+AS_Init_Kirby:
     db $1B,$FF,$75,$00,$00,$15,$04,$B0;$028000 |
     db $16,$EC,$A6,$33,$7F,$00,$14,$FC;$028008 |
     db $96,$C7,$C0,$77,$8C,$03,$40,$00;$028010 |
@@ -12016,7 +12016,7 @@ CODE_FL_02F168:
 
 DATA8_02F170:
     db $76,$F1,$B7,$F1            ;$02F170 |
-    LDA.W AS_Script_Pointers_index57;$02F174 |
+    LDA.W AS_Init_Pointers_index57;$02F174 |
     ORA.W #$E275                  ;$02F177 |
     JSR.W LOOSE_OP_02C23A         ;$02F17A |
     JSR.W $21D0                   ;$02F17D |

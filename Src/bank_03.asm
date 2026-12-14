@@ -149,7 +149,7 @@ CODE_03812F:
     LDA.W #$818F                  ;$038144 |
     LDX.W #$0003                  ;$038147 |
     JSL.L CODE_FL_00E1B7          ;$03814A |
-    LDA.W #$A6EC                  ;$03814E |
+    LDA.W #EndScript                  ;$03814E |
     STA.W Obj_TickLoopCallback,Y  ;$038151 |
 
 CODE_JP_038154:
@@ -485,7 +485,7 @@ DATA8_03845B:
     LDX.W Obj_VAR2,Y              ;$03846F |
     LDA.L PTR16_03807D,X          ;$038472 |
     STA.W Obj_DrawCallback,Y      ;$038476 |
-    LDA.W #$A6F1                  ;$038479 |
+    LDA.W #CODE_FL_00A6F1                  ;$038479 |
     STA.W Obj_TickLoopCallback,Y  ;$03847C |
     LDA.W #$020D                  ;$03847F |
     JSL.L CODE_FL_00E169          ;$038482 |
@@ -546,7 +546,7 @@ DATA8_038511:
     LDA.W #$5D3C                  ;$03852A |
     LDX.W #$00C5                  ;$03852D |
     JSL.L SetObjSpriteMap          ;$038530 |
-    LDA.W #$A6F1                  ;$038534 |
+    LDA.W #CODE_FL_00A6F1                  ;$038534 |
     STA.W Obj_TickLoopCallback,Y  ;$038537 |
     LDA.W #$0000                  ;$03853A |
     LDX.W #$0100                  ;$03853D |
@@ -1113,7 +1113,7 @@ CODE_FN_038A50:
     STA.W Helper_FacingDirection  ;$038A5A |
     LDA.W #$B19E                  ;$038A5D |
     STA.W $6634                   ;$038A60 |
-    LDA.W #$A6EC                  ;$038A63 |
+    LDA.W #EndScript                  ;$038A63 |
     STA.W $66AE                   ;$038A66 |
     LDA.W $6D5A                   ;$038A69 |
     JSL.L CODE_FL_038BB5          ;$038A6C |

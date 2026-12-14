@@ -5507,7 +5507,7 @@ CODE_05AE8A:
     STA.W Obj_XPosition,Y         ;$05AE91 |
     LDA.W $76F1,X                 ;$05AE94 |
     STA.W Obj_VAR2,Y              ;$05AE97 |
-    LDA.W #$A6FB                  ;$05AE9A |
+    LDA.W #CODE_FL_00A6FB                  ;$05AE9A |
     STA.W Obj_TickLoopCallback,Y  ;$05AE9D |
     LDA.W #$5D60                  ;$05AEA0 |
     LDX.W #$00C5                  ;$05AEA3 |
@@ -6249,7 +6249,7 @@ CODE_05B6B8:
     LDA.W #$9AEA                  ;$05B6DB |
     LDX.W #$00C5                  ;$05B6DE |
     JSL.L SetObjSpriteMap          ;$05B6E1 |
-    LDA.W #$A6F1                  ;$05B6E5 |
+    LDA.W #CODE_FL_00A6F1                  ;$05B6E5 |
     STA.W Obj_TickLoopCallback,Y  ;$05B6E8 |
     JSL.L CODE_FL_00E0AF          ;$05B6EB |
     JML.L DestroyUsedObject       ;$05B6EF |
@@ -6422,7 +6422,7 @@ CODE_05B8A6:
     LDA.W #$9AEA                  ;$05B8BF |
     LDX.W #$00C5                  ;$05B8C2 |
     JSL.L SetObjSpriteMap          ;$05B8C5 |
-    LDA.W #$A6F1                  ;$05B8C9 |
+    LDA.W #CODE_FL_00A6F1                  ;$05B8C9 |
     STA.W Obj_TickLoopCallback,Y  ;$05B8CC |
     LDA.W #$0008                  ;$05B8CF |
     JSL.L CallRNG_ModA            ;$05B8D2 |
@@ -6597,7 +6597,7 @@ CODE_05BA7C:
     LDA.W #$9AEA                  ;$05BA91 |
     LDX.W #$00C5                  ;$05BA94 |
     JSL.L SetObjSpriteMap          ;$05BA97 |
-    LDA.W #$A6F1                  ;$05BA9B |
+    LDA.W #CODE_FL_00A6F1                  ;$05BA9B |
     STA.W Obj_TickLoopCallback,Y  ;$05BA9E |
     LDA.W #$0222                  ;$05BAA1 |
     JSL.L CODE_FL_00E169          ;$05BAA4 |
@@ -7080,7 +7080,7 @@ CODE_05BFD5:
     LDA.W #$9BB2                  ;$05BFDF |
     LDX.W #$00C5                  ;$05BFE2 |
     JSL.L SetObjSpriteMap          ;$05BFE5 |
-    LDA.W #$A6F1                  ;$05BFE9 |
+    LDA.W #CODE_FL_00A6F1                  ;$05BFE9 |
     STA.W Obj_TickLoopCallback,Y  ;$05BFEC |
     LDX.W Obj_VAR0,Y              ;$05BFEF |
     JMP.W (PTR16_05BFF5,X)        ;$05BFF2 |
@@ -7489,7 +7489,7 @@ CODE_05C4DC:
     JSL.L CODE_FL_05E5D2          ;$05C4DC |
     LDA.W Obj_VAR0,Y              ;$05C4E0 |
     JSL.L CODE_FL_05E645          ;$05C4E3 |
-    LDA.W #$A6F1                  ;$05C4E7 |
+    LDA.W #CODE_FL_00A6F1                  ;$05C4E7 |
     STA.W Obj_TickLoopCallback,Y  ;$05C4EA |
     LDA.W Obj_VAR3,Y              ;$05C4ED |
     CMP.W #$8000                  ;$05C4F0 |
@@ -7550,7 +7550,7 @@ DATA16_05C567:
     dw $B3E9,$B4CA                ;$05C567 |
 
 CODE_05C56B:
-    LDA.W #$A6F1                  ;$05C56B |
+    LDA.W #CODE_FL_00A6F1                  ;$05C56B |
     STA.W Obj_TickLoopCallback,Y  ;$05C56E |
     LDX.W Obj_VAR2,Y              ;$05C571 |
     LDA.W $76AF,X                 ;$05C574 |
@@ -7563,7 +7563,7 @@ CODE_05C56B:
     JML.L DestroyUsedObject       ;$05C588 |
 
 CODE_05C58C:
-    LDA.W #$A6F1                  ;$05C58C |
+    LDA.W #CODE_FL_00A6F1                  ;$05C58C |
     STA.W Obj_TickLoopCallback,Y  ;$05C58F |
     LDA.W #$C5C2                  ;$05C592 |
     LDX.W #$0005                  ;$05C595 |
@@ -7718,7 +7718,7 @@ CODE_05C6B2:
     LDA.W #$C720                  ;$05C6DE |
     LDX.W #$0005                  ;$05C6E1 |
     JSL.L CODE_FL_00E1B7          ;$05C6E4 |
-    LDA.W #$A6F1                  ;$05C6E8 |
+    LDA.W #CODE_FL_00A6F1                  ;$05C6E8 |
     STA.W Obj_TickLoopCallback,Y  ;$05C6EB |
     LDA.W #$0008                  ;$05C6EE |
     JSL.L CallRNG_ModA            ;$05C6F1 |
@@ -7760,7 +7760,7 @@ CODE_05C731:
     LDA.W #$5D78                  ;$05C74C |
     LDX.W #$00C5                  ;$05C74F |
     JSL.L SetObjSpriteMap          ;$05C752 |
-    LDA.W #$A6F1                  ;$05C756 |
+    LDA.W #CODE_FL_00A6F1                  ;$05C756 |
     STA.W Obj_TickLoopCallback,Y  ;$05C759 |
     LDA.W #$0800                  ;$05C75C |
     STA.W Obj_YSpeed,Y            ;$05C75F |
@@ -7795,7 +7795,7 @@ CODE_05C78D:
     STA.W Obj_YSpeed,Y            ;$05C7B0 |
     LDA.W #$0040                  ;$05C7B3 |
     STA.W Obj_ZLayer,Y            ;$05C7B6 |
-    LDA.W #$A6F1                  ;$05C7B9 |
+    LDA.W #CODE_FL_00A6F1                  ;$05C7B9 |
     STA.W Obj_TickLoopCallback,Y  ;$05C7BC |
     LDX.W Obj_VAR2,Y              ;$05C7BF |
     LDA.W $36FA,X                 ;$05C7C2 |
@@ -9449,7 +9449,7 @@ CODE_05D8E7:
     JSL.L SetObjSpriteMap          ;$05D8ED |
     LDA.W #$0076                  ;$05D8F1 |
     STA.W Obj_ZLayer,Y            ;$05D8F4 |
-    LDA.W #$A6EC                  ;$05D8F7 |
+    LDA.W #EndScript                  ;$05D8F7 |
     STA.W Obj_TickLoopCallback,Y  ;$05D8FA |
     LDA.W #$D950                  ;$05D8FD |
     LDX.W #$0005                  ;$05D900 |

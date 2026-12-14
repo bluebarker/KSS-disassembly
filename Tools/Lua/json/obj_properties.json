@@ -48,13 +48,13 @@
 
     "ObjCategories": [
         {"String":"inactive",          "Value":"0xFF",       "ObjTable": "N/A"},
-        {"String":"menu?",             "Value":"0x00",       "ObjTable": "N/A"},
+        {"String":"menu",              "Value":"0x00",       "ObjTable": "N/A"},
         {"String":"kirby",             "Value":"0x01",       "ObjTable": "N/A"},
         {"String":"helper",            "Value":"0x02",       "ObjTable": "N/A"},
         {"String":"helper spawn",      "Value":"0x03",       "ObjTable": "N/A"},
         {"String":"kirby projectile",  "Value":"0x05",       "ObjTable": "N/A"},
-        {"String":"enemy",             "Value":"0x09",       "ObjTable": "Enemies"},
-        {"String":"enemy projectile",  "Value":"0x0B",       "ObjTable": "EnemyProjectiles"},
+        {"String":"entity",            "Value":"0x09",       "ObjTable": "Enemies"},
+        {"String":"entity projectile", "Value":"0x0B",       "ObjTable": "EnemyProjectiles"},
         {"String":"warp star",         "Value":"0x0D",       "ObjTable": "N/A"},
         {"String":"selector",          "Value":"0x11",       "ObjTable": "N/A"}
     ],

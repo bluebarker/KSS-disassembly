@@ -25,7 +25,7 @@ DATA8_068074:
 DATA8_068078:
     db $81,$B6,$1F,$B6,$75,$B6    ;$068078 |
 
-DATA8_06807E:
+AS_Init_KirbyProj:
     db $15,$84,$AB,$16,$EC,$A6,$C0,$06;$06807E |
     db $81,$06,$21,$03,$0F,$3D,$12,$81;$068086 |
     db $2A,$AD,$06,$88,$3B,$8A,$B1,$8B;$06808E |
@@ -146,7 +146,7 @@ CODE_068282:
 
 CODE_068289:
     JSL.L CODE_FL_05E5D2          ;$068289 |
-    LDA.W #$A6FB                  ;$06828D |
+    LDA.W #CODE_FL_00A6FB                  ;$06828D |
     STA.W Obj_TickLoopCallback,Y  ;$068290 |
     LDA.W #$5BF0                  ;$068293 |
     LDX.W #$00C5                  ;$068296 |
@@ -5045,7 +5045,7 @@ CODE_06B4D9:
     LDA.W #$0001                  ;$06B4E3 |
     STA.W $7579                   ;$06B4E6 |
     STZ.W $757B                   ;$06B4E9 |
-    LDA.W #$A6EC                  ;$06B4EC |
+    LDA.W #EndScript                  ;$06B4EC |
     STA.W Obj_TickLoopCallback,Y  ;$06B4EF |
     LDA.W #$9AEA                  ;$06B4F2 |
     LDX.W #$00C5                  ;$06B4F5 |
@@ -11612,7 +11612,7 @@ CODE_06F1E3:
 
 
 CODE_06F1ED:
-    LDA.W #$A6EC                  ;$06F1ED |
+    LDA.W #EndScript                  ;$06F1ED |
     STA.W Obj_TickLoopCallback,X  ;$06F1F0 |
     JSL.L RemoveTickCallback_L    ;$06F1F3 |
     JSL.L DestroyObject_L         ;$06F1F7 |

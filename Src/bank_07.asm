@@ -270,7 +270,7 @@ CODE_8789F5:
     JML.L DestroyUsedObject       ;$078A73 |
 
 CODE_078A77:
-    LDA.W #$A6F1                  ;$078A77 |
+    LDA.W #CODE_FL_00A6F1                  ;$078A77 |
     STA.W Obj_TickLoopCallback,Y  ;$078A7A |
     LDA.W #$AB72                  ;$078A7D |
     STA.W Obj_DrawCallback,Y      ;$078A80 |
@@ -427,7 +427,7 @@ DATA16_078C3D:
     dw $0054                      ;$078C75 |
 
 CODE_078C77:
-    LDA.W #$A6F1                  ;$078C77 |
+    LDA.W #CODE_FL_00A6F1                  ;$078C77 |
     STA.W Obj_TickLoopCallback,Y  ;$078C7A |
     LDA.W #$AB72                  ;$078C7D |
     STA.W Obj_DrawCallback,Y      ;$078C80 |
@@ -452,7 +452,7 @@ CODE_078C77:
     JML.L DestroyUsedObject       ;$078CB9 |
 
 CODE_078CBD:
-    LDA.W #$A6F1                  ;$078CBD |
+    LDA.W #CODE_FL_00A6F1                  ;$078CBD |
     STA.W Obj_TickLoopCallback,Y  ;$078CC0 |
     LDA.W #$AB72                  ;$078CC3 |
     STA.W Obj_DrawCallback,Y      ;$078CC6 |

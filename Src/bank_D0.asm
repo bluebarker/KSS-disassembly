@@ -1,7 +1,7 @@
 
     ORG $D00000
 
-CODE_D00000:
+AS_Init_Entity:
     LDA.W #$FFFF                                               ;$D00000 |
     STA.W Obj_Pose,Y                                           ;$D00003 |
 
@@ -15,7 +15,7 @@ CODE_D00006:
 CODE_D00011:
     LDA.W #$AB84                                               ;$D00011 |
     STA.W Obj_DrawCallback,Y                                   ;$D00014 |
-    LDA.W #$A6FB                                               ;$D00017 |
+    LDA.W #CODE_FL_00A6FB                                               ;$D00017 |
     STA.W Obj_TickLoopCallback,Y                               ;$D0001A |
     JSL.L CODE_FL_00E465                                       ;$D0001D |
     LDA.W #$8F63                                               ;$D00021 |
@@ -302,9 +302,10 @@ PTR24_D0005B:
 CODE_D0035B:
     JML.L DestroyUsedObject                                    ;$D0035B |
 
+CODE_D0035F:
     LDA.W #$AB84                                               ;$D0035F |
     STA.W Obj_DrawCallback,Y                                   ;$D00362 |
-    LDA.W #$A6FB                                               ;$D00365 |
+    LDA.W #CODE_FL_00A6FB                                               ;$D00365 |
     STA.W Obj_TickLoopCallback,Y                               ;$D00368 |
     JSL.L CODE_FL_00E465                                       ;$D0036B |
     JSL.L CODE_FL_059701                                       ;$D0036F |
@@ -346,9 +347,11 @@ PTR24_D00399:
     dl $D57D4F                                                 ;$D003CC |
     dl $CF48FC                                                 ;$D003CF |
     dl $CF86C6                                                 ;$D003D2 |
+
+AS_Init_EntityProj:
     LDA.W #$AB84                                               ;$D003D5 |
     STA.W Obj_DrawCallback,Y                                   ;$D003D8 |
-    LDA.W #$A6FB                                               ;$D003DB |
+    LDA.W #CODE_FL_00A6FB                                               ;$D003DB |
     STA.W Obj_TickLoopCallback,Y                               ;$D003DE |
     JSL.L CODE_FL_00E465                                       ;$D003E1 |
     LDA.W #$8F63                                               ;$D003E5 |
@@ -3365,6 +3368,7 @@ CODE_FL_D0243D:
     LDY.B ObjCurrent                                           ;$D02467 |
     RTL                                                        ;$D02469 |
 
+CODE_D0246A:
     JSL.L CODE_FL_00E465                                       ;$D0246A |
     LDA.W Obj_VAR0,Y                                           ;$D0246E |
     CMP.W #$0004                                               ;$D02471 |
@@ -5609,10 +5613,10 @@ CODE_D03653:
     RTL                                                        ;$D03654 |
 
 PTR16_D03655:
-
     dw CODE_D03653,CODE_D03653,CODE_D03653,CODE_D03653         ;$D03655 |
     dw CODE_D03653,CODE_D0361C,CODE_D03653,CODE_D0361C         ;$D0365D |
     dw CODE_D03653,CODE_D03653,CODE_D03653                     ;$D03665 |
+
 CODE_FL_D0366B:
     LDX.W Obj_VAR2,Y                                           ;$D0366B |
     LDA.W Obj_Category,X                                       ;$D0366E |
@@ -6705,7 +6709,7 @@ CODE_D04061:
     LDA.W Obj_ScriptBank,Y                                     ;$D04067 |
     ORA.W #$8000                                               ;$D0406A |
     STA.W Obj_ScriptBank,Y                                     ;$D0406D |
-    LDA.W #$A6EC                                               ;$D04070 |
+    LDA.W #EndScript                                           ;$D04070 |
     STA.W Obj_TickLoopCallback,Y                               ;$D04073 |
     SEC                                                        ;$D04076 |
     RTL                                                        ;$D04077 |
@@ -6730,7 +6734,7 @@ CODE_D04094:
     LDA.W Obj_ScriptBank,Y                                     ;$D04097 |
     EOR.W #$8000                                               ;$D0409A |
     STA.W Obj_ScriptBank,Y                                     ;$D0409D |
-    LDA.W #$A6FB                                               ;$D040A0 |
+    LDA.W #CODE_FL_00A6FB                                      ;$D040A0 |
     STA.W Obj_TickLoopCallback,Y                               ;$D040A3 |
     SEC                                                        ;$D040A6 |
     RTL                                                        ;$D040A7 |
@@ -6873,24 +6877,31 @@ PTR16_D04351:
     dw CODE_D04359                                             ;$D04353 |
     dw CODE_D04359                                             ;$D04355 |
     dw CODE_D04ECB                                             ;$D04357 |
+
 CODE_D04359:
     LDA.B ScrapPointer1                                        ;$D04359 |
     LDX.B $16                                                  ;$D0435B |
-
     JSL.L CODE_FL_D020EE                                       ;$D0435D |
-    dw $438D,$438D,$4370,$437E                                 ;$D04361 |
-    dw $438D,$438C                                             ;$D04369 |
-    db $FF,$FF,$FF                                             ;$D0436D |
+
+    dw CODE_D0438D,CODE_D0438D,CODE_D04370,CODE_D0437E         ;$D04361 |
+    dw CODE_D0438D,CODE_D0438C                                 ;$D04369 |
+    dl $FFFFFF                                                 ;$D0436D |
+
+CODE_D04370:
     LDA.W #$42DA                                               ;$D04370 |
     STA.W Obj_ScriptAddress,Y                                  ;$D04373 |
     TYX                                                        ;$D04376 |
     STZ.W Obj_ScriptTimer,X                                    ;$D04377 |
     JML.L CODE_JL_D021C5                                       ;$D0437A |
+CODE_D0437E:
     LDA.W #$531B                                               ;$D0437E |
     LDX.W #$00D0                                               ;$D04381 |
     JSL.L CODE_FL_00E80F                                       ;$D04384 |
     JML.L CODE_JL_D021C5                                       ;$D04388 |
+CODE_D0438C:
     RTL                                                        ;$D0438C |
+
+CODE_D0438D:
     JSL.L CODE_FL_00E70E                                       ;$D0438D |
     JSL.L CODE_FL_00E758                                       ;$D04391 |
     LDA.W $77A6,Y                                              ;$D04395 |
@@ -7218,7 +7229,7 @@ CODE_D0463F:
     ORA.W #$FF00                                               ;$D0464B |
     STA.W $77A6,Y                                              ;$D0464E |
 CODE_D04651:
-    LDA.W #$A6EC                                               ;$D04651 |
+    LDA.W #EndScript                                               ;$D04651 |
     STA.W Obj_TickLoopCallback,Y                               ;$D04654 |
     JSL.L CODE_FL_00E47A                                       ;$D04657 |
     LDA.W $790E,Y                                              ;$D0465B |
@@ -7456,7 +7467,7 @@ CODE_D04893:
     LDA.W $78E6,Y                                              ;$D04893 |
     ORA.W #$0200                                               ;$D04896 |
     STA.W $78E6,Y                                              ;$D04899 |
-    LDA.W #$A6FB                                               ;$D0489C |
+    LDA.W #CODE_FL_00A6FB                                               ;$D0489C |
     STA.W Obj_TickLoopCallback,Y                               ;$D0489F |
     JSL.L CODE_FL_00E465                                       ;$D048A2 |
     LDA.W $77A6,Y                                              ;$D048A6 |
@@ -7634,7 +7645,7 @@ CODE_D04A22:
     ORA.W #$0200                                               ;$D04A25 |
     STA.W $78E6,Y                                              ;$D04A28 |
     JSL.L CODE_FL_00E465                                       ;$D04A2B |
-    LDA.W #$A6FB                                               ;$D04A2F |
+    LDA.W #CODE_FL_00A6FB                                               ;$D04A2F |
     STA.W Obj_TickLoopCallback,Y                               ;$D04A32 |
     LDA.W $77A6,Y                                              ;$D04A35 |
     AND.W #$00FF                                               ;$D04A38 |
@@ -7804,7 +7815,7 @@ CODE_D04B9B:
     ORA.W #$0200                                               ;$D04B9E |
     STA.W $78E6,Y                                              ;$D04BA1 |
     JSL.L CODE_FL_00E465                                       ;$D04BA4 |
-    LDA.W #$A6FB                                               ;$D04BA8 |
+    LDA.W #CODE_FL_00A6FB                                               ;$D04BA8 |
     STA.W Obj_TickLoopCallback,Y                               ;$D04BAB |
     LDA.W $77A6,Y                                              ;$D04BAE |
     AND.W #$00FF                                               ;$D04BB1 |
@@ -7996,7 +8007,7 @@ CODE_D04D5F:
     LDA.W $78E6,Y                                              ;$D04D5F |
     ORA.W #$0200                                               ;$D04D62 |
     STA.W $78E6,Y                                              ;$D04D65 |
-    LDA.W #$A6FB                                               ;$D04D68 |
+    LDA.W #CODE_FL_00A6FB                                               ;$D04D68 |
     STA.W Obj_TickLoopCallback,Y                               ;$D04D6B |
     JSL.L CODE_FL_00E465                                       ;$D04D6E |
     LDA.W $77A6,Y                                              ;$D04D72 |
@@ -8624,7 +8635,7 @@ CODE_D05384:
     TAX                                                        ;$D05398 |
     LDA.L DATA16_D05437,X                                      ;$D05399 |
     JSL.L CODE_FL_00E4F2                                       ;$D0539D |
-    LDA.W #$A6F1                                               ;$D053A1 |
+    LDA.W #CODE_FL_00A6F1                                      ;$D053A1 |
     STA.W Obj_TickLoopCallback,Y                               ;$D053A4 |
     LDA.W #$53B0                                               ;$D053A7 |
     STA.W Obj_VAR6,Y                                           ;$D053AA |
@@ -8711,7 +8722,7 @@ CODE_D05465:
     STA.W Obj_DrawCallback,Y                                   ;$D05468 |
 
 CODE_D0546B:
-    LDA.W #$A6FB                                               ;$D0546B |
+    LDA.W #CODE_FL_00A6FB                                               ;$D0546B |
     STA.W Obj_TickLoopCallback,Y                               ;$D0546E |
     JSL.L CODE_FL_00E091                                       ;$D05471 |
     JSL.L CODE_FL_D0184E                                       ;$D05475 |
@@ -9104,7 +9115,7 @@ CODE_D05821:
     STA.W Obj_VAR6,Y                                           ;$D05828 |
     JMP.W CODE_D0463F                                          ;$D0582B |
 
-    LDA.W #$A6FB                                               ;$D0582E |
+    LDA.W #CODE_FL_00A6FB                                               ;$D0582E |
     STA.W Obj_TickLoopCallback,Y                               ;$D05831 |
     TYX                                                        ;$D05834 |
     STZ.W $78E6,X                                              ;$D05835 |
@@ -9215,7 +9226,7 @@ CODE_D05911:
     JSL.L CODE_FL_D0933C                                       ;$D0591D |
     LDA.W #$AB78                                               ;$D05921 |
     STA.W Obj_DrawCallback,Y                                   ;$D05924 |
-    LDA.W #$A6FB                                               ;$D05927 |
+    LDA.W #CODE_FL_00A6FB                                               ;$D05927 |
     STA.W Obj_TickLoopCallback,Y                               ;$D0592A |
     JSL.L CODE_FL_00E465                                       ;$D0592D |
     JSL.L CODE_FL_D02784                                       ;$D05931 |
@@ -9561,7 +9572,7 @@ CODE_FL_D05BBB:
     STA.W Obj_TickCallbackBank,X                               ;$D05BC7 |
     LDA.W #$B19E                                               ;$D05BCA |
     STA.W Obj_DrawCallback,X                                   ;$D05BCD |
-    LDA.W #$A6EC                                               ;$D05BD0 |
+    LDA.W #EndScript                                               ;$D05BD0 |
     STA.W Obj_TickLoopCallback,X                               ;$D05BD3 |
     LDA.W Obj_XPositionMirror,Y                                ;$D05BD6 |
     STA.W Obj_XPositionMirror,X                                ;$D05BD9 |
@@ -9953,7 +9964,7 @@ CODE_D05F4F:
     STA.W $77A6,Y                                              ;$D05F52 |
 
 CODE_D05F55:
-    LDA.W #$E8C1                                               ;$D05F55 |
+    LDA.W #CODE_FL_00E8C1                                               ;$D05F55 |
     STA.W Obj_TickLoopCallback,Y                               ;$D05F58 |
     JSL.L CODE_FL_00E465                                       ;$D05F5B |
     LDA.W #$FFE2                                               ;$D05F5F |
@@ -9963,7 +9974,7 @@ CODE_D05F66:
     JSL.L CODE_FL_00E091                                       ;$D05F66 |
     BRA CODE_D05F66                                            ;$D05F6A |
 CODE_D05F6C:
-    LDA.W #$E8C1                                               ;$D05F6C |
+    LDA.W #CODE_FL_00E8C1                                               ;$D05F6C |
     STA.W Obj_TickLoopCallback,Y                               ;$D05F6F |
     LDA.W #$0006                                               ;$D05F72 |
     STA.W $77A6,Y                                              ;$D05F75 |
@@ -9994,7 +10005,7 @@ CODE_D05FBF:
     BRA CODE_D05FBF                                            ;$D05FC3 |
 
 CODE_D05FC5:
-    LDA.W #$E8C1                                               ;$D05FC5 |
+    LDA.W #CODE_FL_00E8C1                                               ;$D05FC5 |
     STA.W Obj_TickLoopCallback,Y                               ;$D05FC8 |
     LDA.W #$0007                                               ;$D05FCB |
     STA.W $77A6,Y                                              ;$D05FCE |
@@ -10023,7 +10034,7 @@ CODE_D05FFC:
 
 CODE_D0600D:
     JSL.L CODE_FL_059479                                       ;$D0600D |
-    LDA.W #$E879                                               ;$D06011 |
+    LDA.W #CODE_FL_00E879                                               ;$D06011 |
     STA.W Obj_TickLoopCallback,Y                               ;$D06014 |
     LDA.W #$0008                                               ;$D06017 |
     STA.W $77A6,Y                                              ;$D0601A |
@@ -10486,7 +10497,7 @@ CODE_D063E3:
 
 CODE_D06435:
     JSL.L CODE_FL_0597A0                                       ;$D06435 |
-    LDA.W #$E8C1                                               ;$D06439 |
+    LDA.W #CODE_FL_00E8C1                                               ;$D06439 |
     STA.W Obj_TickLoopCallback,Y                               ;$D0643C |
     LDA.W #$0004                                               ;$D0643F |
     STA.W $77A6,Y                                              ;$D06442 |
@@ -10510,7 +10521,7 @@ CODE_D06463:
 
 CODE_D06474:
     JSL.L CODE_FL_059479                                       ;$D06474 |
-    LDA.W #$E8C1                                               ;$D06478 |
+    LDA.W #CODE_FL_00E8C1                                               ;$D06478 |
     STA.W Obj_TickLoopCallback,Y                               ;$D0647B |
     LDA.W #$0005                                               ;$D0647E |
     STA.W $77A6,Y                                              ;$D06481 |
@@ -10526,7 +10537,7 @@ CODE_D0649C:
     JSL.L CODE_FL_00E091                                       ;$D0649C |
     BRA CODE_D0649C                                            ;$D064A0 |
 CODE_D064A2:
-    LDA.W #$E8C1                                               ;$D064A2 |
+    LDA.W #CODE_FL_00E8C1                                               ;$D064A2 |
     STA.W Obj_TickLoopCallback,Y                               ;$D064A5 |
     LDA.W #$0006                                               ;$D064A8 |
     STA.W $77A6,Y                                              ;$D064AB |
@@ -10537,7 +10548,7 @@ CODE_D064B4:
     JSL.L CODE_FL_00E091                                       ;$D064B4 |
     BRA CODE_D064B4                                            ;$D064B8 |
 CODE_D064BA:
-    LDA.W #$E8C1                                               ;$D064BA |
+    LDA.W #CODE_FL_00E8C1                                               ;$D064BA |
     STA.W Obj_TickLoopCallback,Y                               ;$D064BD |
     LDA.W #$0007                                               ;$D064C0 |
     STA.W $77A6,Y                                              ;$D064C3 |
@@ -11220,7 +11231,7 @@ CODE_D06A36:
     JML.L CODE_JL_D092EB                                       ;$D06A70 |
 
 CODE_D06A74:
-    LDA.W #$E8C1                                               ;$D06A74 |
+    LDA.W #CODE_FL_00E8C1                                               ;$D06A74 |
     STA.W Obj_TickLoopCallback,Y                               ;$D06A77 |
     LDA.W #$0004                                               ;$D06A7A |
     STA.W $77A6,Y                                              ;$D06A7D |
@@ -11251,7 +11262,7 @@ CODE_D06AB2:
     SEP #$20                                                   ;$D06AB7 |
     STZ.W $786E,X                                              ;$D06AB9 |
     REP #$20                                                   ;$D06ABC |
-    LDA.W #$E8C1                                               ;$D06ABE |
+    LDA.W #CODE_FL_00E8C1                                               ;$D06ABE |
     STA.W Obj_TickLoopCallback,Y                               ;$D06AC1 |
     LDA.W #$0005                                               ;$D06AC4 |
     STA.W $77A6,Y                                              ;$D06AC7 |
@@ -11328,7 +11339,7 @@ CODE_D06B7B:
     SEP #$20                                                   ;$D06B80 |
     STZ.W $786E,X                                              ;$D06B82 |
     REP #$20                                                   ;$D06B85 |
-    LDA.W #$E8C1                                               ;$D06B87 |
+    LDA.W #CODE_FL_00E8C1                                               ;$D06B87 |
     STA.W Obj_TickLoopCallback,Y                               ;$D06B8A |
     LDA.W #$0008                                               ;$D06B8D |
     STA.W $77A6,Y                                              ;$D06B90 |
@@ -11685,7 +11696,7 @@ CODE_D06E82:
     LDA.W #$AB78                                               ;$D06E86 |
     STA.W Obj_DrawCallback,Y                                   ;$D06E89 |
     JSL.L CODE_FL_0597A0                                       ;$D06E8C |
-    LDA.W #$E8C1                                               ;$D06E90 |
+    LDA.W #CODE_FL_00E8C1                                               ;$D06E90 |
     STA.W Obj_TickLoopCallback,Y                               ;$D06E93 |
     LDA.W #$0004                                               ;$D06E96 |
     STA.W $77A6,Y                                              ;$D06E99 |
@@ -11699,7 +11710,7 @@ CODE_D06EA7:
 CODE_D06EAD:
     LDA.W #$AB78                                               ;$D06EAD |
     STA.W Obj_DrawCallback,Y                                   ;$D06EB0 |
-    LDA.W #$E8C1                                               ;$D06EB3 |
+    LDA.W #CODE_FL_00E8C1                                               ;$D06EB3 |
     STA.W Obj_TickLoopCallback,Y                               ;$D06EB6 |
     LDA.W #$0005                                               ;$D06EB9 |
     STA.W $77A6,Y                                              ;$D06EBC |
@@ -11712,7 +11723,7 @@ CODE_D06EC5:
 CODE_D06ECB:
     LDA.W #$AB78                                               ;$D06ECB |
     STA.W Obj_DrawCallback,Y                                   ;$D06ECE |
-    LDA.W #$E8C1                                               ;$D06ED1 |
+    LDA.W #CODE_FL_00E8C1                                               ;$D06ED1 |
     STA.W Obj_TickLoopCallback,Y                               ;$D06ED4 |
     LDA.W #$0006                                               ;$D06ED7 |
     STA.W $77A6,Y                                              ;$D06EDA |
@@ -11984,7 +11995,7 @@ CODE_D07127:
 CODE_D07138:
     JSL.L CODE_FL_059479                                       ;$D07138 |
     JSL.L CODE_FL_0597A0                                       ;$D0713C |
-    LDA.W #$E8C1                                               ;$D07140 |
+    LDA.W #CODE_FL_00E8C1                                               ;$D07140 |
     STA.W Obj_TickLoopCallback,Y                               ;$D07143 |
     LDA.W #$0004                                               ;$D07146 |
     STA.W $77A6,Y                                              ;$D07149 |
@@ -12116,7 +12127,7 @@ CODE_D07232:
 CODE_D07236:
     JSL.L CODE_FL_D090BA                                       ;$D07236 |
     JSL.L CODE_FL_0597A0                                       ;$D0723A |
-    LDA.W #$E8C1                                               ;$D0723E |
+    LDA.W #CODE_FL_00E8C1                                               ;$D0723E |
     STA.W Obj_TickLoopCallback,Y                               ;$D07241 |
     LDA.W #$0012                                               ;$D07244 |
     JSL.L CODE_FL_D03A2F                                       ;$D07247 |
@@ -12135,7 +12146,7 @@ CODE_D0725F:
     BNE CODE_D07283                                            ;$D07265 |
     LDA.W #$AB78                                               ;$D07267 |
     STA.W Obj_DrawCallback,Y                                   ;$D0726A |
-    LDA.W #$A6FB                                               ;$D0726D |
+    LDA.W #CODE_FL_00A6FB                                               ;$D0726D |
     STA.W Obj_TickLoopCallback,Y                               ;$D07270 |
     JSL.L CODE_FL_00E465                                       ;$D07273 |
     BRA CODE_D072B1                                            ;$D07277 |
@@ -12630,7 +12641,7 @@ CODE_D0778C:
     REP #$20                                                   ;$D0778C |
     LDA.W #$0030                                               ;$D0778E |
     JSL.L CODE_FL_00E17F                                       ;$D07791 |
-    LDA.W #$A6FB                                               ;$D07795 |
+    LDA.W #CODE_FL_00A6FB                                               ;$D07795 |
     STA.W Obj_TickLoopCallback,Y                               ;$D07798 |
     JSL.L CODE_FL_00E465                                       ;$D0779B |
     LDA.W #$0014                                               ;$D0779F |
@@ -13383,7 +13394,7 @@ CODE_D07D1C:
     JML.L CODE_JL_D092EB                                       ;$D07D73 |
 
 CODE_D07D77:
-    LDA.W #$E8C1                                               ;$D07D77 |
+    LDA.W #CODE_FL_00E8C1                                               ;$D07D77 |
     STA.W Obj_TickLoopCallback,Y                               ;$D07D7A |
     LDA.W #$0004                                               ;$D07D7D |
     STA.W $77A6,Y                                              ;$D07D80 |
@@ -18829,7 +18840,7 @@ CODE_D0B020:
     JSL.L CODE_FL_00E091                                       ;$D0B020 |
     LDA.W Obj_VAR6,Y                                           ;$D0B024 |
     BEQ CODE_D0B020                                            ;$D0B027 |
-    LDA.W #$A6EC                                               ;$D0B029 |
+    LDA.W #EndScript                                               ;$D0B029 |
     STA.W Obj_TickLoopCallback,Y                               ;$D0B02C |
     STA.W Obj_VAR5,Y                                           ;$D0B02F |
     JSL.L CODE_FL_00E465                                       ;$D0B032 |
@@ -18862,7 +18873,7 @@ CODE_D0B068:
     LDX.W Obj_VAR2,Y                                           ;$D0B06E |
     LDA.W Obj_VAR2,X                                           ;$D0B071 |
     TAX                                                        ;$D0B074 |
-    LDA.W #$A6EC                                               ;$D0B075 |
+    LDA.W #EndScript                                               ;$D0B075 |
     CMP.W Obj_TickLoopCallback,X                               ;$D0B078 |
     BNE CODE_D0B082                                            ;$D0B07B |
     STA.W Obj_TickLoopCallback,Y                               ;$D0B07D |
@@ -19037,7 +19048,7 @@ CODE_D0B205:
     JSL.L CODE_FL_00E091                                       ;$D0B205 |
     LDA.W Obj_VAR6,Y                                           ;$D0B209 |
     BEQ CODE_D0B205                                            ;$D0B20C |
-    LDA.W #$A6EC                                               ;$D0B20E |
+    LDA.W #EndScript                                               ;$D0B20E |
     STA.W Obj_TickLoopCallback,Y                               ;$D0B211 |
     STA.W Obj_VAR5,Y                                           ;$D0B214 |
     JSL.L CODE_FL_00E465                                       ;$D0B217 |
@@ -19056,10 +19067,10 @@ CODE_D0B232:
     LDX.W Obj_VAR2,Y                                           ;$D0B238 |
     LDA.W Obj_VAR2,X                                           ;$D0B23B |
     TAX                                                        ;$D0B23E |
-    LDA.W #$A6EC                                               ;$D0B23F |
+    LDA.W #EndScript                                               ;$D0B23F |
     CMP.W Obj_TickLoopCallback,X                               ;$D0B242 |
     BNE CODE_D0B24F                                            ;$D0B245 |
-    LDA.W #$A6EC                                               ;$D0B247 |
+    LDA.W #EndScript                                               ;$D0B247 |
     STA.W Obj_TickLoopCallback,Y                               ;$D0B24A |
     BRA CODE_D0B255                                            ;$D0B24D |
 
@@ -20452,7 +20463,7 @@ CODE_D0BE0B:
     STA.W Obj_YPosition,Y                                      ;$D0BE23 |
     STA.W Obj_YPositionMirror,Y                                ;$D0BE26 |
     JSL.L CODE_FL_00E465                                       ;$D0BE29 |
-    LDA.W #$A6FB                                               ;$D0BE2D |
+    LDA.W #CODE_FL_00A6FB                                               ;$D0BE2D |
     STA.W Obj_TickLoopCallback,Y                               ;$D0BE30 |
     LDA.W #$C022                                               ;$D0BE33 |
     LDX.W #$00D0                                               ;$D0BE36 |
@@ -20517,7 +20528,7 @@ CODE_D0BEC7:
     TXY                                                        ;$D0BED6 |
     LDA.W #$0009                                               ;$D0BED7 |
     JSL.L CODE_FL_D018A9                                       ;$D0BEDA |
-    LDA.W #$A6FB                                               ;$D0BEDE |
+    LDA.W #CODE_FL_00A6FB                                               ;$D0BEDE |
     STA.W Obj_TickLoopCallback,Y                               ;$D0BEE1 |
     JSL.L CODE_FL_00E465                                       ;$D0BEE4 |
     LDA.W #$FFFF                                               ;$D0BEE8 |
@@ -20873,7 +20884,7 @@ CODE_D0C1DC:
     STA.W Obj_YPosition,Y                                      ;$D0C1F4 |
     STA.W Obj_YPositionMirror,Y                                ;$D0C1F7 |
     JSL.L CODE_FL_00E465                                       ;$D0C1FA |
-    LDA.W #$A6FB                                               ;$D0C1FE |
+    LDA.W #CODE_FL_00A6FB                                               ;$D0C1FE |
     STA.W Obj_TickLoopCallback,Y                               ;$D0C201 |
     LDA.W #$C3A7                                               ;$D0C204 |
     LDX.W #$00D0                                               ;$D0C207 |
@@ -20939,7 +20950,7 @@ CODE_D0C295:
     TXY                                                        ;$D0C2A4 |
     LDA.W #$0009                                               ;$D0C2A5 |
     JSL.L CODE_FL_D018A9                                       ;$D0C2A8 |
-    LDA.W #$A6FB                                               ;$D0C2AC |
+    LDA.W #CODE_FL_00A6FB                                               ;$D0C2AC |
     STA.W Obj_TickLoopCallback,Y                               ;$D0C2AF |
     JSL.L CODE_FL_00E465                                       ;$D0C2B2 |
     LDA.W #$FFFF                                               ;$D0C2B6 |
@@ -21278,7 +21289,7 @@ CODE_D0C587:
 
 CODE_D0C597:
     JSL.L CODE_FL_00E465                                       ;$D0C597 |
-    LDA.W #$A6FB                                               ;$D0C59B |
+    LDA.W #CODE_FL_00A6FB                                               ;$D0C59B |
     STA.W Obj_TickLoopCallback,Y                               ;$D0C59E |
     LDX.W Obj_VAR2,Y                                           ;$D0C5A1 |
     STX.B $2A                                                  ;$D0C5A4 |
@@ -22043,6 +22054,7 @@ CODE_FL_D0CCB0:
     LDX.W #$00E1                                               ;$D0CCBF |
     JML.L CODE_FL_009AEB                                       ;$D0CCC2 |
 
+CODE_D0CCC6:
     JSL.L CODE_FL_00E1BF                                       ;$D0CCC6 |
     LDA.W #$9AEA                                               ;$D0CCCA |
     LDX.W #$00C5                                               ;$D0CCCD |
@@ -25870,7 +25882,7 @@ CODE_FL_D0F0D4:
     AND.W #$00FF                                               ;$D0F0EE |
     TAX                                                        ;$D0F0F1 |
     LDA.W Obj_TickLoopCallback,Y                               ;$D0F0F2 |
-    CMP.W #$A6EC                                               ;$D0F0F5 |
+    CMP.W #EndScript                                               ;$D0F0F5 |
     BEQ CODE_D0F0FD                                            ;$D0F0F8 |
     STA.W $7794,X                                              ;$D0F0FA |
 

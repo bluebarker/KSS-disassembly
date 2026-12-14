@@ -1493,7 +1493,7 @@ ObjVar4_Temp: skip 2
 
 ; === $00600A ===
 ; 2 bytes
-; The index of the default script in AS_Script_Pointers
+; The index of the default script in AS_Init_Pointers
 ; Written to Obj_Category, activating the object slot
 ObjID_Temp: skip 2
 
@@ -1589,7 +1589,7 @@ skip 2
 ; === $00623C ===
 ; 2 Bytes
 ; Can be understood as the object's category
-; Index for the object's default script in AS_Script_Pointers
+; Index for the object's default script in AS_Init_Pointers
 ; Also determines if an object slot is in use (FFFF means it's free)
 ; Part of the object variable pointer table at $008D6F
 Obj_Category: skip !Max_Obj_Count*2
@@ -1681,9 +1681,9 @@ Obj_ScriptAddress: skip !Max_Obj_Count*2
 ; === $006818 ===
 ; Script program bank
 ; Extra flags in high byte: 
-; - 80: skip a bunch of processing
-; - 40: "Script" is actually "native ASM" (directly calls routines to wait/yield, etc)
-; - 20: ActionScript/ASM runs on the S-CPU
+!AS_RunOnSCPU       = %00100000     ; - 20: ActionScript/ASM runs on the S-CPU
+!AS_RunAsASM        = %01000000     ; - 40: "Script" is actually "native ASM" (directly calls routines to wait/yield, etc)
+!AS_SkipProcessing  = %10000000     ; - 80: skip a bunch of processing
 Obj_ScriptBank: skip !Max_Obj_Count*2
 
 ; === $006892 ===

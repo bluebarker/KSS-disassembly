@@ -2,7 +2,7 @@
     ORG $048000
 
 
-DATA8_048000:
+AS_Init_HelperSpawn:
     db $16,$EC,$A6,$40,$FF,$1B,$86,$73;$048000 |
     db $00,$FF,$02,$01,$03,$11,$80,$04;$048008 |
     db $01                        ;$048010 |
@@ -88,7 +88,7 @@ DATA8_0480E6:
     STA.W Obj_TickCallbackAddr,Y  ;$0480F9 |
     RTL                           ;$0480FC |
 
-DATA8_0480FD:
+AS_Init_Helper:
     db $33,$7C,$00,$18,$0B,$74,$11,$0B;$0480FD |
     db $81,$03,$E2,$81,$04,$01,$03,$51;$048105 |
     db $8A,$03,$01,$C0,$22,$81,$04,$15;$04810D |
@@ -227,7 +227,7 @@ CODE_FL_04821F:
     JSL.L CODE_FL_03AD1A          ;$048252 |
     JSL.L CODE_FL_03AD32          ;$048256 |
     JSL.L CODE_FL_03ACF8          ;$04825A |
-    LDA.W #$A6EC                  ;$04825E |
+    LDA.W #EndScript                  ;$04825E |
     STA.W Obj_TickLoopCallback,Y  ;$048261 |
     LDA.W #$B19E                  ;$048264 |
     STA.W Obj_DrawCallback,Y      ;$048267 |

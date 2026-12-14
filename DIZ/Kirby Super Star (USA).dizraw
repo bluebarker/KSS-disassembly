@@ -4327,13 +4327,13 @@
           <Value exs:type="ns1:Label" Name="PTR24_00B84F" Comment="" />
         </sys:Item>
         <sys:Item Key="47253">
-          <Value exs:type="ns1:Label" Name="AS_Script_Pointers" Comment="" />
+          <Value exs:type="ns1:Label" Name="AS_Init_Pointers" Comment="" />
         </sys:Item>
         <sys:Item Key="47255">
           <Value exs:type="ns1:Label" Name="PTR24_00B897" Comment="" />
         </sys:Item>
         <sys:Item Key="47601">
-          <Value exs:type="ns1:Label" Name="AS_Script_Pointers_index57" Comment="" />
+          <Value exs:type="ns1:Label" Name="AS_Init_Pointers_index57" Comment="" />
         </sys:Item>
         <sys:Item Key="48169">
           <Value exs:type="ns1:Label" Name="CODE_FL_00BC29" Comment="" />
@@ -4387,7 +4387,7 @@
           <Value exs:type="ns1:Label" Name="CODE_FL_00BD7B" Comment="" />
         </sys:Item>
         <sys:Item Key="48514">
-          <Value exs:type="ns1:Label" Name="AS_Script_0000" Comment="" />
+          <Value exs:type="ns1:Label" Name="AS_Init_Menu" Comment="" />
         </sys:Item>
         <sys:Item Key="48544">
           <Value exs:type="ns1:Label" Name="AS_MainIntroCutscene" Comment="" />
@@ -11593,7 +11593,7 @@
           <Value exs:type="ns1:Label" Name="Empty01FFE7" Comment="" />
         </sys:Item>
         <sys:Item Key="163840">
-          <Value exs:type="ns1:Label" Name="DATA8_028000" Comment="" />
+          <Value exs:type="ns1:Label" Name="AS_Init_Kirby" Comment="" />
         </sys:Item>
         <sys:Item Key="163893">
           <Value exs:type="ns1:Label" Name="CODE_028035" Comment="" />
