@@ -1075,7 +1075,7 @@ Current_Room_x4: skip 2
 ; 4 bytes
 ; Long pointer to room data. 
 ; The address written here is read from the start of bank $FF.
-skip 4
+RoomDataAddr: skip 4
 
 ; 32FA - 3308 are all 4-byte-long pointers to data.
 
@@ -1392,7 +1392,7 @@ Scratch5: skip 2
 Scratch6: skip 2
 Scratch7: skip 2
 
-; === $003710 - $003714 ===
+; === $003710 - $003713 ===
 ; Used to calculate something with Kirby's X and Y positions?
 ; Read/written at $06E878
 skip 4

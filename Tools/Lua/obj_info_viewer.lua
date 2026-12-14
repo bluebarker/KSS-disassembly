@@ -22,6 +22,8 @@ Obj_CopyAbilityTable = tonumber(j.RAM.ObjCopyAbilityTable)
 Obj_Slot = 0x01
 Keypress = 0
 Keytarget = 1
+ToggleKeypress = 0
+CurrentView = 0
 
 -- make every starting letter capital in a word
 function capitalizeWords(str)
@@ -30,7 +32,29 @@ function capitalizeWords(str)
     end)
 end
 
+-- draw all info onto the screen
+function drawText(text, color)
+	-- text shadow
+	emu.drawString(2,9,text,0x7F000000,0xFF000000)
+	emu.drawString(1,9,text,0x7F000000,0xFF000000)
+	-- white text
+	emu.drawString(1,8,text,color,0xAF000000)
+end
+
+-- function for input code
 function handleInput()
+
+	-- makes it so holding a directional input gradually scrolls through the list
+	function handleInputHold()
+		Keypress = Keypress + .1
+		if Keypress >= Keytarget then
+			Keypress = 0
+			Keytarget = Keytarget - (Keytarget/10) 
+		end
+	end
+
+	TempActive = 0xFFFF
+	
 	-- find next active object
 	-- shift left
 	if emu.isKeyPressed("Page Up") then
@@ -43,11 +67,8 @@ function handleInput()
 				end
 			end
 		end
-		Keypress = Keypress + .1
-		if Keypress >= Keytarget then
-			Keypress = 0
-			Keytarget = Keytarget - (Keytarget/10) 
-		end		
+		handleInputHold()
+		
 	-- shift right
 	elseif emu.isKeyPressed("Page Down") then
 		if Keypress == 0 and Obj_Slot < 0x3C then
@@ -59,11 +80,7 @@ function handleInput()
 				end			
 			end
 		end
-		Keypress = Keypress + .1
-		if Keypress >= Keytarget then
-			Keypress = 0
-			Keytarget = Keytarget - (Keytarget/10) 
-		end		
+		handleInputHold()
 		
 	-- shift to next object slot
 	-- shift left
@@ -71,36 +88,42 @@ function handleInput()
 		if Keypress == 0 and Obj_Slot > 0x00 then
 			Obj_Slot = Obj_Slot - 0x01
 		end
-		Keypress = Keypress + .1
-		if Keypress >= Keytarget then
-			Keypress = 0
-			Keytarget = Keytarget - (Keytarget/10) 
-		end
+		handleInputHold()
 	-- shift right
 	elseif emu.isKeyPressed(".") then
 		if Keypress == 0 and Obj_Slot < 0x3C then
 			Obj_Slot = Obj_Slot + 0x01
 		end
 		Keypress = Keypress + .1
-		if Keypress >= Keytarget then
-			Keypress = 0
-			Keytarget = Keytarget - (Keytarget/10)
-		end		
+		handleInputHold()
+
+	-- press key to toggle different view 
+	elseif emu.isKeyPressed("Home") then
+		if ToggleKeypress == 0 then
+			ToggleKeypress = 1
+			CurrentView = CurrentView + 1
+			if CurrentView > 1 then
+				CurrentView = 0
+			end
+		end
+
+	-- no keys pressed
 	else 
 		Keypress = 0
 		Keytarget = 1
+		ToggleKeypress = 0
 	end
 end
 
-function getObjID()
+function getObjID(objbyte)
 	-- VAR0 is basically the "Object's ID"
 	-- This value consists of two bytes
-	VAR0 = emu.read( Obj_VAR0 + ByteObj_Slot + 0x01, Memory )
+	VAR0 = emu.read( Obj_VAR0 + objbyte + 0x01, Memory )
 	VAR0Display = string.format("%02X", VAR0)
 	
 	-- The lower byte of Var0 is the objects "category"
 	-- AKA what ActionScript script it starts with
-	CurrentCat = emu.read16( Obj_Category + ByteObj_Slot, Memory )
+	CurrentCat = emu.read16( Obj_Category + objbyte, Memory )
 	-- Display category as bytes by default
 	DisplayCat = string.format("%02X", CurrentCat)
 
@@ -126,11 +149,10 @@ function getObjID()
 			end
 		end
 	end
-	
 end
 
-function getObjVars()
-	VAR1 = emu.read( Obj_VAR1 + (ByteObj_Slot+0x01), Memory )
+function getObjVars(objbyte)
+	VAR1 = emu.read( Obj_VAR1 + (objbyte+0x01), Memory )
 
 	for _, row in ipairs(ObjFacing) do
 		if VAR1 == row.Value then
@@ -138,10 +160,9 @@ function getObjVars()
 			break 
 		end
 	end
-	
 end
 
-function getObjAbility()
+function getObjAbility(objbyte)
 	Copy = emu.read( Obj_CopyAbilityTable + VAR0, Memory )
 	CopyMatch = false
 	
@@ -156,26 +177,19 @@ function getObjAbility()
 	if not CopyMatch then
 		Copy = string.format("%02X", Copy)
 	end
-
 end
 
--- Main loop
-function everyFrame()
+-- Presents a singular object at a time
+function drawSingleObject()
 
-	TempActive = 0xFFFF
-
-	-- for shifting between different objects
-	handleInput()
-	
 	-- get byte offset to read object tables from
 	ByteObj_Slot = Obj_Slot*0x02
 	
 	-- retrieve a bunch of object info
-	getObjID()
-	getObjVars()
-	getObjAbility()
+	getObjID(ByteObj_Slot)
+	getObjVars(ByteObj_Slot)
+	getObjAbility(ByteObj_Slot)
 
-	-- Draw object info
 	Memory = emu.memType.sa1Memory
 	ObjProperties = {}
 	ObjProperties[1] = { "[" .. string.format("%02X", Obj_Slot ) .. "] ", DisplayCat .. " | " .. "Type: " .. VAR0Display .. " (" .. string.format("%02X", emu.read( Obj_VAR0 + ByteObj_Slot, Memory ) ) .. ")" }
@@ -203,7 +217,6 @@ function everyFrame()
 	ObjProperties[23] = { "Table61BC: ", string.format("%02X", emu.read16( 0x0061BC + ByteObj_Slot, Memory ) ) }
 	ObjProperties[24] = { "Table62BC: ", string.format("%02X", emu.read16( 0x0062BC + ByteObj_Slot, Memory ) ) }
 	
-	
 	Obj_String = ""
 	for _, row in ipairs(ObjProperties) do
 		Obj_String = Obj_String .. row[1] .. row[2] .. "\n"
@@ -216,17 +229,45 @@ function everyFrame()
 		TextColor = 0x908a99
 	end
 	
-	--emu.drawString(1,8,Obj_String,0x7F000000,0xFF000000)
-	--emu.drawString(3,8,Obj_String,0x7F000000,0xFF000000)
-	--emu.drawString(1,10,Obj_String,0x7F000000,0xFF000000)
-	emu.drawString(2,9,Obj_String,0x7F000000,0xFF000000)
+	drawText(Obj_String, TextColor, 0)
+end
+
+-- Shows all active objects in a list
+function drawAllObjects()
+
+	OutputText = ""
 	
-	--emu.drawString(2,8,Obj_String,0x7F000000,0xFF000000)
-	emu.drawString(1,9,Obj_String,0x7F000000,0xFF000000)
-	--emu.drawString(1,9,Obj_String,0x7F000000,0xFF000000)
-	--emu.drawString(3,9,Obj_String,0x7F000000,0xFF000000)
+	-- go through every object slot
+	for i = 0x00, 0x3C, 0x01 do
+		ByteObj_Slot = i*0x02
+		ObjActive = emu.read16( Obj_Category + ByteObj_Slot, Memory )
+		-- print object info if it is active
+		if ObjActive ~= 0xFFFF then
+			getObjID(ByteObj_Slot)
+			getObjVars(ByteObj_Slot)
+			getObjAbility(ByteObj_Slot)
+		
+			OutputText = OutputText .. "[" .. string.format("%02X", i ) .. "] " .. DisplayCat .. " | " .. VAR0Display .. " (" .. string.format("%02X", emu.read( Obj_VAR0 + ByteObj_Slot, Memory ) ) .. ")\n"
+		end
+	end
 	
-	emu.drawString(1,8,Obj_String,TextColor,0xAF000000)
+	drawText(OutputText, 0xFFFFFF)
+	
+end
+
+
+-- Main loop
+function everyFrame()
+
+	-- for shifting between different objects and toggling views
+	handleInput()
+
+	-- Draw object info
+	if CurrentView == 0 then
+		drawSingleObject()
+	elseif CurrentView == 1 then
+		drawAllObjects()
+	end
 
 end
 

@@ -4,7 +4,7 @@
     JSL.L AS_ReadWord_L           ;$038000 |
     PHA                           ;$038004 |
     JSL.L AS_ReadWord_L           ;$038005 |
-    STA.B IdentifySNES            ;$038009 |
+    STA.B WorkRAM_Start           ;$038009 |
     JSL.L AS_ReadWord_L           ;$03800B |
     PHA                           ;$03800F |
     JSL.L AS_ReadWord_L           ;$038010 |
@@ -29,9 +29,9 @@ CODE_038031:
     LDA.W $36FA,X                 ;$038031 |
     PHP                           ;$038034 |
     STA.W ObjVar1_Temp            ;$038035 |
-    LDA.B IdentifySNES            ;$038038 |
+    LDA.B WorkRAM_Start           ;$038038 |
     STA.W ObjVar4_Temp            ;$03803A |
-    LDA.L DATA8_038062-1,X        ;$03803D |
+    LDA.L LOOSE_OP_038061,X       ;$03803D |
     STA.W ObjSlotMinimum          ;$038041 |
     LDA.L DATA8_038065,X          ;$038044 |
     STA.W ObjSlotMaximum          ;$038048 |
@@ -320,7 +320,7 @@ DATA8_0382D3:
     JSL.L CODE_FL_00E1B7          ;$0382F7 |
     LDY.W #$0006                  ;$0382FB |
     LDA.W #$0002                  ;$0382FE |
-    STA.B IdentifySNES            ;$038301 |
+    STA.B WorkRAM_Start           ;$038301 |
     LDX.W #$0000                  ;$038303 |
     LDA.W #$0006                  ;$038306 |
     JSL.L CODE_FL_038016          ;$038309 |
@@ -364,12 +364,12 @@ CODE_03832A:
 CODE_038361:
     LDX.W Obj_VAR2,Y              ;$038361 |
     LDA.W Obj_YPositionMirror,X   ;$038364 |
-    STA.B IdentifySNES            ;$038367 |
+    STA.B WorkRAM_Start           ;$038367 |
     LDA.W Obj_VAR2,X              ;$038369 |
     TAX                           ;$03836C |
     LDA.W Obj_YPositionMirror,X   ;$03836D |
     SEC                           ;$038370 |
-    SBC.B IdentifySNES            ;$038371 |
+    SBC.B WorkRAM_Start           ;$038371 |
     BPL CODE_038379               ;$038373 |
     EOR.W #$FFFF                  ;$038375 |
     INC A                         ;$038378 |
@@ -627,7 +627,7 @@ DATA8_0385EE:
     JML.L DestroyUsedObject       ;$03862A |
 
 CODE_FL_03862E:
-    STX.B IdentifySNES            ;$03862E |
+    STX.B WorkRAM_Start           ;$03862E |
     LDY.B $39                     ;$038630 |
     LDX.W Obj_VAR2,Y              ;$038632 |
     LDY.W $36FA,X                 ;$038635 |
@@ -645,7 +645,7 @@ CODE_03863E:
     STA.W Obj_XPositionMirror,Y   ;$03864B |
     LDA.W Obj_YPositionMirror,X   ;$03864E |
     CLC                           ;$038651 |
-    ADC.B IdentifySNES            ;$038652 |
+    ADC.B WorkRAM_Start           ;$038652 |
     CLC                           ;$038654 |
     ADC.W $76AF,X                 ;$038655 |
     STA.W Obj_YPosition,Y         ;$038658 |
@@ -773,7 +773,7 @@ CODE_038766:
     JSL.L CallRNG_ModA            ;$038774 |
     SEC                           ;$038778 |
     SBC.W #$0010                  ;$038779 |
-    STA.B IdentifySNES            ;$03877C |
+    STA.B WorkRAM_Start           ;$03877C |
     LDA.W #$0020                  ;$03877E |
     JSL.L CallRNG_ModA            ;$038781 |
     SEC                           ;$038785 |
@@ -782,7 +782,7 @@ CODE_038766:
     CLC                           ;$03878B |
     ADC.W Obj_XPosition,Y         ;$03878C |
     TAX                           ;$03878F |
-    LDA.B IdentifySNES            ;$038790 |
+    LDA.B WorkRAM_Start           ;$038790 |
     CLC                           ;$038792 |
     ADC.W Obj_YPosition,Y         ;$038793 |
     TAY                           ;$038796 |
@@ -1274,25 +1274,25 @@ CODE_FL_038BB5:
     AND.W #$00FF                  ;$038BE6 |
     PHA                           ;$038BE9 |
     TYX                           ;$038BEA |
-    LDA.L DATA8_C4DECE,X          ;$038BEB |
+    LDA.L PTR16_C4DECE,X          ;$038BEB |
     STA.W $653A                   ;$038BEF |
-    LDA.L DATA8_C4DF40,X          ;$038BF2 |
+    LDA.L DATA16_C4DF40,X         ;$038BF2 |
     PHA                           ;$038BF6 |
-    LDA.L DATA8_C4E024,X          ;$038BF7 |
+    LDA.L DATA16_C4E024,X         ;$038BF7 |
     STA.W $7561                   ;$038BFB |
     LDA.L DATA8_C4DF07,X          ;$038BFE |
     STA.B $87                     ;$038C02 |
-    LDA.L DATA8_C4DFB2,X          ;$038C04 |
+    LDA.L DATA16_C4DFB2,X         ;$038C04 |
     STA.B $93                     ;$038C08 |
-    LDA.L DATA8_C4DF79,X          ;$038C0A |
+    LDA.L DATA16_C4DF79,X         ;$038C0A |
     STA.B $81                     ;$038C0E |
-    LDA.L DATA8_C4DFEB,X          ;$038C10 |
+    LDA.L DATA16_C4DFEB,X         ;$038C10 |
     STA.B $99                     ;$038C14 |
-    LDA.L DATA8_C4E096,X          ;$038C16 |
+    LDA.L DATA16_C4E096,X         ;$038C16 |
     STA.W $754D                   ;$038C1A |
-    LDA.L DATA8_C4E0BC,X          ;$038C1D |
+    LDA.L PTR16_C4E0BC,X          ;$038C1D |
     STA.B $9E                     ;$038C21 |
-    LDA.L DATA8_C4E0E2,X          ;$038C23 |
+    LDA.L PTR16_C4E0E2,X          ;$038C23 |
     STA.B $A2                     ;$038C27 |
     LDY.B $39                     ;$038C29 |
     JSL.L CODE_FL_03D610          ;$038C2B |
@@ -2127,7 +2127,7 @@ CODE_FL_039414:
     ROR A                         ;$039469 |
     EOR.W #$FFFF                  ;$03946A |
     INC A                         ;$03946D |
-    STA.B IdentifySNES            ;$03946E |
+    STA.B WorkRAM_Start           ;$03946E |
     LDA.W #$4000                  ;$039470 |
     LDX.W #$0008                  ;$039473 |
     PLP                           ;$039476 |
@@ -2139,7 +2139,7 @@ CODE_03947F:
     STA.W $768F,Y                 ;$03947F |
     TXA                           ;$039482 |
     CLC                           ;$039483 |
-    ADC.B IdentifySNES            ;$039484 |
+    ADC.B WorkRAM_Start           ;$039484 |
     STA.W $76A7,Y                 ;$039486 |
     LDA.W #$8000                  ;$039489 |
     STA.W $76A3,Y                 ;$03948C |
@@ -2234,13 +2234,13 @@ CODE_039572:
     INY                           ;$039576 |
     TYA                           ;$039577 |
     XBA                           ;$039578 |
-    STA.B IdentifySNES            ;$039579 |
+    STA.B WorkRAM_Start           ;$039579 |
     PLA                           ;$03957B |
     XBA                           ;$03957C |
     AND.W #$00FC                  ;$03957D |
     LSR A                         ;$039580 |
     LSR A                         ;$039581 |
-    ADC.B IdentifySNES            ;$039582 |
+    ADC.B WorkRAM_Start           ;$039582 |
     TXY                           ;$039584 |
 
 CODE_039585:
@@ -2255,7 +2255,7 @@ CODE_03958D:
     RTL                           ;$03958F |
 
 CODE_FL_039590:
-    STX.B IdentifySNES            ;$039590 |
+    STX.B WorkRAM_Start           ;$039590 |
     LDA.W $36F6,Y                 ;$039592 |
     ASL A                         ;$039595 |
     TAX                           ;$039596 |
@@ -2266,7 +2266,7 @@ CODE_FL_039590:
 CODE_03959D:
     LDA.L DATA8_0395AA,X          ;$03959D |
     AND.W #$00FF                  ;$0395A1 |
-    ADC.B IdentifySNES            ;$0395A4 |
+    ADC.B WorkRAM_Start           ;$0395A4 |
     STA.W Obj_Pose,Y              ;$0395A6 |
     RTL                           ;$0395A9 |
 
@@ -2292,13 +2292,13 @@ CODE_0395CB:
     BNE CODE_0395F1               ;$0395D4 |
     CLC                           ;$0395D6 |
     ADC.W #$0200                  ;$0395D7 |
-    STA.B IdentifySNES            ;$0395DA |
+    STA.B WorkRAM_Start           ;$0395DA |
     XBA                           ;$0395DC |
     TAY                           ;$0395DD |
     LDA.B [SNES_WaitForCommand_waitForMessage],Y;$0395DE |
     BNE CODE_0395E9               ;$0395E0 |
     LDY.W #$0000                  ;$0395E2 |
-    STA.B IdentifySNES            ;$0395E5 |
+    STA.B WorkRAM_Start           ;$0395E5 |
     LDA.B [SNES_WaitForCommand_waitForMessage],Y;$0395E7 |
 
 CODE_0395E9:
@@ -2306,7 +2306,7 @@ CODE_0395E9:
     AND.W #$00FC                  ;$0395EA |
     LSR A                         ;$0395ED |
     LSR A                         ;$0395EE |
-    ORA.B IdentifySNES            ;$0395EF |
+    ORA.B WorkRAM_Start           ;$0395EF |
 
 CODE_0395F1:
     STA.W $74CD,X                 ;$0395F1 |
@@ -2354,13 +2354,13 @@ CODE_039632:
     INY                           ;$039636 |
     TYA                           ;$039637 |
     XBA                           ;$039638 |
-    STA.B IdentifySNES            ;$039639 |
+    STA.B WorkRAM_Start           ;$039639 |
     PLA                           ;$03963B |
     XBA                           ;$03963C |
     AND.W #$00FC                  ;$03963D |
     LSR A                         ;$039640 |
     LSR A                         ;$039641 |
-    ADC.B IdentifySNES            ;$039642 |
+    ADC.B WorkRAM_Start           ;$039642 |
     TXY                           ;$039644 |
 
 CODE_039645:
@@ -2388,7 +2388,7 @@ CODE_039669:
     PHA                           ;$039669 |
     INY                           ;$03966A |
     INY                           ;$03966B |
-    STY.B IdentifySNES            ;$03966C |
+    STY.B WorkRAM_Start           ;$03966C |
     LDY.B $39                     ;$03966E |
     AND.W #$03FF                  ;$039670 |
     STA.W Obj_Pose,Y              ;$039673 |
@@ -2396,7 +2396,7 @@ CODE_039669:
     AND.W #$FC00                  ;$039677 |
     LSR A                         ;$03967A |
     LSR A                         ;$03967B |
-    ORA.B IdentifySNES            ;$03967C |
+    ORA.B WorkRAM_Start           ;$03967C |
     XBA                           ;$03967E |
 
 CODE_03967F:
@@ -2427,7 +2427,7 @@ CODE_0396A8:
     DEY                           ;$0396A9 |
     LDA.B [SNES_WaitForCommand_waitForMessage],Y;$0396AA |
     PHA                           ;$0396AC |
-    STY.B IdentifySNES            ;$0396AD |
+    STY.B WorkRAM_Start           ;$0396AD |
     LDY.B $39                     ;$0396AF |
     AND.W #$03FF                  ;$0396B1 |
     STA.W Obj_Pose,Y              ;$0396B4 |
@@ -2435,7 +2435,7 @@ CODE_0396A8:
     AND.W #$FC00                  ;$0396B8 |
     LSR A                         ;$0396BB |
     LSR A                         ;$0396BC |
-    ORA.B IdentifySNES            ;$0396BD |
+    ORA.B WorkRAM_Start           ;$0396BD |
     XBA                           ;$0396BF |
 
 CODE_0396C0:
@@ -2449,7 +2449,7 @@ CODE_FL_0396C4:
     REP #$20                      ;$0396CA |
     BNE CODE_03970F               ;$0396CC |
     XBA                           ;$0396CE |
-    STA.B IdentifySNES            ;$0396CF |
+    STA.B WorkRAM_Start           ;$0396CF |
     LDA.L DATA8_C4107A,X          ;$0396D1 |
     STA.B SNES_WaitForCommand_waitForMessage;$0396D5 |
     LDA.W #$00C4                  ;$0396D7 |
@@ -2461,7 +2461,7 @@ CODE_FL_0396C4:
     TAY                           ;$0396E2 |
     LDA.B [SNES_WaitForCommand_waitForMessage],Y;$0396E3 |
     STA.B SNES_WaitForCommand_waitForMessage;$0396E5 |
-    LDY.B IdentifySNES            ;$0396E7 |
+    LDY.B WorkRAM_Start           ;$0396E7 |
     LDA.B [SNES_WaitForCommand_waitForMessage],Y;$0396E9 |
     BNE CODE_0396F0               ;$0396EB |
     TAY                           ;$0396ED |
@@ -2480,13 +2480,13 @@ CODE_0396FC:
     INY                           ;$039700 |
     TYA                           ;$039701 |
     XBA                           ;$039702 |
-    STA.B IdentifySNES            ;$039703 |
+    STA.B WorkRAM_Start           ;$039703 |
     PLA                           ;$039705 |
     XBA                           ;$039706 |
     AND.W #$00FC                  ;$039707 |
     LSR A                         ;$03970A |
     LSR A                         ;$03970B |
-    ADC.B IdentifySNES            ;$03970C |
+    ADC.B WorkRAM_Start           ;$03970C |
     TXY                           ;$03970E |
 
 CODE_03970F:
@@ -2519,7 +2519,7 @@ CODE_FL_039740:
     LDX.W #$0006                  ;$039745 |
 
 CODE_039748:
-    LDA.W Obj_Category,X                ;$039748 |
+    LDA.W Obj_Category,X          ;$039748 |
     BMI CODE_039759               ;$03974B |
     AND.W #$4FFF                  ;$03974D |
     CMP.W #$0007                  ;$039750 |
@@ -2534,7 +2534,7 @@ CODE_039759:
     LDX.W #$0040                  ;$039760 |
 
 CODE_039763:
-    LDA.W Obj_Category,X                ;$039763 |
+    LDA.W Obj_Category,X          ;$039763 |
     BMI CODE_039781               ;$039766 |
     AND.W #$4FFF                  ;$039768 |
     CMP.W #$006D                  ;$03976B |
@@ -2558,7 +2558,7 @@ CODE_03978B:
     LDX.W #$000E                  ;$03978B |
 
 CODE_03978E:
-    LDA.W Obj_Category,X                ;$03978E |
+    LDA.W Obj_Category,X          ;$03978E |
     BMI CODE_03979F               ;$039791 |
     AND.W #$4FFF                  ;$039793 |
     CMP.W #$0007                  ;$039796 |
@@ -2573,7 +2573,7 @@ CODE_03979F:
     LDX.W #$0040                  ;$0397A6 |
 
 CODE_0397A9:
-    LDA.W Obj_Category,X                ;$0397A9 |
+    LDA.W Obj_Category,X          ;$0397A9 |
     BMI CODE_0397C7               ;$0397AC |
     AND.W #$4FFF                  ;$0397AE |
     CMP.W #$006D                  ;$0397B1 |
@@ -2600,7 +2600,7 @@ CODE_FL_0397D1:
     LDX.W #$0006                  ;$0397D8 |
 
 CODE_0397DB:
-    LDA.W Obj_Category,X                ;$0397DB |
+    LDA.W Obj_Category,X          ;$0397DB |
     BMI CODE_0397EC               ;$0397DE |
     AND.W #$4FFF                  ;$0397E0 |
     CMP.W #$0006                  ;$0397E3 |
@@ -2619,7 +2619,7 @@ CODE_0397F6:
     LDX.W #$000E                  ;$0397F6 |
 
 CODE_0397F9:
-    LDA.W Obj_Category,X                ;$0397F9 |
+    LDA.W Obj_Category,X          ;$0397F9 |
     BMI CODE_03980A               ;$0397FC |
     AND.W #$4FFF                  ;$0397FE |
     CMP.W #$0006                  ;$039801 |
@@ -3216,7 +3216,7 @@ CODE_FL_039C8E:
     SBC.B Execute_AlreadyOnSNES   ;$039C9F |
     STA.B CompressedDataAddr      ;$039CA1 |
     LDA.W Obj_XPosition,Y         ;$039CA3 |
-    STA.B IdentifySNES            ;$039CA6 |
+    STA.B WorkRAM_Start           ;$039CA6 |
     LDX.W $36FA,Y                 ;$039CA8 |
     BMI CODE_039CB2               ;$039CAB |
     CLC                           ;$039CAD |
@@ -3228,7 +3228,7 @@ CODE_039CB2:
     SBC.B $08                     ;$039CB3 |
 
 CODE_039CB5:
-    STA.B IdentifySNES            ;$039CB5 |
+    STA.B WorkRAM_Start           ;$039CB5 |
     LDX.W #$0018                  ;$039CB7 |
 
 CODE_039CBA:
@@ -3237,7 +3237,7 @@ CODE_039CBA:
     BEQ CODE_039CDC               ;$039CC0 |
     LDA.W Obj_XPositionMirror,X   ;$039CC2 |
     SEC                           ;$039CC5 |
-    SBC.B IdentifySNES            ;$039CC6 |
+    SBC.B WorkRAM_Start           ;$039CC6 |
     BPL CODE_039CCE               ;$039CC8 |
     EOR.W #$FFFF                  ;$039CCA |
     INC A                         ;$039CCD |
@@ -3377,18 +3377,18 @@ CODE_039DBC:
 CODE_FL_039DC4:
     LDA.W $368E,Y                 ;$039DC4 |
     AND.W #$0F00                  ;$039DC7 |
-    STA.B IdentifySNES            ;$039DCA |
+    STA.B WorkRAM_Start           ;$039DCA |
     LDX.W #$0000                  ;$039DCC |
     LDA.W $36EA,Y                 ;$039DCF |
     BEQ CODE_039DE0               ;$039DD2 |
-    LDA.B IdentifySNES            ;$039DD4 |
+    LDA.B WorkRAM_Start           ;$039DD4 |
     AND.W #$0400                  ;$039DD6 |
     BEQ CODE_039DE5               ;$039DD9 |
     LDX.W #$0004                  ;$039DDB |
     BRA CODE_039DE5               ;$039DDE |
 
 CODE_039DE0:
-    LDA.B IdentifySNES            ;$039DE0 |
+    LDA.B WorkRAM_Start           ;$039DE0 |
     JSR.W (DATA8_039DF5,X)        ;$039DE2 |
 
 CODE_039DE5:
@@ -3421,7 +3421,7 @@ CODE_039E16:
     CMP.W #$0800                  ;$039E1A |
     BEQ CODE_039E38               ;$039E1D |
     LDX.W #$0004                  ;$039E1F |
-    LDA.B IdentifySNES            ;$039E22 |
+    LDA.B WorkRAM_Start           ;$039E22 |
     BEQ CODE_039E2D               ;$039E24 |
     BIT.W #$0400                  ;$039E26 |
     BNE CODE_039E38               ;$039E29 |
@@ -3826,7 +3826,7 @@ CODE_FL_03A259:
     LDA.W $7491,Y                 ;$03A25E |
     BMI CODE_03A273               ;$03A261 |
     LDX.W AbilityTable,Y          ;$03A263 |
-    LDA.L UNREACH_C4E1C5,X        ;$03A266 |
+    LDA.L DATA16_C4E1C5,X         ;$03A266 |
     AND.W #$00FF                  ;$03A26A |
     STA.W Current_Lives,Y         ;$03A26D |
     STA.W HelperHP,Y              ;$03A270 |
@@ -4174,7 +4174,7 @@ CODE_FL_03A4FB:
     SBC.W #$0080                  ;$03A50D |
     STA.W $3340,Y                 ;$03A510 |
     LDA.W Obj_YPositionMirror,Y   ;$03A513 |
-    STA.B IdentifySNES            ;$03A516 |
+    STA.B WorkRAM_Start           ;$03A516 |
     SEC                           ;$03A518 |
     SBC.W #$0060                  ;$03A519 |
     STA.W CameraMirror_HelperX,Y  ;$03A51C |
@@ -4212,11 +4212,11 @@ CODE_FL_03A53B:
 
 CODE_03A55A:
     AND.W #$FFFE                  ;$03A55A |
-    STA.B IdentifySNES            ;$03A55D |
+    STA.B WorkRAM_Start           ;$03A55D |
     SEC                           ;$03A55F |
     SBC.W #$014E                  ;$03A560 |
     BMI CODE_03A56D               ;$03A563 |
-    STA.B IdentifySNES            ;$03A565 |
+    STA.B WorkRAM_Start           ;$03A565 |
     LDA.L DATA8_C46360,X          ;$03A567 |
     BRA CODE_03A571               ;$03A56B |
 
@@ -4227,7 +4227,7 @@ CODE_03A571:
     STA.B SNES_WaitForCommand_waitForMessage;$03A571 |
     LDA.W #$00C8                  ;$03A573 |
     STA.B $16                     ;$03A576 |
-    LDA.B IdentifySNES            ;$03A578 |
+    LDA.B WorkRAM_Start           ;$03A578 |
     ASL A                         ;$03A57A |
     TAY                           ;$03A57B |
     LDX.B $39                     ;$03A57C |
@@ -4295,12 +4295,12 @@ CODE_FL_03A5CB:
 
 CODE_03A5EA:
     AND.W #$FFFE                  ;$03A5EA |
-    STA.B IdentifySNES            ;$03A5ED |
-    LDA.L DATA8_C4E2C3,X          ;$03A5EF |
+    STA.B WorkRAM_Start           ;$03A5ED |
+    LDA.L DATA16_C4E2C3,X         ;$03A5EF |
     STA.B SNES_WaitForCommand_waitForMessage;$03A5F3 |
     LDA.W #$00C8                  ;$03A5F5 |
     STA.B $16                     ;$03A5F8 |
-    LDA.B IdentifySNES            ;$03A5FA |
+    LDA.B WorkRAM_Start           ;$03A5FA |
     ASL A                         ;$03A5FC |
     TAY                           ;$03A5FD |
     LDX.B $39                     ;$03A5FE |
@@ -4356,15 +4356,15 @@ CODE_FL_03A64D:
     ASL A                         ;$03A653 |
     ASL A                         ;$03A654 |
     TAX                           ;$03A655 |
-    LDA.L UNREACH_C4E2EB,X        ;$03A656 |
+    LDA.L DATA16_C4E2EB,X         ;$03A656 |
     AND.W #$00FF                  ;$03A65A |
     CMP.W #$0080                  ;$03A65D |
     BCC CODE_03A665               ;$03A660 |
     ORA.W #$FF00                  ;$03A662 |
 
 CODE_03A665:
-    STA.B IdentifySNES            ;$03A665 |
-    LDA.L UNREACH_C4E2EC,X        ;$03A667 |
+    STA.B WorkRAM_Start           ;$03A665 |
+    LDA.L DATA16_C4E2EC,X         ;$03A667 |
     AND.W #$00FF                  ;$03A66B |
     CMP.W #$0080                  ;$03A66E |
     BCC CODE_03A676               ;$03A671 |
@@ -4372,10 +4372,10 @@ CODE_03A665:
 
 CODE_03A676:
     STA.B CompressedDataAddr      ;$03A676 |
-    LDA.L DATA8_C4E2ED,X          ;$03A678 |
+    LDA.L DATA16_C4E2ED,X         ;$03A678 |
     AND.W #$00FF                  ;$03A67C |
     PHA                           ;$03A67F |
-    LDA.L DATA8_C4E2EE,X          ;$03A680 |
+    LDA.L DATA16_C4E2EE,X         ;$03A680 |
     AND.W #$00FF                  ;$03A684 |
     STA.W Obj_ZLayer,Y            ;$03A687 |
     TYA                           ;$03A68A |
@@ -4393,7 +4393,7 @@ CODE_03A676:
     LDA.W $36FA,X                 ;$03A6A5 |
     STA.W $36FA,Y                 ;$03A6A8 |
     PHP                           ;$03A6AB |
-    LDA.B IdentifySNES            ;$03A6AC |
+    LDA.B WorkRAM_Start           ;$03A6AC |
     PLP                           ;$03A6AE |
     BPL CODE_03A6B5               ;$03A6AF |
     EOR.W #$FFFF                  ;$03A6B1 |
@@ -4490,10 +4490,10 @@ CODE_FL_03A750:
     LDA.W $7491,Y                 ;$03A750 |
     CMP.W #$000C                  ;$03A753 |
     BEQ CODE_03A7B8               ;$03A756 |
-    LDA.W CurrentRoom_BoundaryLeft     ;$03A758 |
+    LDA.W CurrentRoom_BoundaryLeft;$03A758 |
     CMP.W Obj_XPosition,Y         ;$03A75B |
     BPL CODE_03A78A               ;$03A75E |
-    LDA.W CurrentRoom_BoundaryRight             ;$03A760 |
+    LDA.W CurrentRoom_BoundaryRight;$03A760 |
     CMP.W Obj_XPosition,Y         ;$03A763 |
     BEQ CODE_03A76A               ;$03A766 |
     BPL CODE_03A7B8               ;$03A768 |
@@ -4511,7 +4511,7 @@ CODE_03A76A:
     BNE CODE_03A7BF               ;$03A782 |
 
 CODE_03A784:
-    LDA.W CurrentRoom_BoundaryRight             ;$03A784 |
+    LDA.W CurrentRoom_BoundaryRight;$03A784 |
     DEC A                         ;$03A787 |
     BRA CODE_03A7A8               ;$03A788 |
 
@@ -4528,7 +4528,7 @@ CODE_03A78A:
     BNE CODE_03A7BF               ;$03A7A2 |
 
 CODE_03A7A4:
-    LDA.W CurrentRoom_BoundaryLeft     ;$03A7A4 |
+    LDA.W CurrentRoom_BoundaryLeft;$03A7A4 |
     INC A                         ;$03A7A7 |
 
 CODE_03A7A8:
@@ -4550,12 +4550,12 @@ CODE_03A7BF:
     RTL                           ;$03A7C5 |
 
 CODE_FL_03A7C6:
-    LDA.W CurrentRoom_BoundaryLeft     ;$03A7C6 |
+    LDA.W CurrentRoom_BoundaryLeft;$03A7C6 |
     INC A                         ;$03A7C9 |
     CMP.W Obj_XPosition,Y         ;$03A7CA |
     SEC                           ;$03A7CD |
     BEQ CODE_03A7DB               ;$03A7CE |
-    LDA.W CurrentRoom_BoundaryRight             ;$03A7D0 |
+    LDA.W CurrentRoom_BoundaryRight;$03A7D0 |
     DEC A                         ;$03A7D3 |
     CMP.W Obj_XPosition,Y         ;$03A7D4 |
     SEC                           ;$03A7D7 |
@@ -4586,10 +4586,10 @@ CODE_03A7F8:
     BNE CODE_03A83C               ;$03A803 |
 
 CODE_03A805:
-    LDA.W CurrentRoom_BoundaryTop     ;$03A805 |
+    LDA.W CurrentRoom_BoundaryTop ;$03A805 |
     CMP.W Obj_YPosition,Y         ;$03A808 |
     BMI CODE_03A83C               ;$03A80B |
-    LDA.W CurrentRoom_BoundaryTop     ;$03A80D |
+    LDA.W CurrentRoom_BoundaryTop ;$03A80D |
     CLC                           ;$03A810 |
     ADC.W #$FFD0                  ;$03A811 |
     CMP.W Obj_YPosition,Y         ;$03A814 |
@@ -4603,7 +4603,7 @@ CODE_03A805:
 CODE_03A826:
     LDA.W #$0000                  ;$03A826 |
     STA.W Obj_YSpeed,Y            ;$03A829 |
-    LDA.W CurrentRoom_BoundaryTop     ;$03A82C |
+    LDA.W CurrentRoom_BoundaryTop ;$03A82C |
     CLC                           ;$03A82F |
     ADC.W #$FFE3                  ;$03A830 |
     STA.W Obj_YPosition,Y         ;$03A833 |
@@ -4708,7 +4708,7 @@ CODE_FL_03A8F0:
     LDA.B $39                     ;$03A8F2 |
     EOR.W #$0006                  ;$03A8F4 |
     TAX                           ;$03A8F7 |
-    LDA.W Obj_Category,X                ;$03A8F8 |
+    LDA.W Obj_Category,X          ;$03A8F8 |
     BPL CODE_03A900               ;$03A8FB |
     STZ.W $7563                   ;$03A8FD |
 
@@ -4865,12 +4865,12 @@ CODE_FN_03AA16:
     LDA.W #$0008                  ;$03AA1E |
 
 CODE_03AA21:
-    STA.B IdentifySNES            ;$03AA21 |
+    STA.B WorkRAM_Start           ;$03AA21 |
     LDA.W $7439,Y                 ;$03AA23 |
     BEQ CODE_03AA53               ;$03AA26 |
     ASL A                         ;$03AA28 |
     CLC                           ;$03AA29 |
-    ADC.B IdentifySNES            ;$03AA2A |
+    ADC.B WorkRAM_Start           ;$03AA2A |
     STA.B CompressedDataAddr      ;$03AA2C |
     LDA.W $743D,Y                 ;$03AA2E |
     AND.W #$C000                  ;$03AA31 |
@@ -4911,7 +4911,7 @@ DATA8_03AA72:
     db $4E,$AB,$E3,$AA,$E3,$AA,$E3,$AA;$03AA82 |
 
 CODE_FN_03AA8A:
-    LDX.B IdentifySNES            ;$03AA8A |
+    LDX.B WorkRAM_Start           ;$03AA8A |
     LDA.W $7677,Y                 ;$03AA8C |
     CLC                           ;$03AA8F |
     ADC.L DATA8_03AB6E,X          ;$03AA90 |
@@ -4963,7 +4963,7 @@ DATA8_03AAE9:
     LDA.W #$0000                  ;$03AAF5 |
     STA.W $767B,Y                 ;$03AAF8 |
     RTS                           ;$03AAFB |
-    LDX.B IdentifySNES            ;$03AAFC |
+    LDX.B WorkRAM_Start           ;$03AAFC |
     LDA.W $767B,Y                 ;$03AAFE |
     CLC                           ;$03AB01 |
     ADC.L DATA8_03ABAE,X          ;$03AB02 |
@@ -4975,7 +4975,7 @@ DATA8_03AAE9:
 CODE_03AB11:
     STA.W $767B,Y                 ;$03AB11 |
     RTS                           ;$03AB14 |
-    LDX.B IdentifySNES            ;$03AB15 |
+    LDX.B WorkRAM_Start           ;$03AB15 |
     LDA.W $767B,Y                 ;$03AB17 |
     CLC                           ;$03AB1A |
     ADC.L DATA8_03AB8E,X          ;$03AB1B |
@@ -5057,18 +5057,18 @@ CODE_03ABDF:
 
 CODE_FL_03ABE5:
     LDY.B $39                     ;$03ABE5 |
-    STZ.B IdentifySNES            ;$03ABE7 |
+    STZ.B WorkRAM_Start           ;$03ABE7 |
     STZ.B CompressedDataAddr      ;$03ABE9 |
     LDA.W $76BF,Y                 ;$03ABEB |
     BEQ CODE_03ABF6               ;$03ABEE |
     BPL CODE_03ABF4               ;$03ABF0 |
-    INC.B IdentifySNES            ;$03ABF2 |
+    INC.B WorkRAM_Start           ;$03ABF2 |
 
 CODE_03ABF4:
-    INC.B IdentifySNES            ;$03ABF4 |
+    INC.B WorkRAM_Start           ;$03ABF4 |
 
 CODE_03ABF6:
-    LDA.B IdentifySNES            ;$03ABF6 |
+    LDA.B WorkRAM_Start           ;$03ABF6 |
     ASL A                         ;$03ABF8 |
     TAX                           ;$03ABF9 |
     LDA.L DATA8_03AC0E,X          ;$03ABFA |
@@ -5140,14 +5140,14 @@ CODE_03AC7D:
     RTL                           ;$03AC7E |
 
 CODE_FL_03AC7F:
-    STA.B IdentifySNES            ;$03AC7F |
+    STA.B WorkRAM_Start           ;$03AC7F |
     LDY.B $39                     ;$03AC81 |
     LDA.W Obj_YPosition,Y         ;$03AC83 |
     CLC                           ;$03AC86 |
     ADC.W $76AF,Y                 ;$03AC87 |
     SEC                           ;$03AC8A |
     SBC.W Screen_EntityPosY       ;$03AC8B |
-    CMP.B IdentifySNES            ;$03AC8E |
+    CMP.B WorkRAM_Start           ;$03AC8E |
     CLC                           ;$03AC90 |
     BPL CODE_03AC94               ;$03AC91 |
     SEC                           ;$03AC93 |
@@ -5388,10 +5388,10 @@ CODE_03AE00:
     JML.L CODE_FL_03A4A4          ;$03AE00 |
 
 CODE_FL_03AE04:
-    STA.B IdentifySNES            ;$03AE04 |
+    STA.B WorkRAM_Start           ;$03AE04 |
     LDA.W $74BD,Y                 ;$03AE06 |
     BEQ CODE_03AE0E               ;$03AE09 |
-    LDX.B IdentifySNES            ;$03AE0B |
+    LDX.B WorkRAM_Start           ;$03AE0B |
     DEC A                         ;$03AE0D |
 
 CODE_03AE0E:
@@ -5399,12 +5399,12 @@ CODE_03AE0E:
     JML.L CODE_FL_03B079          ;$03AE11 |
 
 CODE_FL_03AE15:
-    STA.B IdentifySNES            ;$03AE15 |
+    STA.B WorkRAM_Start           ;$03AE15 |
     TXY                           ;$03AE17 |
     LDX.B $39                     ;$03AE18 |
     LDA.W $74BD,X                 ;$03AE1A |
     BEQ CODE_03AE22               ;$03AE1D |
-    LDY.B IdentifySNES            ;$03AE1F |
+    LDY.B WorkRAM_Start           ;$03AE1F |
     DEC A                         ;$03AE21 |
 
 CODE_03AE22:
@@ -5482,7 +5482,7 @@ CODE_JP_03AE96:
     BNE CODE_03AEC0               ;$03AEA1 |
 
 CODE_03AEA3:
-    LDA.B IdentifySNES            ;$03AEA3 |
+    LDA.B WorkRAM_Start           ;$03AEA3 |
     BEQ CODE_03AEC0               ;$03AEA5 |
     CMP.W #$FFFF                  ;$03AEA7 |
     BNE CODE_03AEB9               ;$03AEAA |
@@ -5494,7 +5494,7 @@ CODE_03AEA3:
 
 CODE_03AEB9:
     LDA.W $368E,Y                 ;$03AEB9 |
-    AND.B (IdentifySNES),Y        ;$03AEBC |
+    AND.B (WorkRAM_Start),Y       ;$03AEBC |
     BNE CODE_03AEC5               ;$03AEBE |
 
 CODE_03AEC0:
@@ -5690,7 +5690,7 @@ CODE_FL_03B079:
 CODE_03B084:
     LDY.W #$0002                  ;$03B084 |
     LDA.B [SNES_WaitForCommand_waitForMessage];$03B087 |
-    STA.B IdentifySNES            ;$03B089 |
+    STA.B WorkRAM_Start           ;$03B089 |
     PHP                           ;$03B08B |
     LDA.B [SNES_WaitForCommand_waitForMessage],Y;$03B08C |
     STA.B CompressedDataAddr      ;$03B08E |
@@ -5698,13 +5698,13 @@ CODE_03B084:
     LDA.W Obj_YSpeed,Y            ;$03B092 |
     PLP                           ;$03B095 |
     BMI CODE_03B0B6               ;$03B096 |
-    CMP.B IdentifySNES            ;$03B098 |
+    CMP.B WorkRAM_Start           ;$03B098 |
     BMI CODE_03B0A9               ;$03B09A |
     SEC                           ;$03B09C |
     SBC.B CompressedDataAddr      ;$03B09D |
-    CMP.B IdentifySNES            ;$03B09F |
+    CMP.B WorkRAM_Start           ;$03B09F |
     BPL CODE_03B0A5               ;$03B0A1 |
-    LDA.B IdentifySNES            ;$03B0A3 |
+    LDA.B WorkRAM_Start           ;$03B0A3 |
 
 CODE_03B0A5:
     STA.W Obj_YSpeed,Y            ;$03B0A5 |
@@ -5713,20 +5713,20 @@ CODE_03B0A5:
 CODE_03B0A9:
     CLC                           ;$03B0A9 |
     ADC.B CompressedDataAddr      ;$03B0AA |
-    CMP.B IdentifySNES            ;$03B0AC |
+    CMP.B WorkRAM_Start           ;$03B0AC |
     BMI CODE_03B0A5               ;$03B0AE |
-    LDA.B IdentifySNES            ;$03B0B0 |
+    LDA.B WorkRAM_Start           ;$03B0B0 |
     STA.W Obj_YSpeed,Y            ;$03B0B2 |
     RTL                           ;$03B0B5 |
 
 CODE_03B0B6:
-    CMP.B IdentifySNES            ;$03B0B6 |
+    CMP.B WorkRAM_Start           ;$03B0B6 |
     BPL CODE_03B0C6               ;$03B0B8 |
     SEC                           ;$03B0BA |
     SBC.B CompressedDataAddr      ;$03B0BB |
-    CMP.B IdentifySNES            ;$03B0BD |
+    CMP.B WorkRAM_Start           ;$03B0BD |
     BMI CODE_03B0C3               ;$03B0BF |
-    LDA.B IdentifySNES            ;$03B0C1 |
+    LDA.B WorkRAM_Start           ;$03B0C1 |
 
 CODE_03B0C3:
     STA.W Obj_YSpeed,Y            ;$03B0C3 |
@@ -5734,9 +5734,9 @@ CODE_03B0C3:
 CODE_03B0C6:
     CLC                           ;$03B0C6 |
     ADC.B CompressedDataAddr      ;$03B0C7 |
-    CMP.B IdentifySNES            ;$03B0C9 |
+    CMP.B WorkRAM_Start           ;$03B0C9 |
     BPL CODE_03B0A5               ;$03B0CB |
-    LDA.B IdentifySNES            ;$03B0CD |
+    LDA.B WorkRAM_Start           ;$03B0CD |
     STA.W Obj_YSpeed,Y            ;$03B0CF |
     RTL                           ;$03B0D2 |
     STA.B SNES_WaitForCommand_waitForMessage;$03B0D3 |
@@ -6013,7 +6013,7 @@ CODE_03B2B0:
     RTS                           ;$03B2B0 |
 
 CODE_FL_03B2B1:
-    STY.B IdentifySNES            ;$03B2B1 |
+    STY.B WorkRAM_Start           ;$03B2B1 |
     STA.B CompressedDataAddr      ;$03B2B3 |
     LDY.B $39                     ;$03B2B5 |
     LDA.W Obj_VAR5,Y              ;$03B2B7 |
@@ -6043,7 +6043,7 @@ CODE_03B2E2:
     BMI CODE_03B300               ;$03B2E5 |
 
 CODE_03B2E7:
-    LDA.B IdentifySNES            ;$03B2E7 |
+    LDA.B WorkRAM_Start           ;$03B2E7 |
     STA.W Obj_YSpeed,Y            ;$03B2E9 |
     LDA.W #$000C                  ;$03B2EC |
     STA.W Obj_VAR5,Y              ;$03B2EF |
@@ -6061,7 +6061,7 @@ CODE_03B302:
     RTL                           ;$03B306 |
 
 CODE_FL_03B307:
-    STY.B IdentifySNES            ;$03B307 |
+    STY.B WorkRAM_Start           ;$03B307 |
     STA.B CompressedDataAddr      ;$03B309 |
     LDY.B $39                     ;$03B30B |
     LDA.W $368E,Y                 ;$03B30D |
@@ -6075,7 +6075,7 @@ CODE_FL_03B307:
 CODE_03B31F:
     LDA.W Obj_YSpeed,Y            ;$03B31F |
     BMI CODE_03B337               ;$03B322 |
-    LDA.B IdentifySNES            ;$03B324 |
+    LDA.B WorkRAM_Start           ;$03B324 |
     STA.W Obj_YSpeed,Y            ;$03B326 |
     LDA.W $74AD,Y                 ;$03B329 |
     CMP.W #$0002                  ;$03B32C |
@@ -6118,29 +6118,29 @@ CODE_03B364:
     STA.B SNES_WaitForCommand_waitForMessage;$03B36F |
     LDY.W #$0002                  ;$03B371 |
     LDA.B [SNES_WaitForCommand_waitForMessage];$03B374 |
-    STA.B IdentifySNES            ;$03B376 |
+    STA.B WorkRAM_Start           ;$03B376 |
     LDA.B [SNES_WaitForCommand_waitForMessage],Y;$03B378 |
     STA.B CompressedDataAddr      ;$03B37A |
     LDA.B $2A                     ;$03B37C |
     BEQ CODE_03B390               ;$03B37E |
     AND.W #$0400                  ;$03B380 |
     BNE CODE_03B390               ;$03B383 |
-    LDA.B IdentifySNES            ;$03B385 |
+    LDA.B WorkRAM_Start           ;$03B385 |
     EOR.W #$FFFF                  ;$03B387 |
     INC A                         ;$03B38A |
-    STA.B IdentifySNES            ;$03B38B |
+    STA.B WorkRAM_Start           ;$03B38B |
     JMP.W CODE_JP_03B3B3          ;$03B38D |
 
 CODE_03B390:
     LDY.B $39                     ;$03B390 |
     LDA.W Obj_YSpeed,Y            ;$03B392 |
-    CMP.B IdentifySNES            ;$03B395 |
+    CMP.B WorkRAM_Start           ;$03B395 |
     BEQ CODE_03B3A6               ;$03B397 |
     BPL CODE_03B3A7               ;$03B399 |
     ADC.B CompressedDataAddr      ;$03B39B |
-    CMP.B IdentifySNES            ;$03B39D |
+    CMP.B WorkRAM_Start           ;$03B39D |
     BMI CODE_03B3A3               ;$03B39F |
-    LDA.B IdentifySNES            ;$03B3A1 |
+    LDA.B WorkRAM_Start           ;$03B3A1 |
 
 CODE_03B3A3:
     STA.W Obj_YSpeed,Y            ;$03B3A3 |
@@ -6150,9 +6150,9 @@ CODE_03B3A6:
 
 CODE_03B3A7:
     SBC.B CompressedDataAddr      ;$03B3A7 |
-    CMP.B IdentifySNES            ;$03B3A9 |
+    CMP.B WorkRAM_Start           ;$03B3A9 |
     BPL CODE_03B3AF               ;$03B3AB |
-    LDA.B IdentifySNES            ;$03B3AD |
+    LDA.B WorkRAM_Start           ;$03B3AD |
 
 CODE_03B3AF:
     STA.W Obj_YSpeed,Y            ;$03B3AF |
@@ -6161,14 +6161,14 @@ CODE_03B3AF:
 CODE_JP_03B3B3:
     LDY.B $39                     ;$03B3B3 |
     LDA.W Obj_YSpeed,Y            ;$03B3B5 |
-    CMP.B IdentifySNES            ;$03B3B8 |
+    CMP.B WorkRAM_Start           ;$03B3B8 |
     BEQ CODE_03B3CA               ;$03B3BA |
     BMI CODE_03B3CB               ;$03B3BC |
     SEC                           ;$03B3BE |
     SBC.B CompressedDataAddr      ;$03B3BF |
-    CMP.B IdentifySNES            ;$03B3C1 |
+    CMP.B WorkRAM_Start           ;$03B3C1 |
     BPL CODE_03B3C7               ;$03B3C3 |
-    LDA.B IdentifySNES            ;$03B3C5 |
+    LDA.B WorkRAM_Start           ;$03B3C5 |
 
 CODE_03B3C7:
     STA.W Obj_YSpeed,Y            ;$03B3C7 |
@@ -6179,9 +6179,9 @@ CODE_03B3CA:
 CODE_03B3CB:
     CLC                           ;$03B3CB |
     ADC.B CompressedDataAddr      ;$03B3CC |
-    CMP.B IdentifySNES            ;$03B3CE |
+    CMP.B WorkRAM_Start           ;$03B3CE |
     BMI CODE_03B3D4               ;$03B3D0 |
-    LDA.B IdentifySNES            ;$03B3D2 |
+    LDA.B WorkRAM_Start           ;$03B3D2 |
 
 CODE_03B3D4:
     STA.W Obj_YSpeed,Y            ;$03B3D4 |
@@ -6706,7 +6706,7 @@ CODE_FL_03B731:
     CLC                           ;$03B737 |
     BNE CODE_03B78A               ;$03B738 |
     LDA.W Obj_YPosition,Y         ;$03B73A |
-    CMP.W CurrentRoom_BoundaryTop     ;$03B73D |
+    CMP.W CurrentRoom_BoundaryTop ;$03B73D |
     CLC                           ;$03B740 |
     BMI CODE_03B78A               ;$03B741 |
     LDX.W #$0000                  ;$03B743 |
@@ -6754,8 +6754,8 @@ CODE_03B78B:
     JML.L DATA8_87E087            ;$03B78B |
 
 CODE_03B78F:
-    TRB.B IdentifySNES            ;$03B78F |
-    ASL.B IdentifySNES,X          ;$03B791 |
+    TRB.B WorkRAM_Start           ;$03B78F |
+    ASL.B WorkRAM_Start,X         ;$03B791 |
 
 CODE_FL_03B793:
     LDY.B $39                     ;$03B793 |
@@ -6912,15 +6912,15 @@ CODE_FL_03B8AB:
     ASL A                         ;$03B8B1 |
     ASL A                         ;$03B8B2 |
     TAX                           ;$03B8B3 |
-    LDA.L UNREACH_C4E2EB,X        ;$03B8B4 |
+    LDA.L DATA16_C4E2EB,X         ;$03B8B4 |
     AND.W #$00FF                  ;$03B8B8 |
     CMP.W #$0080                  ;$03B8BB |
     BCC CODE_03B8C3               ;$03B8BE |
     ORA.W #$FF00                  ;$03B8C0 |
 
 CODE_03B8C3:
-    STA.B IdentifySNES            ;$03B8C3 |
-    LDA.L UNREACH_C4E2EC,X        ;$03B8C5 |
+    STA.B WorkRAM_Start           ;$03B8C3 |
+    LDA.L DATA16_C4E2EC,X         ;$03B8C5 |
     AND.W #$00FF                  ;$03B8C9 |
     CMP.W #$0080                  ;$03B8CC |
     BCC CODE_03B8D4               ;$03B8CF |
@@ -6929,7 +6929,7 @@ CODE_03B8C3:
 CODE_03B8D4:
     STA.B $12                     ;$03B8D4 |
     LDY.B $39                     ;$03B8D6 |
-    LDA.B IdentifySNES            ;$03B8D8 |
+    LDA.B WorkRAM_Start           ;$03B8D8 |
     LDX.W $36FA,Y                 ;$03B8DA |
     BPL CODE_03B8E3               ;$03B8DD |
     EOR.W #$FFFF                  ;$03B8DF |
@@ -8034,7 +8034,7 @@ CODE_03C191:
 
 CODE_03C19F:
     LDA.L DATA8_03C27E,X          ;$03C19F |
-    STA.B IdentifySNES            ;$03C1A3 |
+    STA.B WorkRAM_Start           ;$03C1A3 |
     LDA.L DATA8_03C282,X          ;$03C1A5 |
     STA.B CompressedDataAddr      ;$03C1A9 |
     LDA.L DATA8_03C286,X          ;$03C1AB |
@@ -8067,7 +8067,7 @@ CODE_03C1DA:
 
 CODE_03C1E0:
     LDA.W $75D3,Y                 ;$03C1E0 |
-    CMP.B IdentifySNES            ;$03C1E3 |
+    CMP.B WorkRAM_Start           ;$03C1E3 |
     BPL CODE_03C1F8               ;$03C1E5 |
     LDX.W #$0002                  ;$03C1E7 |
     CMP.B CompressedDataAddr      ;$03C1EA |
@@ -8175,7 +8175,7 @@ CODE_FL_03C2A9:
     ASL A                         ;$03C2B5 |
 
 CODE_03C2B6:
-    STA.B IdentifySNES            ;$03C2B6 |
+    STA.B WorkRAM_Start           ;$03C2B6 |
     LDA.W $7545,Y                 ;$03C2B8 |
     CMP.W #$0007                  ;$03C2BB |
     BCS CODE_03C2C4               ;$03C2BE |
@@ -8199,23 +8199,23 @@ DATA8_03C2D7:
     db $00,$02,$02,$02,$02,$02,$04;$03C2D7 |
     LDA.W #$0000                  ;$03C2DE |
     STA.W $74C1,Y                 ;$03C2E1 |
-    LDX.B IdentifySNES            ;$03C2E4 |
+    LDX.B WorkRAM_Start           ;$03C2E4 |
     LDA.W $7541,Y                 ;$03C2E6 |
     BEQ CODE_03C2F3               ;$03C2E9 |
-    LDA.L DATA8_C4E251,X          ;$03C2EB |
+    LDA.L DATA16_C4E251,X         ;$03C2EB |
     STA.W Obj_YSpeed,Y            ;$03C2EF |
     RTL                           ;$03C2F2 |
 
 CODE_03C2F3:
-    LDA.L DATA8_C4E1D9,X          ;$03C2F3 |
+    LDA.L DATA16_C4E1D9,X         ;$03C2F3 |
     STA.W Obj_YSpeed,Y            ;$03C2F7 |
     RTL                           ;$03C2FA |
-    LDX.B IdentifySNES            ;$03C2FB |
-    LDA.L DATA8_C4E201,X          ;$03C2FD |
+    LDX.B WorkRAM_Start           ;$03C2FB |
+    LDA.L DATA16_C4E201,X         ;$03C2FD |
     STA.W Obj_YSpeed,Y            ;$03C301 |
     BRA CODE_03C30F               ;$03C304 |
-    LDX.B IdentifySNES            ;$03C306 |
-    LDA.L DATA8_C4E229,X          ;$03C308 |
+    LDX.B WorkRAM_Start           ;$03C306 |
+    LDA.L DATA16_C4E229,X         ;$03C308 |
     STA.W Obj_YSpeed,Y            ;$03C30C |
 
 CODE_03C30F:
@@ -8232,7 +8232,7 @@ CODE_FL_03C31C:
     DEC A                         ;$03C324 |
     ASL A                         ;$03C325 |
     TAX                           ;$03C326 |
-    LDA.L UNREACH_C4E29F,X        ;$03C327 |
+    LDA.L DATA16_C4E29F,X         ;$03C327 |
     STA.W Obj_YSpeed,Y            ;$03C32B |
 
 CODE_03C32E:
@@ -8288,7 +8288,7 @@ CODE_03C379:
 
 CODE_03C37A:
     XBA                           ;$03C37A |
-    STA.B IdentifySNES            ;$03C37B |
+    STA.B WorkRAM_Start           ;$03C37B |
     INC A                         ;$03C37D |
     CMP.W #$0006                  ;$03C37E |
     BCC CODE_03C386               ;$03C381 |
@@ -8309,7 +8309,7 @@ CODE_03C386:
     ADC.B $04                     ;$03C3A3 |
     ORA.B CompressedDataAddr      ;$03C3A5 |
     STA.W $7445,Y                 ;$03C3A7 |
-    LDA.B IdentifySNES            ;$03C3AA |
+    LDA.B WorkRAM_Start           ;$03C3AA |
     LDX.W #$005D                  ;$03C3AC |
     JSL.L CODE_FL_009AEB          ;$03C3AF |
     RTL                           ;$03C3B3 |
@@ -8323,7 +8323,7 @@ CODE_03C3B4:
     ADC.B $04                     ;$03C3C3 |
     ORA.B CompressedDataAddr      ;$03C3C5 |
     STA.W $7445,Y                 ;$03C3C7 |
-    LDA.B IdentifySNES            ;$03C3CA |
+    LDA.B WorkRAM_Start           ;$03C3CA |
     LDX.W #$005C                  ;$03C3CC |
     JSL.L CODE_FL_009AEB          ;$03C3CF |
     RTL                           ;$03C3D3 |
@@ -8948,7 +8948,7 @@ CODE_FN_03C80E:
 CODE_03C821:
     AND.W #$00FF                  ;$03C821 |
     XBA                           ;$03C824 |
-    STA.B IdentifySNES            ;$03C825 |
+    STA.B WorkRAM_Start           ;$03C825 |
     LDA.W Obj_XPosition,Y         ;$03C827 |
     SEC                           ;$03C82A |
     SBC.W Obj_XPositionMirror,X   ;$03C82B |
@@ -8958,7 +8958,7 @@ CODE_03C821:
 
 CODE_03C834:
     AND.W #$00FF                  ;$03C834 |
-    ORA.B IdentifySNES            ;$03C837 |
+    ORA.B WorkRAM_Start           ;$03C837 |
     LDX.W #$006C                  ;$03C839 |
     JSL.L CODE_FL_009AEB          ;$03C83C |
     RTS                           ;$03C840 |
@@ -9018,7 +9018,7 @@ CODE_03C8A1:
 
 CODE_FN_03C8A2:
     LDA.W Obj_YPosition,Y         ;$03C8A2 |
-    CMP.W CurrentRoom_BoundaryTop     ;$03C8A5 |
+    CMP.W CurrentRoom_BoundaryTop ;$03C8A5 |
     CLC                           ;$03C8A8 |
     BMI CODE_03C8BE               ;$03C8A9 |
     LDA.W $368E,Y                 ;$03C8AB |
@@ -9519,7 +9519,7 @@ CODE_FL_03CBFF:
     LDX.W #$0018                  ;$03CC07 |
 
 CODE_03CC0A:
-    LDY.W Obj_Category,X                ;$03CC0A |
+    LDY.W Obj_Category,X          ;$03CC0A |
     BMI CODE_03CC2A               ;$03CC0D |
     BIT.W $3517,X                 ;$03CC0F |
     BEQ CODE_03CC2A               ;$03CC12 |
@@ -10669,10 +10669,10 @@ CODE_03D3CA:
 CODE_FL_03D3F2:
     LDA.W $7435,Y                 ;$03D3F2 |
     ASL A                         ;$03D3F5 |
-    STA.B IdentifySNES            ;$03D3F6 |
+    STA.B WorkRAM_Start           ;$03D3F6 |
     TXA                           ;$03D3F8 |
     CLC                           ;$03D3F9 |
-    ADC.B IdentifySNES            ;$03D3FA |
+    ADC.B WorkRAM_Start           ;$03D3FA |
     TAX                           ;$03D3FC |
     LDA.L DATA8_03D436,X          ;$03D3FD |
     PHA                           ;$03D401 |
@@ -10723,10 +10723,10 @@ CODE_FN_03D44D:
     PHA                           ;$03D44D |
     JSL.L CODE_FL_01C362          ;$03D44E |
     PLX                           ;$03D452 |
-    STX.B IdentifySNES            ;$03D453 |
+    STX.B WorkRAM_Start           ;$03D453 |
     CPY.W #$0000                  ;$03D455 |
     BEQ CODE_03D45F               ;$03D458 |
-    CMP.B IdentifySNES            ;$03D45A |
+    CMP.B WorkRAM_Start           ;$03D45A |
     SEC                           ;$03D45C |
     BMI CODE_03D460               ;$03D45D |
 
@@ -10740,10 +10740,10 @@ CODE_FN_03D461:
     PHA                           ;$03D461 |
     JSL.L CODE_FL_01C62C          ;$03D462 |
     PLX                           ;$03D466 |
-    STX.B IdentifySNES            ;$03D467 |
+    STX.B WorkRAM_Start           ;$03D467 |
     CPY.W #$0000                  ;$03D469 |
     BEQ CODE_03D475               ;$03D46C |
-    CMP.B IdentifySNES            ;$03D46E |
+    CMP.B WorkRAM_Start           ;$03D46E |
     SEC                           ;$03D470 |
     BEQ CODE_03D475               ;$03D471 |
     BPL CODE_03D476               ;$03D473 |
@@ -11181,7 +11181,7 @@ CODE_03D79B:
     TAY                           ;$03D79B |
     LDA.B [SNES_WaitForCommand_waitForMessage],Y;$03D79C |
     BEQ CODE_03D79B               ;$03D79E |
-    STA.B IdentifySNES            ;$03D7A0 |
+    STA.B WorkRAM_Start           ;$03D7A0 |
     INY                           ;$03D7A2 |
     INY                           ;$03D7A3 |
     LDA.B [SNES_WaitForCommand_waitForMessage],Y;$03D7A4 |
@@ -11190,7 +11190,7 @@ CODE_03D79B:
     INY                           ;$03D7AA |
     TYA                           ;$03D7AB |
     XBA                           ;$03D7AC |
-    ORA.B IdentifySNES            ;$03D7AD |
+    ORA.B WorkRAM_Start           ;$03D7AD |
     STA.W $7593,X                 ;$03D7AF |
     TXY                           ;$03D7B2 |
     RTL                           ;$03D7B3 |
@@ -11235,7 +11235,7 @@ CODE_03D7EC:
     BEQ CODE_03D7EC               ;$03D7EF |
     CMP.W #$FFFF                  ;$03D7F1 |
     BEQ CODE_03D80A               ;$03D7F4 |
-    STA.B IdentifySNES            ;$03D7F6 |
+    STA.B WorkRAM_Start           ;$03D7F6 |
     INY                           ;$03D7F8 |
     INY                           ;$03D7F9 |
     LDA.B [SNES_WaitForCommand_waitForMessage],Y;$03D7FA |
@@ -11244,7 +11244,7 @@ CODE_03D7EC:
     INY                           ;$03D800 |
     TYA                           ;$03D801 |
     XBA                           ;$03D802 |
-    ORA.B IdentifySNES            ;$03D803 |
+    ORA.B WorkRAM_Start           ;$03D803 |
     STA.W $759F,X                 ;$03D805 |
     TXY                           ;$03D808 |
     RTL                           ;$03D809 |
@@ -11281,7 +11281,7 @@ CODE_03D82E:
     BEQ CODE_03D82E               ;$03D831 |
     CMP.W #$FFFF                  ;$03D833 |
     BEQ CODE_03D84C               ;$03D836 |
-    STA.B IdentifySNES            ;$03D838 |
+    STA.B WorkRAM_Start           ;$03D838 |
     INY                           ;$03D83A |
     INY                           ;$03D83B |
     LDA.B [SNES_WaitForCommand_waitForMessage],Y;$03D83C |
@@ -11290,7 +11290,7 @@ CODE_03D82E:
     INY                           ;$03D842 |
     TYA                           ;$03D843 |
     XBA                           ;$03D844 |
-    ORA.B IdentifySNES            ;$03D845 |
+    ORA.B WorkRAM_Start           ;$03D845 |
     STA.W $75AB,X                 ;$03D847 |
     TXY                           ;$03D84A |
     RTL                           ;$03D84B |
@@ -11327,7 +11327,7 @@ CODE_03D870:
     BEQ CODE_03D870               ;$03D873 |
     CMP.W #$FFFF                  ;$03D875 |
     BEQ CODE_03D88E               ;$03D878 |
-    STA.B IdentifySNES            ;$03D87A |
+    STA.B WorkRAM_Start           ;$03D87A |
     INY                           ;$03D87C |
     INY                           ;$03D87D |
     LDA.B [SNES_WaitForCommand_waitForMessage],Y;$03D87E |
@@ -11336,7 +11336,7 @@ CODE_03D870:
     INY                           ;$03D884 |
     TYA                           ;$03D885 |
     XBA                           ;$03D886 |
-    ORA.B IdentifySNES            ;$03D887 |
+    ORA.B WorkRAM_Start           ;$03D887 |
     STA.W $75B7,X                 ;$03D889 |
     TXY                           ;$03D88C |
     RTL                           ;$03D88D |
@@ -11373,7 +11373,7 @@ CODE_03D8B2:
     BEQ CODE_03D8B2               ;$03D8B5 |
     CMP.W #$FFFF                  ;$03D8B7 |
     BEQ CODE_03D8D0               ;$03D8BA |
-    STA.B IdentifySNES            ;$03D8BC |
+    STA.B WorkRAM_Start           ;$03D8BC |
     INY                           ;$03D8BE |
     INY                           ;$03D8BF |
     LDA.B [SNES_WaitForCommand_waitForMessage],Y;$03D8C0 |
@@ -11382,7 +11382,7 @@ CODE_03D8B2:
     INY                           ;$03D8C6 |
     TYA                           ;$03D8C7 |
     XBA                           ;$03D8C8 |
-    ORA.B IdentifySNES            ;$03D8C9 |
+    ORA.B WorkRAM_Start           ;$03D8C9 |
     STA.W $75C3,X                 ;$03D8CB |
     TXY                           ;$03D8CE |
     RTL                           ;$03D8CF |
@@ -11404,7 +11404,7 @@ CODE_FL_03D8D5:
 
 CODE_FL_03D8EC:
     LDA.W #$001F                  ;$03D8EC |
-    STA.B IdentifySNES            ;$03D8EF |
+    STA.B WorkRAM_Start           ;$03D8EF |
     LDA.W $7435,Y                 ;$03D8F1 |
     BEQ CODE_03D90B               ;$03D8F4 |
     CPX.W #$00EA                  ;$03D8F6 |
@@ -11423,7 +11423,7 @@ CODE_03D90B:
     CPX.W #$00F6                  ;$03D910 |
     BCS CODE_03D91A               ;$03D913 |
     LDA.W #$0015                  ;$03D915 |
-    STA.B IdentifySNES            ;$03D918 |
+    STA.B WorkRAM_Start           ;$03D918 |
 
 CODE_03D91A:
     LDA.L UNREACH_C465BA,X        ;$03D91A |
@@ -11448,7 +11448,7 @@ CODE_03D944:
     CLC                           ;$03D944 |
     ADC.B CompressedDataAddr      ;$03D945 |
     TAY                           ;$03D947 |
-    LDA.B IdentifySNES            ;$03D948 |
+    LDA.B WorkRAM_Start           ;$03D948 |
     PHB                           ;$03D94A |
     MVN $00,$C4                   ;$03D94B |
     PLB                           ;$03D94E |
@@ -12004,7 +12004,7 @@ CODE_03DF1B:
     LDA.W AbilityTable,Y          ;$03DF1F |
     ASL A                         ;$03DF22 |
     TAX                           ;$03DF23 |
-    LDA.L UNREACH_C4E19E,X        ;$03DF24 |
+    LDA.L DATA16_C4E19E,X         ;$03DF24 |
     JSL.L CODE_FL_03AD56          ;$03DF28 |
 
 CODE_03DF2C:
@@ -12349,7 +12349,7 @@ CODE_03E280:
 CODE_03E281:
     LDA.W Obj_Pose,Y              ;$03E281 |
     BMI CODE_03E280               ;$03E284 |
-    STA.B IdentifySNES            ;$03E286 |
+    STA.B WorkRAM_Start           ;$03E286 |
     AND.W #$FFFE                  ;$03E288 |
     ASL A                         ;$03E28B |
     TAX                           ;$03E28C |
@@ -12366,7 +12366,7 @@ CODE_03E281:
     TYA                           ;$03E2A8 |
     EOR.W #$0006                  ;$03E2A9 |
     TAY                           ;$03E2AC |
-    LDA.W $3700                   ;$03E2AD |
+    LDA.W Scratch0                ;$03E2AD |
     ASL A                         ;$03E2B0 |
     TAX                           ;$03E2B1 |
     LDA.L UNREACH_C5DE40,X        ;$03E2B2 |
@@ -12417,7 +12417,7 @@ CODE_FL_03E306:
     SBC.W #$0010                  ;$03E315 |
     TAY                           ;$03E318 |
     JSL.L CODE_FL_01C62C          ;$03E319 |
-    STY.B IdentifySNES            ;$03E31D |
+    STY.B WorkRAM_Start           ;$03E31D |
     CPY.W #$0000                  ;$03E31F |
     BEQ CODE_03E32D               ;$03E322 |
     LDY.B $39                     ;$03E324 |
@@ -12654,12 +12654,12 @@ CODE_03E4FE:
     BNE CODE_03E54E               ;$03E506 |
     AND.W P2_CurrentXDirectionalInput,Y;$03E508 |
     BEQ CODE_03E54E               ;$03E50B |
-    STA.B IdentifySNES            ;$03E50D |
+    STA.B WorkRAM_Start           ;$03E50D |
     XBA                           ;$03E50F |
     TAX                           ;$03E510 |
     LDA.L DATA8_03AFE9,X          ;$03E511 |
     PHP                           ;$03E515 |
-    LDX.B IdentifySNES            ;$03E516 |
+    LDX.B WorkRAM_Start           ;$03E516 |
     LDA.W #$0028                  ;$03E518 |
     JSL.L CODE_FL_03EBCB          ;$03E51B |
     LDY.W #$0002                  ;$03E51F |
@@ -12950,7 +12950,7 @@ CODE_03E76C:
 CODE_03E772:
     RTL                           ;$03E772 |
     RTL                           ;$03E773 |
-    STA.B IdentifySNES            ;$03E774 |
+    STA.B WorkRAM_Start           ;$03E774 |
     LDA.W $74CD,Y                 ;$03E776 |
     SEP #$20                      ;$03E779 |
     DEC A                         ;$03E77B |
@@ -12977,7 +12977,7 @@ CODE_03E791:
 
 CODE_03E79F:
     CLC                           ;$03E79F |
-    ADC.B IdentifySNES            ;$03E7A0 |
+    ADC.B WorkRAM_Start           ;$03E7A0 |
 
 CODE_03E7A2:
     STA.W Obj_Pose,X              ;$03E7A2 |
@@ -12985,20 +12985,20 @@ CODE_03E7A2:
     INY                           ;$03E7A6 |
     TYA                           ;$03E7A7 |
     XBA                           ;$03E7A8 |
-    STA.B IdentifySNES            ;$03E7A9 |
+    STA.B WorkRAM_Start           ;$03E7A9 |
     PLA                           ;$03E7AB |
     XBA                           ;$03E7AC |
     AND.W #$00FC                  ;$03E7AD |
     LSR A                         ;$03E7B0 |
     LSR A                         ;$03E7B1 |
-    ADC.B IdentifySNES            ;$03E7B2 |
+    ADC.B WorkRAM_Start           ;$03E7B2 |
     TXY                           ;$03E7B4 |
 
 CODE_03E7B5:
     STA.W $74CD,Y                 ;$03E7B5 |
     RTL                           ;$03E7B8 |
     RTL                           ;$03E7B9 |
-    STA.B IdentifySNES            ;$03E7BA |
+    STA.B WorkRAM_Start           ;$03E7BA |
     LDA.W $74CD,Y                 ;$03E7BC |
     SEP #$20                      ;$03E7BF |
     DEC A                         ;$03E7C1 |
@@ -13021,7 +13021,7 @@ CODE_03E7B5:
 
 CODE_03E7E2:
     CLC                           ;$03E7E2 |
-    ADC.B IdentifySNES            ;$03E7E3 |
+    ADC.B WorkRAM_Start           ;$03E7E3 |
 
 CODE_03E7E5:
     STA.W Obj_Pose,X              ;$03E7E5 |
@@ -13029,13 +13029,13 @@ CODE_03E7E5:
     INY                           ;$03E7E9 |
     TYA                           ;$03E7EA |
     XBA                           ;$03E7EB |
-    STA.B IdentifySNES            ;$03E7EC |
+    STA.B WorkRAM_Start           ;$03E7EC |
     PLA                           ;$03E7EE |
     XBA                           ;$03E7EF |
     AND.W #$00FC                  ;$03E7F0 |
     LSR A                         ;$03E7F3 |
     LSR A                         ;$03E7F4 |
-    ADC.B IdentifySNES            ;$03E7F5 |
+    ADC.B WorkRAM_Start           ;$03E7F5 |
     TXY                           ;$03E7F7 |
 
 CODE_03E7F8:
@@ -13053,7 +13053,7 @@ CODE_03E800:
     DEC A                         ;$03E808 |
     REP #$20                      ;$03E809 |
     BNE CODE_03E83C               ;$03E80B |
-    STY.B IdentifySNES            ;$03E80D |
+    STY.B WorkRAM_Start           ;$03E80D |
     XBA                           ;$03E80F |
     TAY                           ;$03E810 |
     LDA.L UNREACH_C4152C,X        ;$03E811 |
@@ -13069,7 +13069,7 @@ CODE_03E823:
     TAX                           ;$03E823 |
     AND.W #$03FF                  ;$03E824 |
     CLC                           ;$03E827 |
-    ADC.B IdentifySNES            ;$03E828 |
+    ADC.B WorkRAM_Start           ;$03E828 |
     STA.W $643A                   ;$03E82A |
     INY                           ;$03E82D |
     INY                           ;$03E82E |
@@ -13091,7 +13091,7 @@ CODE_03E83C:
     DEC A                         ;$03E845 |
     REP #$20                      ;$03E846 |
     BNE CODE_03E87F               ;$03E848 |
-    STY.B IdentifySNES            ;$03E84A |
+    STY.B WorkRAM_Start           ;$03E84A |
     XBA                           ;$03E84C |
     TAY                           ;$03E84D |
     LDA.L UNREACH_C4152E,X        ;$03E84E |
@@ -13111,7 +13111,7 @@ CODE_03E864:
     TAX                           ;$03E868 |
     AND.W #$03FF                  ;$03E869 |
     CLC                           ;$03E86C |
-    ADC.B IdentifySNES            ;$03E86D |
+    ADC.B WorkRAM_Start           ;$03E86D |
     STA.W $643A                   ;$03E86F |
     TYA                           ;$03E872 |
     XBA                           ;$03E873 |
@@ -13300,7 +13300,7 @@ CODE_FL_03E99A:
     TAX                           ;$03E99E |
     LDA.L DATA8_C40F6E,X          ;$03E99F |
     STA.W Obj_Pose,Y              ;$03E9A3 |
-    LDA.L DATA8_C4E277,X          ;$03E9A6 |
+    LDA.L DATA16_C4E277,X         ;$03E9A6 |
     STA.W Obj_YSpeed,Y            ;$03E9AA |
     RTL                           ;$03E9AD |
 
@@ -13423,7 +13423,7 @@ CODE_03EA90:
 
 CODE_FL_03EA98:
     LDX.W AbilityTable,Y          ;$03EA98 |
-    LDA.L DATA8_C4DEF3,X          ;$03EA9B |
+    LDA.L PTR16_C4DEF3,X          ;$03EA9B |
     AND.W #$00FF                  ;$03EA9F |
     STA.W Obj_SpriteMapBank,Y     ;$03EAA2 |
     TXA                           ;$03EAA5 |
@@ -13546,7 +13546,7 @@ CODE_FL_03EBC9:
     LDY.B $39                     ;$03EBC9 |
 
 CODE_FL_03EBCB:
-    STX.B IdentifySNES            ;$03EBCB |
+    STX.B WorkRAM_Start           ;$03EBCB |
     STA.B CompressedDataAddr      ;$03EBCD |
     TYX                           ;$03EBCF |
     CLC                           ;$03EBD0 |
@@ -13563,7 +13563,7 @@ CODE_03EBDC:
 
 CODE_03EBE7:
     LDA.B (SNES_WaitForCommand_waitForMessage),Y;$03EBE7 |
-    AND.B IdentifySNES            ;$03EBE9 |
+    AND.B WorkRAM_Start           ;$03EBE9 |
     BEQ CODE_03EBFD               ;$03EBEB |
     CPY.B $04                     ;$03EBED |
     BEQ CODE_03EC14               ;$03EBEF |
@@ -13576,7 +13576,7 @@ CODE_03EBE7:
 
 CODE_03EBFD:
     LDA.B (SNES_WaitForCommand_waitForMessage),Y;$03EBFD |
-    AND.B IdentifySNES            ;$03EBFF |
+    AND.B WorkRAM_Start           ;$03EBFF |
     SEC                           ;$03EC01 |
     BNE CODE_03EC15               ;$03EC02 |
     CPY.B $04                     ;$03EC04 |
@@ -13599,7 +13599,7 @@ CODE_FL_03EC17:
     LDY.B $39                     ;$03EC17 |
 
 CODE_FL_03EC19:
-    STX.B IdentifySNES            ;$03EC19 |
+    STX.B WorkRAM_Start           ;$03EC19 |
     STA.B CompressedDataAddr      ;$03EC1B |
     TYX                           ;$03EC1D |
     CLC                           ;$03EC1E |
@@ -13618,7 +13618,7 @@ CODE_03EC2A:
 CODE_03EC37:
     LDA.B (SNES_WaitForCommand_waitForMessage),Y;$03EC37 |
     AND.W #$0F00                  ;$03EC39 |
-    CMP.B IdentifySNES            ;$03EC3C |
+    CMP.B WorkRAM_Start           ;$03EC3C |
     BNE CODE_03EC51               ;$03EC3E |
     DEC.B CompressedDataAddr      ;$03EC40 |
     SEC                           ;$03EC42 |
@@ -13638,7 +13638,7 @@ CODE_03EC52:
     RTL                           ;$03EC53 |
 
 CODE_FL_03EC54:
-    STA.B IdentifySNES            ;$03EC54 |
+    STA.B WorkRAM_Start           ;$03EC54 |
     STY.B CompressedDataAddr      ;$03EC56 |
     STX.B $06                     ;$03EC58 |
     LDX.B $39                     ;$03EC5A |
@@ -13655,7 +13655,7 @@ CODE_03EC65:
 
 CODE_03EC6F:
     LDA.B (SNES_WaitForCommand_waitForMessage),Y;$03EC6F |
-    AND.B IdentifySNES            ;$03EC71 |
+    AND.B WorkRAM_Start           ;$03EC71 |
     BNE CODE_03EC7B               ;$03EC73 |
     DEC.B CompressedDataAddr      ;$03EC75 |
     BEQ CODE_03EC96               ;$03EC77 |
@@ -13677,7 +13677,7 @@ CODE_03EC8A:
     DEC.B CompressedDataAddr      ;$03EC8A |
     BEQ CODE_03EC96               ;$03EC8C |
     LDA.B (SNES_WaitForCommand_waitForMessage),Y;$03EC8E |
-    AND.B IdentifySNES            ;$03EC90 |
+    AND.B WorkRAM_Start           ;$03EC90 |
     BEQ CODE_03EC6F               ;$03EC92 |
     BNE CODE_03EC80               ;$03EC94 |
 
@@ -14252,12 +14252,12 @@ CODE_FL_03F0D6:
     BNE CODE_03F127               ;$03F0DF |
     AND.W P2_CurrentXDirectionalInput,X;$03F0E1 |
     BEQ CODE_03F127               ;$03F0E4 |
-    STA.B IdentifySNES            ;$03F0E6 |
+    STA.B WorkRAM_Start           ;$03F0E6 |
     XBA                           ;$03F0E8 |
     TAX                           ;$03F0E9 |
     LDA.L DATA8_03AFE9,X          ;$03F0EA |
     PHP                           ;$03F0EE |
-    LDX.B IdentifySNES            ;$03F0EF |
+    LDX.B WorkRAM_Start           ;$03F0EF |
     LDA.W #$0028                  ;$03F0F1 |
     JSL.L CODE_FL_03EBC9          ;$03F0F4 |
     LDY.W #$0002                  ;$03F0F8 |
@@ -14327,12 +14327,12 @@ CODE_FL_03F165:
     LDA.W P2_CurrentXDirectionalInput,X;$03F168 |
     AND.W $368E,X                 ;$03F16B |
     BEQ CODE_03F1AB               ;$03F16E |
-    STA.B IdentifySNES            ;$03F170 |
+    STA.B WorkRAM_Start           ;$03F170 |
     XBA                           ;$03F172 |
     TAX                           ;$03F173 |
     LDA.L DATA8_03AFE9,X          ;$03F174 |
     PHP                           ;$03F178 |
-    LDX.B IdentifySNES            ;$03F179 |
+    LDX.B WorkRAM_Start           ;$03F179 |
     LDA.W #$0028                  ;$03F17B |
     JSL.L CODE_FL_03EBC9          ;$03F17E |
     LDY.W #$0002                  ;$03F182 |
@@ -14607,7 +14607,7 @@ CODE_FL_03F364:
     LDA.W $368E,X                 ;$03F366 |
     AND.W P2_CurrentXDirectionalInput,X;$03F369 |
     BEQ CODE_03F381               ;$03F36C |
-    STA.B IdentifySNES            ;$03F36E |
+    STA.B WorkRAM_Start           ;$03F36E |
     TAX                           ;$03F370 |
     LDA.W #$0028                  ;$03F371 |
     JSL.L CODE_FL_03EBC9          ;$03F374 |
@@ -14689,10 +14689,10 @@ CODE_03F3DB:
 CODE_FN_03F3DD:
     LDA.W $767F,Y                 ;$03F3DD |
     LSR A                         ;$03F3E0 |
-    STA.B IdentifySNES            ;$03F3E1 |
+    STA.B WorkRAM_Start           ;$03F3E1 |
     LDA.W $74C9,Y                 ;$03F3E3 |
     ASL A                         ;$03F3E6 |
-    ADC.B IdentifySNES            ;$03F3E7 |
+    ADC.B WorkRAM_Start           ;$03F3E7 |
     TAX                           ;$03F3E9 |
     LDA.L DATA8_03F3F0,X          ;$03F3EA |
     LSR A                         ;$03F3EE |
@@ -15064,7 +15064,7 @@ CODE_FL_03F731:
     LDA.B $39                     ;$03F733 |
     EOR.W #$0006                  ;$03F735 |
     TAX                           ;$03F738 |
-    LDA.W Obj_Category,X                ;$03F739 |
+    LDA.W Obj_Category,X          ;$03F739 |
     BPL CODE_03F763               ;$03F73C |
     LDA.W $368E,X                 ;$03F73E |
     AND.W #$C0C0                  ;$03F741 |
@@ -15093,15 +15093,15 @@ CODE_03F763:
     LDA.W #$0003                  ;$03F778 |
 
 CODE_03F77B:
-    STA.B IdentifySNES            ;$03F77B |
+    STA.B WorkRAM_Start           ;$03F77B |
     LDA.W Current_Lives,Y         ;$03F77D |
     SEC                           ;$03F780 |
-    SBC.B IdentifySNES            ;$03F781 |
+    SBC.B WorkRAM_Start           ;$03F781 |
     STA.W Current_Lives,Y         ;$03F783 |
     RTL                           ;$03F786 |
 
 CODE_FL_03F787:
-    STA.B IdentifySNES            ;$03F787 |
+    STA.B WorkRAM_Start           ;$03F787 |
     LDA.W #$4000                  ;$03F789 |
     STA.W $36FA,Y                 ;$03F78C |
     LDA.W $368E,Y                 ;$03F78F |
@@ -15118,7 +15118,7 @@ CODE_FL_03F787:
     LDA.L DATA8_03F7B6,X          ;$03F7A8 |
     AND.W #$00FF                  ;$03F7AC |
     CLC                           ;$03F7AF |
-    ADC.B IdentifySNES            ;$03F7B0 |
+    ADC.B WorkRAM_Start           ;$03F7B0 |
     STA.W Obj_Pose,Y              ;$03F7B2 |
 
 CODE_03F7B5:
@@ -15208,11 +15208,11 @@ CODE_FL_03F834:
     TAX                           ;$03F84D |
     DEX                           ;$03F84E |
     DEX                           ;$03F84F |
-    LDA.W Obj_Category,X                ;$03F850 |
+    LDA.W Obj_Category,X          ;$03F850 |
     BPL CODE_03F876               ;$03F853 |
     DEX                           ;$03F855 |
     DEX                           ;$03F856 |
-    LDA.W Obj_Category,X                ;$03F857 |
+    LDA.W Obj_Category,X          ;$03F857 |
     BPL CODE_03F876               ;$03F85A |
     LDA.W #$0000                  ;$03F85C |
     STA.W $76D1                   ;$03F85F |

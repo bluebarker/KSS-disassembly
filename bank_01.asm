@@ -83,7 +83,7 @@ CODE_FL_0180DB:
 	CLC                           ;$0180DE	|
 	ADC.B $18                     ;$0180DF	|
 	CLC                           ;$0180E1	|
-	ADC.L DATA8_FF0002            ;$0180E2	|
+	ADC.L LevelData_FF0000+2      ;$0180E2	|
 	STA.B $18                     ;$0180E6	|
 	LDA.W #$00FF                  ;$0180E8	|
 	STA.B $1A                     ;$0180EB	|
@@ -1575,9 +1575,9 @@ CODE_FN_018C74:
 	STZ.W $333A                   ;$018C83	|
 	STZ.W $333C                   ;$018C86	|
 	STZ.W $32E2                   ;$018C89	|
-	LDA.W #Screen_TilePosX                  ;$018C8C	|
+	LDA.W #Screen_TilePosX        ;$018C8C	|
 	STA.W $735A                   ;$018C8F	|
-	LDA.W #Screen_TilePosY                  ;$018C92	|
+	LDA.W #Screen_TilePosY        ;$018C92	|
 	STA.W $735C                   ;$018C95	|
 	LDA.W #$FF00                  ;$018C98	|
 	STA.W $7384                   ;$018C9B	|
@@ -4326,7 +4326,7 @@ CODE_81A11C:
 	ASL A                         ;$01A131	|
 	CLC                           ;$01A132	|
 	ADC.B $14                     ;$01A133	|
-	ADC.L DATA8_FF0004            ;$01A135	|
+	ADC.L LevelData_FF0000+4      ;$01A135	|
 	STA.B $14                     ;$01A139	|
 	LDA.B [$14]                   ;$01A13B	|
 	STA.W $0FA8,X                 ;$01A13D	|

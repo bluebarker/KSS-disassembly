@@ -211,6 +211,8 @@ CODE_1581AD:
 CODE_9581D3:
     STX.W $7A79                   ;$CA81D3 |
     RTL                           ;$CA81D6 |
+
+CODE_FL_CA81D7:
     LDA.W #$7D94                  ;$CA81D7 |
     LDY.W #$00CA                  ;$CA81DA |
     LDX.B $39                     ;$CA81DD |
@@ -2008,6 +2010,8 @@ CODE_15A0A4:
     LDX.B $39                     ;$CAA0A4 |
     STA.W Obj_VAR4,X              ;$CAA0A6 |
     RTL                           ;$CAA0A9 |
+
+CODE_FL_CAA0AA:
     LDA.W Obj_XPosition,X         ;$CAA0AA |
     SEC                           ;$CAA0AD |
     SBC.W #$0080                  ;$CAA0AE |
@@ -2037,6 +2041,8 @@ CODE_15A0D1:
 CODE_15A0D9:
     STA.W $7360                   ;$CAA0D9 |
     RTL                           ;$CAA0DC |
+
+CODE_FL_CAA0DD:
     LDA.W Obj_XPosition,X         ;$CAA0DD |
     CMP.W #$0170                  ;$CAA0E0 |
     BMI CODE_15A0F0               ;$CAA0E3 |
@@ -2074,6 +2080,8 @@ CODE_15A114:
 CODE_15A122:
     STA.W Obj_YPosition,X         ;$CAA122 |
     RTL                           ;$CAA125 |
+
+CODE_FL_CAA126:
     LDA.W Obj_XPosition,X         ;$CAA126 |
     SEC                           ;$CAA129 |
     SBC.W #$0080                  ;$CAA12A |
@@ -2107,6 +2115,8 @@ CODE_15A159:
     INC A                         ;$CAA15C |
     STA.W $305D                   ;$CAA15D |
     RTL                           ;$CAA160 |
+
+CODE_FL_CAA161:
     LDA.W Obj_XSpeed,X                 ;$CAA161 |
     BEQ CODE_15A17D               ;$CAA164 |
     BMI CODE_15A172               ;$CAA166 |
@@ -2130,6 +2140,8 @@ CODE_15A17E:
     STZ.W Obj_XSpeed,X                 ;$CAA17E |
     STZ.W Obj_XAcceleration,X                 ;$CAA181 |
     RTL                           ;$CAA184 |
+
+CODE_FL_CAA185:
     LDA.W Obj_YSpeed,X                 ;$CAA185 |
     BEQ CODE_15A1A9               ;$CAA188 |
     BMI CODE_15A19A               ;$CAA18A |
@@ -2166,6 +2178,8 @@ CODE_15A1AA:
     LDA.L DATA8_CAA750,X          ;$CAA1BF |
     STA.W Obj_YPosition,Y         ;$CAA1C3 |
     RTL                           ;$CAA1C6 |
+
+CODE_FL_CAA1C7:
     PHY                           ;$CAA1C7 |
     PHX                           ;$CAA1C8 |
     PHA                           ;$CAA1C9 |
@@ -2477,6 +2491,8 @@ CODE_15A67C:
 
 CODE_15A691:
     RTL                           ;$CAA691 |
+
+CODE_FL_CAA692:
     LDX.B $39                     ;$CAA692 |
     STZ.W Obj_VAR0,X              ;$CAA694 |
     LDY.W #$0002                  ;$CAA697 |
@@ -2556,9 +2572,13 @@ CODE_15A72C:
 
 CODE_15A73B:
     RTL                           ;$CAA73B |
+
+DATA8_CAA73C:
     db $28,$00,$18,$01,$C8,$00,$F0,$00;$CAA73C |
     db $88,$00,$50,$01,$E8,$00,$C8,$00;$CAA744 |
-    db $50,$01,$48,$00,$48,$00,$10,$01;$CAA74C |
+    db $50,$01,$48,$00                ;$CAA74C |
+DATA8_CAA750:
+    db $48,$00,$10,$01
     db $00,$01,$B0,$00,$68,$00,$A8,$00;$CAA754 |
     db $40,$00,$C8,$00,$34,$00,$A8,$00;$CAA75C |
     db $C0,$E6,$5F,$CA,$26,$50,$01,$27;$CAA764 |
@@ -2713,6 +2733,8 @@ CODE_15A73B:
 
 CODE_15AB81:
     RTL                           ;$CAAB81 |
+
+CODE_FL_CAAB82:
     PHX                           ;$CAAB82 |
     PHY                           ;$CAAB83 |
     PHA                           ;$CAAB84 |
@@ -3262,8 +3284,12 @@ CODE_15B1E9:
     CMP.W #$0007                  ;$CAB200 |
     BNE CODE_15B1E9               ;$CAB203 |
     JML.L CODE_JL_CAB35F          ;$CAB205 |
+
+DATA8_CAB209:
     db $C0,$58,$C0,$64,$C0,$70,$C0,$7C;$CAB209 |
     db $C0,$88,$C0,$94,$C0,$A0    ;$CAB211 |
+
+CODE_CAB217:
     LDA.W $7A93                   ;$CAB217 |
     AND.W #$0010                  ;$CAB21A |
     BEQ CODE_15B229               ;$CAB21D |
@@ -3328,6 +3354,8 @@ CODE_95B26B:
 
 CODE_15B2C2:
     JML.L CODE_JL_CAB35F          ;$CAB2C2 |
+
+DATA8_CAB2C6:
     db $D4,$B2,$E5,$B2,$F6,$B2,$07,$B3;$CAB2C6 |
     db $18,$B3,$29,$B3,$3A,$B3,$89,$00;$CAB2CE |
     db $04,$9A,$B6,$EA,$00,$40,$0F,$00;$CAB2D6 |
@@ -3345,6 +3373,8 @@ CODE_15B2C2:
     db $7E,$00,$40,$FF,$89,$00,$04,$38;$CAB336 |
     db $8D,$EA,$00,$40,$0F,$00,$04,$00;$CAB33E |
     db $24,$7E,$00,$40,$FF        ;$CAB346 |
+
+CODE_FL_CAB34B:
     LDA.W $7A6B                   ;$CAB34B |
     AND.W #$007F                  ;$CAB34E |
     LDX.W #$0000                  ;$CAB351 |
@@ -3359,6 +3389,8 @@ CODE_95B358:
     BNE CODE_95B354               ;$CAB35B |
     TXA                           ;$CAB35D |
     RTL                           ;$CAB35E |
+
+CODE_JL_CAB35F:
     LDA.W #$3000                  ;$CAB35F |
     STA.B IdentifySNES            ;$CAB362 |
     LDA.W #$007E                  ;$CAB364 |
@@ -3369,7 +3401,7 @@ CODE_95B358:
     TAX                           ;$CAB36E |
     LDA.L DATA8_CAB3CA,X          ;$CAB36F |
     PHA                           ;$CAB373 |
-    LDA.L DATA8_CAB3CC,X          ;$CAB374 |
+    LDA.L DATA8_CAB3CA+2,X          ;$CAB374 |
     PLX                           ;$CAB378 |
     JSL.L CODE_FL_CFA8B8          ;$CAB379 |
     LDA.W $7A91                   ;$CAB37D |
@@ -3411,13 +3443,21 @@ CODE_95B396:
     DEC A                         ;$CAB3C6 |
     BNE CODE_95B396               ;$CAB3C7 |
     RTL                           ;$CAB3C9 |
+
+DATA8_CAB3CA:
     db $05,$D5,$EA,$00,$22,$14,$EB,$00;$CAB3CA |
     db $C6,$C9,$EB,$00,$4C,$23,$EC,$00;$CAB3D2 |
     db $BF,$0F,$EC,$00,$54,$A0,$EC,$00;$CAB3DA |
-    db $8A,$BF,$EB,$00,$10,$0E,$0D,$0B;$CAB3E2 |
-    db $0D,$0D,$0D,$42,$49,$82,$49,$22;$CAB3EA |
+    db $8A,$BF,$EB,$00                ;$CAB3E2 |
+DATA8_CAB3E6:
+    db $10,$0E,$0D,$0B
+    db $0D,$0D,$0D                    ;$CAB3EA |
+DATA8_CAB3ED:
+    db $42,$49,$82,$49,$22
     db $49,$62,$49,$62,$49,$82,$49,$82;$CAB3F2 |
     db $49                        ;$CAB3FA |
+
+CODE_FL_CAB3FB:
     STX.B RAM_CommandWaitLoop     ;$CAB3FB |
     ASL A                         ;$CAB3FD |
     ASL A                         ;$CAB3FE |
@@ -3534,6 +3574,8 @@ CODE_95B4C6:
     INC.B RAM_CommandWaitLoop     ;$CAB4CC |
     LDY.B $39                     ;$CAB4CE |
     RTL                           ;$CAB4D0 |
+
+CODE_FL_CAB4D1:
     STX.B RAM_CommandWaitLoop     ;$CAB4D1 |
     ASL A                         ;$CAB4D3 |
     ASL A                         ;$CAB4D4 |
@@ -3638,6 +3680,8 @@ CODE_15B57C:
     INC.B RAM_CommandWaitLoop     ;$CAB582 |
     LDY.B $39                     ;$CAB584 |
     RTL                           ;$CAB586 |
+
+CODE_FL_CAB587:
     STA.B CompressedDataAddr                   ;$CAB587 |
     STX.B CompressedDataAddr+2                ;$CAB589 |
     TYA                           ;$CAB58B |
@@ -3989,6 +4033,8 @@ CODE_95B89C:
     LDA.B IdentifySNES            ;$CAB89C |
     STA.W $7A85                   ;$CAB89E |
     RTL                           ;$CAB8A1 |
+
+CODE_FL_CAB8A2:
     JSR.W CODE_FN_15B92A          ;$CAB8A2 |
     JSL.L CODE_FL_CAB90B          ;$CAB8A5 |
     RTL                           ;$CAB8A9 |
@@ -4043,6 +4089,7 @@ CODE_15B8E1:
     JSR.W CODE_FN_15B92A          ;$CAB902 |
     LDA.W $7A91                   ;$CAB905 |
     JSR.W CODE_FN_15B92A          ;$CAB908 |
+CODE_FL_CAB90B:
     SEP #$20                      ;$CAB90B |
     LDA.B #$03                    ;$CAB90D |
     STA.B $31                     ;$CAB90F |
@@ -4156,6 +4203,8 @@ CODE_95BD27:
     LDX.W #$0009                  ;$CABD2A |
     LDY.W #$0014                  ;$CABD2D |
     JML.L CODE_JL_CABD34          ;$CABD30 |
+
+CODE_JL_CABD34:
     PHA                           ;$CABD34 |
     AND.W #$00FF                  ;$CABD35 |
     STA.B $06                     ;$CABD38 |
@@ -4205,6 +4254,8 @@ CODE_95BD60:
     DEC.B $06                     ;$CABD78 |
     BNE CODE_95BD5E               ;$CABD7A |
     RTL                           ;$CABD7C |
+
+CODE_FL_CABD7D:
     STA.W ObjVar0_Temp            ;$CABD7D |
     STY.W ObjSlotMinimum          ;$CABD80 |
     TYA                           ;$CABD83 |
@@ -4212,6 +4263,7 @@ CODE_95BD60:
     INC A                         ;$CABD85 |
     STA.W ObjSlotMaximum          ;$CABD86 |
     BRA CODE_95BD9A               ;$CABD89 |
+CODE_FL_CABD8B:
     STA.W ObjVar0_Temp            ;$CABD8B |
     LDA.W #$0010                  ;$CABD8E |
     STA.W ObjSlotMinimum          ;$CABD91 |
@@ -4535,6 +4587,7 @@ CODE_15C589:
     JSL.L CODE_FL_00E1BF          ;$CAC58B |
     RTL                           ;$CAC58F |
 
+DATA8_CAC590:
     db $60,$B6,$40,$B6,$20,$B6,$00,$B6;$CAC590 |
     db $E0,$B5,$26,$D8,$00,$27,$10,$00;$CAC598 |
     db $02,$AA,$E0,$E4,$02,$1E,$80,$80;$CAC5A0 |
@@ -4703,6 +4756,7 @@ CODE_15C8CB:
     STA.W Obj_Pose,Y              ;$CAC94B |
     JMP.W CODE_JP_15C63B          ;$CAC94E |
 
+DATA8_CAC951:
     db $1E,$00,$1F,$00,$21,$00,$20,$00;$CAC951 |
     db $16,$EC,$A6,$03,$6C,$C9,$CA,$2A;$CAC959 |
     db $01,$80,$00,$2B,$01,$00,$00,$80;$CAC961 |
@@ -4818,6 +4872,7 @@ CODE_15C8CB:
 CODE_15CC74:
     RTL                           ;$CACC74 |
 
+DATA8_CACC75:
     db $1C,$00,$1E,$00,$72,$00,$73,$00;$CACC75 |
     db $7C,$00,$7D,$00,$00,$00,$01,$00;$CACC7D |
     db $76,$00,$77,$00,$80,$00,$81,$00;$CACC85 |
@@ -4838,6 +4893,7 @@ CODE_15CC74:
     db $C0,$EF,$9B,$00,$C0,$4F,$CD,$CA;$CACCFD |
     db $0D,$78,$A7,$CA            ;$CACD05 |
 
+CODE_FL_CACD09:
     LDA.W Obj_VAR5,Y              ;$CACD09 |
     CLC                           ;$CACD0C |
     ADC.W Obj_VAR4,Y              ;$CACD0D |
@@ -5259,6 +5315,8 @@ CODE_FL_CAD608:
 CODE_15D625:
     STA.W $6438                   ;$CAD625 |
     RTL                           ;$CAD628 |
+
+CODE_FL_CAD629:
     PHY                           ;$CAD629 |
     LDY.B $39                     ;$CAD62A |
     STA.W ObjVar0_Temp            ;$CAD62C |
@@ -7702,6 +7760,8 @@ CODE_95F40F:
     LDA.B IdentifySNES            ;$CAF443 |
     STA.W Standard_Palette        ;$CAF445 |
     RTL                           ;$CAF448 |
+
+CODE_FL_CAF449:
     BIT.W IdentifySNES            ;$CAF449 |
     BMI CODE_95F458               ;$CAF44C |
     LDA.W #$F458                  ;$CAF44E |
@@ -7913,8 +7973,12 @@ CODE_95F5DA:
     TSB.W HDMA_Enable             ;$CAF63E |
     REP #$20                      ;$CAF641 |
     JMP.W CODE_JP_15ECD1          ;$CAF643 |
+
+DATA8_CAF646:
     db $F0,$70,$71,$F0,$30,$73,$00,$F0;$CAF646 |
-    db $F0,$74,$F0,$B0,$76,$00,$00,$01;$CAF64E |
+    db $F0,$74,$F0,$B0,$76,$00        ;$CAF64E |
+DATA8_CAF654:
+    db $00,$01
     db $01,$01,$02,$01,$03,$01,$04,$01;$CAF656 |
     db $05,$01,$06,$01,$07,$01,$08,$01;$CAF65E |
     db $09,$01,$0A,$01,$0B,$01,$0C,$01;$CAF666 |
