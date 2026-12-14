@@ -4,31 +4,39 @@
 
 ORG $FF0000
 
-LevelData_FF0000:
+LevelsMainLUT:
+  ; Offsets to easily find the tables for these attributes
     dw LevelLayoutPointers
     dw TilesetGraphicsPointers
-    dw $089C
+    dw BackgroundGraphicsPointers
+
+  ; Unsure what these are used for?
     dw $013F
     dw $0102
     dw $0043
-    dw LevelData_SubgameStart_SpringBreeze
-    dw LevelData_SubgameStart_DynaBlade
-    dw LevelData_SubgameStart_GourmetRace
-    dw LevelData_SubgameStart_GreatCave
-    dw LevelData_SubgameStart_MetaKnight
-    dw $0056
-    dw $0068
-    dw $006A
-    dw $006C
-    dw $0076
-    dw $007C
 
-LevelData_SubgameStart:
+  ; Offsets to find the start of the offsets for each level
+  ; Offsets are per subgame
+    dw LevelData_LevelStart_SpringBreeze
+    dw LevelData_LevelStart_DynaBlade
+    dw LevelData_LevelStart_GourmetRace
+    dw LevelData_LevelStart_GreatCave
+    dw LevelData_LevelStart_MetaKnight
+    dw LevelData_LevelStart_MilkyWay
+    dw LevelData_LevelStart_Arena
+    dw LevelData_LevelStart_Unused
+    dw LevelData_LevelStart_BeginnersShow
+    dw LevelData_LevelStart_MiscRooms
+    dw LevelData_LevelStart_Other
+
+; Offsets to every level's set of rooms
+LevelData_LevelStart:
  .SpringBreeze:
     dw LevelLayoutPointers_SpringBreeze_1
     dw LevelLayoutPointers_SpringBreeze_2
     dw LevelLayoutPointers_SpringBreeze_3
     dw LevelLayoutPointers_SpringBreeze_4
+
  .DynaBlade:
     dw LevelLayoutPointers_DynaBlade_1
     dw LevelLayoutPointers_DynaBlade_2
@@ -37,60 +45,78 @@ LevelData_SubgameStart:
     dw LevelLayoutPointers_DynaBlade_Boss
     dw LevelLayoutPointers_DynaBlade_Bonus1
     dw LevelLayoutPointers_DynaBlade_Bonus2
+
  .GourmetRace:
     dw LevelLayoutPointers_GourmetRace_1
     dw LevelLayoutPointers_GourmetRace_2
     dw LevelLayoutPointers_GourmetRace_3
-    dw LevelLayoutPointers_GourmetRace_Intro
+    dw LevelLayoutPointers_GourmetRace_IntroStart
+
  .GreatCave:
     dw LevelLayoutPointers_GreatCave_Start
-    dw LevelLayoutPointers_GreatCave_Cutscene
+    dw LevelLayoutPointers_GreatCave_EndingCutscene
+
  .MetaKnight:
     dw LevelLayoutPointers_MetaKnight_1
     dw LevelLayoutPointers_MetaKnight_2
     dw LevelLayoutPointers_MetaKnight_3
-    dw $0342
-    dw $035E
-    dw $0366
-    dw $0382
-    dw $0392
-    dw $039A
-    dw $03AE
-    dw $03D2
-    dw $03EE
-    dw $0426
-    dw $043A
-    dw $045E
-    dw $047A
-    dw $049A
-    dw $04A6
-    dw $04B2
-    dw $050A
-    dw $050E
-    dw $051E
-    dw $052A
-    dw $0532
-    dw $053A
-    dw $0542
-    dw $0546
-    dw $054A
-    dw $054E
-    dw $0552
-    dw $0556
-    dw $055A
-    dw $0562
-    dw $0566
-    dw $056E
-    dw $0572
-    dw $057A
-    dw $057E
-    dw $0582
-    dw $0586
-    dw $058A
-    dw $058E
-    dw $0592
+    dw LevelLayoutPointers_MetaKnight_4
+    dw LevelLayoutPointers_MetaKnight_5
+    dw LevelLayoutPointers_MetaKnight_6
+    dw LevelLayoutPointers_MetaKnight_7
+    dw LevelLayoutPointers_MetaKnight_End
+    dw LevelLayoutPointers_MetaKnight_8
+  
+ .MilkyWay:
+    dw LevelLayoutPointers_MilkyWay_Floria
+    dw LevelLayoutPointers_MilkyWay_Hotbeat
+    dw LevelLayoutPointers_MilkyWay_Skyhigh
+    dw LevelLayoutPointers_MilkyWay_Cavios
+    dw LevelLayoutPointers_MilkyWay_Aqualiss
+    dw LevelLayoutPointers_MilkyWay_Mecheye
+    dw LevelLayoutPointers_MilkyWay_Halfmoon
+    dw LevelLayoutPointers_MilkyWay_TAC
+    dw LevelLayoutPointers_MilkyWay_Nova
 
-LevelLayoutPointers:              ; Giant pointer table to level layout data.
+ .Arena:
+    dw LevelLayoutPointers_Arena
+
+ .Unused:
+    dw LevelLayoutPointers_Unused
+
+ .BeginnersShow:
+    dw LevelLayoutPointers_BeginnersShow_SpringBreeze
+    dw LevelLayoutPointers_BeginnersShow_DynaBlade
+    dw LevelLayoutPointers_BeginnersShow_GourmetRace
+    dw LevelLayoutPointers_BeginnersShow_GreatCave
+    dw LevelLayoutPointers_BeginnersShow_MilkyWay
+
+ .MiscRooms:
+    dw LevelLayoutPointers_MiscRooms_Dyna_Goal
+    dw LevelLayoutPointers_MiscRooms_Dyna_IronMaam
+    dw LevelLayoutPointers_MiscRooms_MilkyWay_Goal
+
+; Subgame maps, cutscenes, credits, etc. These aren't actual levels.
+; Some attributes in these areas rely on the level loading routine.
+ .Other:
+    dw LevelLayoutPointers_Other_SpringBreezeCutscene
+    dw LevelLayoutPointers_Other_DynaCutscene
+    dw LevelLayoutPointers_Other_GourmetIntro
+    dw LevelLayoutPointers_Other_UNK1
+    dw LevelLayoutPointers_Other_MetaKnightCutscene
+    dw LevelLayoutPointers_Other_MilkyWayCutscene
+    dw LevelLayoutPointers_Other_UNK2
+    dw LevelLayoutPointers_Other_DynaCredits
+    dw LevelLayoutPointers_Other_UNK3
+    dw LevelLayoutPointers_Other_UNK4
+    dw LevelLayoutPointers_Other_UNK5
+    dw LevelLayoutPointers_Other_UNK6
+    dw LevelLayoutPointers_Other_MegatonPunch
+    dw LevelLayoutPointers_Other_UNK7
+    dw LevelLayoutPointers_Other_UNK8
+
+; Giant pointer table to all level layout data.
+LevelLayoutPointers:
  .SpringBreeze:
   ..1:
     dd DATA8_F0DACE               ;$FF009A |
@@ -181,7 +207,7 @@ LevelLayoutPointers:              ; Giant pointer table to level layout data.
     dd DATA8_F4518C               ;$FF01AE |
   ..3:
     dd DATA8_F63F60               ;$FF01B2 |
-  ..Intro:
+  ..IntroStart:
     dd DATA8_F0B3B7               ;$FF01B6 |
 
  .GreatCave:
@@ -267,11 +293,11 @@ LevelLayoutPointers:              ; Giant pointer table to level layout data.
     dd DATA8_F08C48               ;$FF02F2 |
     dd DATA8_F06014               ;$FF02F6 |
     dd DATA8_F0720D               ;$FF02FA |
-  ..Cutscene
+  ..EndingCutscene:
     dd DATA8_F09193               ;$FF02FE |
 
  .MetaKnight:
-  ..1:   ; Forces a load to first level and plays the intro cutscene
+  ..1:
     dd DATA8_F23343               ;$FF0302 |
     dd DATA8_F01162               ;$FF0306 |
     dd DATA8_F0384F               ;$FF030A |
@@ -290,6 +316,7 @@ LevelLayoutPointers:              ; Giant pointer table to level layout data.
     dd DATA8_F00A8B               ;$FF0336 |
     dd DATA8_F01315               ;$FF033A |
     dd DATA8_F0E034               ;$FF033E |
+  ..4:
     dd DATA8_F29CCB               ;$FF0342 |
     dd DATA8_F1E9F2               ;$FF0346 |
     dd DATA8_F107AF               ;$FF034A |
@@ -297,8 +324,10 @@ LevelLayoutPointers:              ; Giant pointer table to level layout data.
     dd DATA8_F069C5               ;$FF0352 |
     dd DATA8_F05702               ;$FF0356 |
     dd DATA8_F0D269               ;$FF035A |
+  ..5:
     dd DATA8_F28105               ;$FF035E |
     dd DATA8_F4D547               ;$FF0362 |
+  ..6:
     dd DATA8_F18E58               ;$FF0366 |
     dd DATA8_F1E21F               ;$FF036A |
     dd DATA8_F2B2D0               ;$FF036E |
@@ -306,17 +335,23 @@ LevelLayoutPointers:              ; Giant pointer table to level layout data.
     dd DATA8_F06E6D               ;$FF0376 |
     dd DATA8_F08510               ;$FF037A |
     dd Level_ReactorBoss          ;$FF037E |
+  ..7:
     dd DATA8_F27264               ;$FF0382 |
     dd DATA8_F20BC5               ;$FF0386 |
     dd DATA8_F086B2               ;$FF038A |
     dd DATA8_F07AF1               ;$FF038E |
+  ..End:      ; Wheelie escape sequence
     dd DATA8_F01970               ;$FF0392 |
     dd DATA8_F35E9F               ;$FF0396 |
+  ..8:        ; Heavy Lobster section. Counts as a separate chapter.
     dd DATA8_F06BA7               ;$FF039A |
     dd DATA8_F112F5               ;$FF039E |
     dd DATA8_F03EBF               ;$FF03A2 |
     dd DATA8_F0630E               ;$FF03A6 |
     dd DATA8_F3D4C5               ;$FF03AA |
+
+ .MilkyWay
+  ..Floria:
     dd DATA8_F10F3D               ;$FF03AE |
     dd DATA8_F2DFFC               ;$FF03B2 |
     dd DATA8_F2EFBC               ;$FF03B6 |
@@ -326,6 +361,7 @@ LevelLayoutPointers:              ; Giant pointer table to level layout data.
     dd DATA8_F0A0BA               ;$FF03C6 |
     dd DATA8_F09C2C               ;$FF03CA |
     dd DATA8_F0A015               ;$FF03CE |
+  ..Hotbeat:
     dd DATA8_F3A2B2               ;$FF03D2 |
     dd DATA8_F53CCF               ;$FF03D6 |
     dd DATA8_F25DFA               ;$FF03DA |
@@ -333,6 +369,7 @@ LevelLayoutPointers:              ; Giant pointer table to level layout data.
     dd DATA8_F090D6               ;$FF03E2 |
     dd DATA8_F0CF85               ;$FF03E6 |
     dd DATA8_F09CD5               ;$FF03EA |
+  ..Skyhigh:
     dd DATA8_F1DA1C               ;$FF03EE |
     dd DATA8_F318E4               ;$FF03F2 |
     dd DATA8_F04FB7               ;$FF03F6 |
@@ -347,11 +384,13 @@ LevelLayoutPointers:              ; Giant pointer table to level layout data.
     dd DATA8_F05806               ;$FF041A |
     dd DATA8_F04EA3               ;$FF041E |
     dd DATA8_F052E3               ;$FF0422 |
+  ..Cavios:
     dd DATA8_F01C7A               ;$FF0426 |
     dd DATA8_F5A02C               ;$FF042A |
     dd DATA8_F238C9               ;$FF042E |
     dd DATA8_F07040               ;$FF0432 |
     dd DATA8_F0CEE8               ;$FF0436 |
+  ..Aqualiss:
     dd DATA8_F02AD8               ;$FF043A |
     dd DATA8_F3ECF4               ;$FF043E |
     dd DATA8_F2E7FD               ;$FF0442 |
@@ -361,6 +400,7 @@ LevelLayoutPointers:              ; Giant pointer table to level layout data.
     dd DATA8_F09250               ;$FF0452 |
     dd DATA8_F1889A               ;$FF0456 |
     dd DATA8_F0D387               ;$FF045A |
+  ..Mecheye:
     dd DATA8_F02539               ;$FF045E |
     dd DATA8_F338AC               ;$FF0462 |
     dd DATA8_F30000               ;$FF0466 |
@@ -368,6 +408,7 @@ LevelLayoutPointers:              ; Giant pointer table to level layout data.
     dd DATA8_F1F71E               ;$FF046E |
     dd DATA8_F0D9EA               ;$FF0472 |
     dd DATA8_F08852               ;$FF0476 |
+  ..Halfmoon:
     dd DATA8_F1D7F8               ;$FF047A |
     dd DATA8_F2D7F3               ;$FF047E |
     dd DATA8_F3408A               ;$FF0482 |
@@ -376,12 +417,16 @@ LevelLayoutPointers:              ; Giant pointer table to level layout data.
     dd DATA8_F8FF32               ;$FF048E |
     dd DATA8_F08922               ;$FF0492 |
     dd DATA8_F09974               ;$FF0496 |
+  ..TAC:
     dd DATA8_F001CD               ;$FF049A |
     dd DATA8_F03AED               ;$FF049E |
     dd DATA8_F0DB3B               ;$FF04A2 |
+  ..Nova:
     dd DATA8_F23E4C               ;$FF04A6 |
     dd DATA8_F13338               ;$FF04AA |
     dd DATA8_F0DBA6               ;$FF04AE |
+
+ .Arena:
     dd DATA8_F7FE9C               ;$FF04B2 |
     dd DATA8_F07F42               ;$FF04B6 |
     dd DATA8_F09ECA               ;$FF04BA |
@@ -404,40 +449,73 @@ LevelLayoutPointers:              ; Giant pointer table to level layout data.
     dd DATA8_F098C0               ;$FF04FE |
     dd DATA8_F09758               ;$FF0502 |
     dd DATA8_F0DC7C               ;$FF0506 |
+
+ .Unused:
     dd DATA8_F0DFCC               ;$FF050A |
-    dd DATA8_F0D866               ;$FF050E |
+
+ .BeginnersShow:
+  ..SpringBreeze:
+    dd DATA8_F0D866               ;$FF050E | Spring Breeze
     dd DATA8_F0D52F               ;$FF0512 |
     dd DATA8_F0D646               ;$FF0516 |
     dd DATA8_F0DE8F               ;$FF051A |
+  ..DynaBlade:
     dd DATA8_F0D756               ;$FF051E |
     dd DATA8_F0D7DE               ;$FF0522 |
     dd DATA8_F0DCE7               ;$FF0526 |
+  ..GourmetRace:
     dd DATA8_F0D415               ;$FF052A |
     dd DATA8_F0DE25               ;$FF052E |
+  ..GreatCave:
     dd DATA8_F04A43               ;$FF0532 |
     dd DATA8_F0DEF9               ;$FF0536 |
+  ..MilkyWay:
     dd DATA8_F0D6CE               ;$FF053A |
     dd DATA8_F0DD51               ;$FF053E |
+
+ .MiscRooms:
+  ..Dyna:
+   ...Goal:
     dd DATA8_F09016               ;$FF0542 |
+   ...IronMaam:
     dd DATA8_F080EF               ;$FF0546 |
+  ..MilkyWay:
+   ...Goal:
     dd DATA8_F0843E               ;$FF054A |
+
+ .Other:
+  ..SpringBreezeCutscene:
     dd DATA8_F0E4DB               ;$FF054E |
+  ..DynaCutscene:
     dd DATA8_F0E53E               ;$FF0552 |
+  ..GourmetIntro:
     dd DATA8_F0E5A1               ;$FF0556 |
+  ..UNK1:
     dd DATA8_F0E604               ;$FF055A |
     dd DATA8_F0E667               ;$FF055E |
+  ..MetaKnightCutscene:
     dd DATA8_F0E6CA               ;$FF0562 |
+  ..MilkyWayCutscene:
     dd DATA8_F0E72D               ;$FF0566 |
     dd DATA8_F0E09A               ;$FF056A |
+  ..UNK2:
     dd DATA8_F0E0FD               ;$FF056E |
+  ..DynaCredits:
     dd DATA8_F0E160               ;$FF0572 |
     dd DATA8_F0E1C3               ;$FF0576 |
+  ..UNK3:
     dd DATA8_F0E226               ;$FF057A |
+  ..UNK4:
     dd DATA8_F0E289               ;$FF057E |
+  ..UNK5:
     dd DATA8_F0E2EC               ;$FF0582 |
+  ..UNK6:
     dd DATA8_F0E34F               ;$FF0586 |
+  ..MegatonPunch:
     dd DATA8_F0E3B2               ;$FF058A |
+  ..UNK7:
     dd DATA8_F0E415               ;$FF058E |
+  ..UNK8:
     dd DATA8_F0E478               ;$FF0592 |
 
 TilesetGraphicsPointers:          ;        | Pointers to compressed tileset graphics.
@@ -699,6 +777,8 @@ TilesetGraphicsPointers:          ;        | Pointers to compressed tileset grap
     dl DATA8_F81E92               ;$FF0893 |
     dl DATA8_F6D1C7               ;$FF0896 |
     dl DATA8_F41F3D               ;$FF0899 |
+  
+BackgroundGraphicsPointers:       ;        | Needs more research. Might contain BG graphics but also contains DMA animation data for backgrounds.
     dl 0                          ;$FF089C |
     dl DATA8_F27762               ;$FF089F |
     dl DATA8_F0801A               ;$FF08A2 |

@@ -83,7 +83,7 @@ CODE_FL_0180DB:
 	CLC                           ;$0180DE	|
 	ADC.B $18                     ;$0180DF	|
 	CLC                           ;$0180E1	|
-	ADC.L LevelData_FF0000+2      ;$0180E2	|
+	ADC.L LevelsMainLUT+2      ;$0180E2	|
 	STA.B $18                     ;$0180E6	|
 	LDA.W #$00FF                  ;$0180E8	|
 	STA.B $1A                     ;$0180EB	|
@@ -4326,7 +4326,7 @@ CODE_81A11C:
 	ASL A                         ;$01A131	|
 	CLC                           ;$01A132	|
 	ADC.B $14                     ;$01A133	|
-	ADC.L LevelData_FF0000+4      ;$01A135	|
+	ADC.L LevelsMainLUT+4      ;$01A135	|
 	STA.B $14                     ;$01A139	|
 	LDA.B [$14]                   ;$01A13B	|
 	STA.W $0FA8,X                 ;$01A13D	|
