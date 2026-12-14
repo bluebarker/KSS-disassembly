@@ -5875,7 +5875,7 @@
           <Value exs:type="ns1:Label" Name="CODE_FL_00E1BF" Comment="" />
         </sys:Item>
         <sys:Item Key="57804">
-          <Value exs:type="ns1:Label" Name="SetObjSpriteMap" Comment="" />
+          <Value exs:type="ns1:Label" Name="CODE_FL_00E1CC" Comment="" />
         </sys:Item>
         <sys:Item Key="57815">
           <Value exs:type="ns1:Label" Name="CODE_FL_00E1D7" Comment="" />
@@ -222680,8 +222680,8 @@ U
 U
 U
 r 24 A
-r 18 U
-r 28 A
+AQ
+r 45 A
 r 14 U
 r 24 A
 r 10 U
@@ -225220,7 +225220,7 @@ r 12 U
 r 24 A
 r 16 U
 r 80 A
-r 1033 U
+r 1033 X
 A
 ;pos=050000
 r 119 A
@@ -225999,7 +225999,7 @@ U
 U
 U
 r 436 A
-r 1180 U
+r 1180 X
 A
 ;pos=060000
 r 2048 A
@@ -226083,7 +226083,7 @@ r 2048 A
 r 2048 A
 ;pos=06F800
 r 1777 A
-r 270 U
+r 270 X
 A
 ;pos=070000
 r 397 A
@@ -226399,7 +226399,7 @@ r 2048 A
 r 47 A
 r 120 U
 r 230 A
-r 1650 U
+r 1650 X
 A
 ;pos=080000
 r 271 A
@@ -228312,12 +228312,7 @@ r 60 U
 r 1217 A
 ;pos=08F800
 r 913 A
-r 526 U
-A
-A
-A
-A
-r 604 U
+r 1134 X
 A
 ;pos=090000
 r 21 A
@@ -326282,9 +326277,9 @@ r 12 E02037
 B02037
 B02037
 B02037
-B02037
-B02037
-B02037
++02037
+.02037
+.02037
 +00037
 .00037
 .00037
