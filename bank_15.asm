@@ -6556,7 +6556,7 @@ CODE_95E5C1:
     STA.W $64B6,Y                 ;$CAE766 |
     LDA.W #$9693                  ;$CAE769 |
     LDX.W #$00CC                  ;$CAE76C |
-    JSL.L CODE_FL_00E1CC          ;$CAE76F |
+    JSL.L SetObjSpriteMap          ;$CAE76F |
     LDX.W Obj_VAR0,Y              ;$CAE773 |
     JMP.W (DATA8_15E779,X)        ;$CAE776 |
 
@@ -6679,7 +6679,7 @@ CODE_95E89C:
 CODE_95E8E5:
     LDA.W #$9AEA                  ;$CAE8E5 |
     LDX.W #$00C5                  ;$CAE8E8 |
-    JSL.L CODE_FL_00E1CC          ;$CAE8EB |
+    JSL.L SetObjSpriteMap          ;$CAE8EB |
     LDA.W #$0006                  ;$CAE8EF |
     STA.W Obj_VAR8,Y              ;$CAE8F2 |
 
@@ -6719,7 +6719,7 @@ CODE_95E94B:
     JSL.L CODE_FL_05E5D2          ;$CAE94F |
     LDA.W #$9AEA                  ;$CAE953 |
     LDX.W #$00C5                  ;$CAE956 |
-    JSL.L CODE_FL_00E1CC          ;$CAE959 |
+    JSL.L SetObjSpriteMap          ;$CAE959 |
     LDA.W #$0200                  ;$CAE95D |
     LDX.W #$FE00                  ;$CAE960 |
     JSL.L CODE_FL_00E539          ;$CAE963 |
@@ -6761,7 +6761,7 @@ CODE_95E9CF:
     STA.W $64B6,Y                 ;$CAE9D2 |
     LDA.W #$9AEA                  ;$CAE9D5 |
     LDX.W #$00C5                  ;$CAE9D8 |
-    JSL.L CODE_FL_00E1CC          ;$CAE9DB |
+    JSL.L SetObjSpriteMap          ;$CAE9DB |
     LDA.W #$0003                  ;$CAE9DF |
     STA.W Obj_VAR8,Y              ;$CAE9E2 |
 
@@ -7288,7 +7288,7 @@ CODE_95EF49:
     STA.W Obj_DrawCallback,Y      ;$CAEF50 |
     LDA.W #$9AEA                  ;$CAEF53 |
     LDX.W #$00C5                  ;$CAEF56 |
-    JSL.L CODE_FL_00E1CC          ;$CAEF59 |
+    JSL.L SetObjSpriteMap          ;$CAEF59 |
     LDA.W #$003F                  ;$CAEF5D |
     STA.W $64B6,Y                 ;$CAEF60 |
     LDA.W #$0302                  ;$CAEF63 |
@@ -7310,7 +7310,7 @@ CODE_95EF49:
     STA.W $64B6,Y                 ;$CAEF98 |
     LDA.W #$9AEA                  ;$CAEF9B |
     LDX.W #$00C5                  ;$CAEF9E |
-    JSL.L CODE_FL_00E1CC          ;$CAEFA1 |
+    JSL.L SetObjSpriteMap          ;$CAEFA1 |
     LDA.W #$0800                  ;$CAEFA5 |
     LDX.W #$F800                  ;$CAEFA8 |
     JSL.L CODE_FL_00E539          ;$CAEFAB |
@@ -7373,7 +7373,7 @@ CODE_95F03D:
     STA.W Obj_DrawCallback,Y      ;$CAF048 |
     LDA.W #$9AEA                  ;$CAF04B |
     LDX.W #$00C5                  ;$CAF04E |
-    JSL.L CODE_FL_00E1CC          ;$CAF051 |
+    JSL.L SetObjSpriteMap          ;$CAF051 |
     LDA.W #$0043                  ;$CAF055 |
     STA.W $64B6,Y                 ;$CAF058 |
     LDA.W #$0800                  ;$CAF05B |
@@ -7399,7 +7399,7 @@ CODE_95F03D:
     STA.W Obj_DrawCallback,Y      ;$CAF09E |
     LDA.W #$9AEA                  ;$CAF0A1 |
     LDX.W #$00C5                  ;$CAF0A4 |
-    JSL.L CODE_FL_00E1CC          ;$CAF0A7 |
+    JSL.L SetObjSpriteMap          ;$CAF0A7 |
     LDA.W #$0043                  ;$CAF0AB |
     STA.W $64B6,Y                 ;$CAF0AE |
     LDA.W #$0000                  ;$CAF0B1 |
@@ -7427,7 +7427,7 @@ CODE_95F03D:
     STA.W $64B6,Y                 ;$CAF0FA |
     LDA.W #$9AEA                  ;$CAF0FD |
     LDX.W #$00C5                  ;$CAF100 |
-    JSL.L CODE_FL_00E1CC          ;$CAF103 |
+    JSL.L SetObjSpriteMap          ;$CAF103 |
     LDA.W #$0A00                  ;$CAF107 |
     LDX.W #$0100                  ;$CAF10A |
     JSL.L CODE_FL_00E539          ;$CAF10D |
@@ -7585,7 +7585,7 @@ CODE_95F259:
 CODE_95F2B5:
     LDA.W #$9AEA                  ;$CAF2B5 |
     LDX.W #$00C5                  ;$CAF2B8 |
-    JSL.L CODE_FL_00E1CC          ;$CAF2BB |
+    JSL.L SetObjSpriteMap          ;$CAF2BB |
     LDA.W #$003F                  ;$CAF2BF |
     STA.W $64B6,Y                 ;$CAF2C2 |
     LDA.W #$0003                  ;$CAF2C5 |
@@ -7627,7 +7627,7 @@ CODE_95F2F1:
 CODE_95F325:
     LDA.W #$9AEA                  ;$CAF325 |
     LDX.W #$00C5                  ;$CAF328 |
-    JSL.L CODE_FL_00E1CC          ;$CAF32B |
+    JSL.L SetObjSpriteMap          ;$CAF32B |
     LDA.W #$003F                  ;$CAF32F |
     STA.W $64B6,Y                 ;$CAF332 |
     JSL.L CODE_FL_05E5D2          ;$CAF335 |

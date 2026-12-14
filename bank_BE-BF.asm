@@ -35,7 +35,8 @@ LevelData_SubgameStart:
     dw LevelLayoutPointers_DynaBlade_3
     dw LevelLayoutPointers_DynaBlade_4
     dw LevelLayoutPointers_DynaBlade_Boss
-    dw LevelLayoutPointers_DynaBlade_Bonus
+    dw LevelLayoutPointers_DynaBlade_Bonus1
+    dw LevelLayoutPointers_DynaBlade_Bonus2
  .GourmetRace:
     dw LevelLayoutPointers_GourmetRace_1
     dw LevelLayoutPointers_GourmetRace_2
@@ -43,12 +44,11 @@ LevelData_SubgameStart:
     dw LevelLayoutPointers_GourmetRace_Intro
  .GreatCave:
     dw LevelLayoutPointers_GreatCave_Start
-    dw LevelLayoutPointers_GreatCave_End
+    dw LevelLayoutPointers_GreatCave_Cutscene
  .MetaKnight:
-    dw LevelLayoutPointers_MetaKnight_1_IntroScene
     dw LevelLayoutPointers_MetaKnight_1
     dw LevelLayoutPointers_MetaKnight_2
-    dw $0322
+    dw LevelLayoutPointers_MetaKnight_3
     dw $0342
     dw $035E
     dw $0366
@@ -124,7 +124,7 @@ LevelLayoutPointers:              ; Giant pointer table to level layout data.
     dd DATA8_F193F0               ;$FF00FE |
     dd DATA8_F05E14               ;$FF0102 |
 
- .DynaBlade:
+  .DynaBlade:
   ..1:
     dd DATA8_F19E90               ;$FF0106 |
     dd DATA8_F01DFB               ;$FF010A |
@@ -169,24 +169,24 @@ LevelLayoutPointers:              ; Giant pointer table to level layout data.
     dd DATA8_F00000               ;$FF0196 |
     dd DATA8_F06D81               ;$FF019A |
     dd DATA8_F0DF63               ;$FF019E |
-  ..Bonus:
+  ..Bonus1:
     dd DATA8_F1BCD3               ;$FF01A2 |
+  ..Bonus2:
+    dd DATA8_F1C876               ;$FF01A6 |
 
  .GourmetRace:
   ..1:
-    dd DATA8_F1C876               ;$FF01A6 |
-  ..2:
     dd DATA8_F21749               ;$FF01AA |
-  ..3:
+  ..2:
     dd DATA8_F4518C               ;$FF01AE |
-  ..Intro:
+  ..3:
     dd DATA8_F63F60               ;$FF01B2 |
+  ..Intro:
+    dd DATA8_F0B3B7               ;$FF01B6 |
+
  .GreatCave:
   ..Start:
-    dd DATA8_F0B3B7               ;$FF01B6 |
-  ..End:
     dd DATA8_F05F14               ;$FF01BA |
-  ; Rest of GCO data
     dd DATA8_F067E0               ;$FF01BE |
     dd DATA8_F16DCE               ;$FF01C2 |
     dd DATA8_F26D64               ;$FF01C6 |
@@ -267,11 +267,11 @@ LevelLayoutPointers:              ; Giant pointer table to level layout data.
     dd DATA8_F08C48               ;$FF02F2 |
     dd DATA8_F06014               ;$FF02F6 |
     dd DATA8_F0720D               ;$FF02FA |
+  ..Cutscene
+    dd DATA8_F09193               ;$FF02FE |
 
  .MetaKnight:
-  ..1_IntroScene:   ; Forces a load to first level and plays the intro cutscene
-    dd DATA8_F09193               ;$FF02FE |
-  ..1:              ; To load if dies in Chapter 1
+  ..1:   ; Forces a load to first level and plays the intro cutscene
     dd DATA8_F23343               ;$FF0302 |
     dd DATA8_F01162               ;$FF0306 |
     dd DATA8_F0384F               ;$FF030A |
@@ -281,6 +281,7 @@ LevelLayoutPointers:              ; Giant pointer table to level layout data.
     dd DATA8_F49E93               ;$FF0316 |
     dd DATA8_F054F6               ;$FF031A |
     dd DATA8_F1912A               ;$FF031E |
+  ..3:
     dd DATA8_F1F547               ;$FF0322 |
     dd DATA8_F4CC81               ;$FF0326 |
     dd DATA8_F248FC               ;$FF032A |

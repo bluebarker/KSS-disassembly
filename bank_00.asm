@@ -12645,7 +12645,7 @@ CODE_FL_00E1BF:
 	STA.W Obj_TickCallbackBank,Y
 	RTL							;$00E1CB	|
 
-CODE_FL_00E1CC:
+SetObjSpriteMap:
 	STA.W Obj_SpriteMapAddr,Y	;$00E1CC	|
 	TXA							;$00E1CF	|
 	AND #$00FF					;$00E1D0	|

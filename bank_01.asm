@@ -7987,7 +7987,7 @@ CODE_01BE4C:
 	JSL.L CODE_FL_D03D02          ;$01BE5C	|
 	LDA.W #$9EE4                  ;$01BE60	|
 	LDX.W #$00C5                  ;$01BE63	|
-	JSL.L CODE_FL_00E1CC          ;$01BE66	|
+	JSL.L SetObjSpriteMap          ;$01BE66	|
 	LDA.W #$0070                  ;$01BE6A	|
 	STA.W $64B6,Y                 ;$01BE6D	|
 	LDA.W #$AB78                  ;$01BE70	|
@@ -8139,7 +8139,7 @@ CODE_01BFBF:
     LDA.W #$5323                  ;$01BFBF |
     LDX.W #$00D0                  ;$01BFC2 |
     JSL.L CODE_FL_00E80F          ;$01BFC5 |
-    JSL.L CODE_FL_D021C5          ;$01BFC9 |
+    JSL.L CODE_JL_D021C5          ;$01BFC9 |
 
 CODE_01BFCD:
     LDA.W #$BED0                  ;$01BFCD |

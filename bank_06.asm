@@ -150,7 +150,7 @@ CODE_068289:
     STA.W Obj_TickLoopCallback,Y  ;$068290 |
     LDA.W #$5BF0                  ;$068293 |
     LDX.W #$00C5                  ;$068296 |
-    JSL.L CODE_FL_00E1CC          ;$068299 |
+    JSL.L SetObjSpriteMap          ;$068299 |
     LDA.W #$009F                  ;$06829D |
     STA.W Obj_ZLayer,Y            ;$0682A0 |
     LDA.W #$834E                  ;$0682A3 |
@@ -5049,7 +5049,7 @@ CODE_06B4D9:
     STA.W Obj_TickLoopCallback,Y  ;$06B4EF |
     LDA.W #$9AEA                  ;$06B4F2 |
     LDX.W #$00C5                  ;$06B4F5 |
-    JSL.L CODE_FL_00E1CC          ;$06B4F8 |
+    JSL.L SetObjSpriteMap          ;$06B4F8 |
     LDA.W #$0078                  ;$06B4FC |
     STA.W Obj_ZLayer,Y            ;$06B4FF |
     LDA.W #$0000                  ;$06B502 |
@@ -5293,7 +5293,7 @@ CODE_JP_06B71C:
     JSL.L CODE_FL_00E1B7          ;$06B73D |
     LDA.W #$9AEA                  ;$06B741 |
     LDX.W #$00C5                  ;$06B744 |
-    JSL.L CODE_FL_00E1CC          ;$06B747 |
+    JSL.L SetObjSpriteMap          ;$06B747 |
     LDA.W #$0218                  ;$06B74B |
     JSL.L CODE_FL_00E169          ;$06B74E |
     LDA.W #$0180                  ;$06B752 |
@@ -5956,7 +5956,7 @@ CODE_JP_06BC91:
     JSL.L CODE_FL_00E1B7          ;$06BC9D |
     LDA.W #$9AEA                  ;$06BCA1 |
     LDX.W #$00C5                  ;$06BCA4 |
-    JSL.L CODE_FL_00E1CC          ;$06BCA7 |
+    JSL.L SetObjSpriteMap          ;$06BCA7 |
 
 CODE_06BCAB:
     JSL.L CODE_FL_06C9B8          ;$06BCAB |
@@ -7074,7 +7074,7 @@ CODE_06C6A0:
     JSL.L CODE_FL_00E1B7          ;$06C6AD |
     LDA.W #$9AEA                  ;$06C6B1 |
     LDX.W #$00C5                  ;$06C6B4 |
-    JSL.L CODE_FL_00E1CC          ;$06C6B7 |
+    JSL.L SetObjSpriteMap          ;$06C6B7 |
     TYX                           ;$06C6BB |
     STZ.W Obj_XSpeed,X            ;$06C6BC |
     STZ.W Obj_XAcceleration,X     ;$06C6BF |
@@ -10419,7 +10419,7 @@ CODE_06E8C6:
     STA.W Obj_ZLayer,Y            ;$06E8C9 |
     LDA.W #$0164                  ;$06E8CC |
     LDX.W #$00CE                  ;$06E8CF |
-    JSL.L CODE_FL_00E1CC          ;$06E8D2 |
+    JSL.L SetObjSpriteMap          ;$06E8D2 |
     LDA.W #$AB78                  ;$06E8D6 |
     STA.W Obj_DrawCallback,Y      ;$06E8D9 |
     STZ.W $77A2                   ;$06E8DC |
@@ -12416,7 +12416,7 @@ CODE_JP_06F959:
     STA.W Obj_ZLayer,Y            ;$06F985 |
     LDA.W #$9AEA                  ;$06F988 |
     LDX.W #$00C5                  ;$06F98B |
-    JSL.L CODE_FL_00E1CC          ;$06F98E |
+    JSL.L SetObjSpriteMap          ;$06F98E |
     LDA.W #$AB78                  ;$06F992 |
     STA.W Obj_DrawCallback,Y      ;$06F995 |
     LDA.W $1853                   ;$06F998 |
