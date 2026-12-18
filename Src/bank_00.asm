@@ -2502,7 +2502,7 @@ MoveCurrentScriptToSCPU:
 MoveCurrentScriptToSA1:
 	PHA							;$00927E	|
 	PHX							;$00927F	|
-	LDX.B ObjCurrent						;$009280	|
+	LDX.B ObjCurrent			;$009280	|
 	LDA.B AS_PC+2				;$009282	|
 	AND #$DFFF					;$009284	|
 	STA.B AS_PC+2				;$009287	|
@@ -3786,7 +3786,7 @@ CODE_FL_009AC5:					;-----------|
 
 
 
-CODE_FL_009AD5:					;-----------|
+CODE_FL_009AD5:					;-----------| Create child object in any slot between 32 and 61 with script `arg2`, VAR0=`arg1`, VAR2=this.slot. NOTE: Will replace an existing object if no free slot is found
 	JSL AS_ReadWord_L			;$009AD5	|
 	PHA							;$009AD9	|
 	JSL AS_ReadWord_L			;$009ADA	|
@@ -3831,7 +3831,7 @@ CODE_FL_009B20:
 	RTL							;$009B24	|
 
 
-Preset_CreateChildObject1:					;-----------|
+Preset_CreateChildObject1:		;-----------| Create child object in any slot between 0 and 24 with script `arg1`, offset by (`arg2`, `arg3`), with VAR0=`arg4`, VAR1=(`arg5` + this.VAR1), VAR2=this.slot, VAR3=0, VAR4=0
 	STZ ObjSlotMinimum			;$009B25	|
 	LDA #$0030					;$009B28	|
 	STA ObjSlotMaximum			;$009B2B	|
@@ -3862,14 +3862,14 @@ CODE_FL_009B34:					;			|
 	AND #$7FFF					;$009B5F	|
 	JMP CreateNewObject			;$009B62	|
 
-Preset_CreateChildObject2:				;-----------|
+Preset_CreateChildObject2:		;-----------| Create child object in any slot between `arg1` and `arg2`, with script `arg3`, offset by (`arg4`, `arg5`), with VAR0=`arg6`, VAR1=(`arg7` + this.VAR1), VAR2=this.slot, VAR3=0, VAR4=0
 	JSR AS_ReadByte				;$009B65	|
 	STA ObjSlotMinimum			;$009B68	|
 	JSR AS_ReadByte				;$009B6B	|
 	STA ObjSlotMaximum			;$009B6E	|
 	BRA CODE_FL_009B2E			;$009B71	|
 
-Preset_CreateChildObject3:					;-----------|
+Preset_CreateChildObject3:		;-----------| Create child object in slot `arg1` with script `arg2`, offset by (`arg3`, `arg4`), with VAR0=`arg5`, VAR1=(`arg6` + this.VAR1), VAR2=this.slot, VAR3=0, VAR4=0
 	JSR AS_ReadByte				;$009B73	|
 	STA ObjSlotMinimum			;$009B76	|
 	INC A						;$009B79	|
@@ -3905,7 +3905,7 @@ CODE_FL_009B91:					;-----------|
 	AND #$7FFF					;$009BB6	|
 	JMP CreateNewObject			;$009BB9	|
 
-CODE_FL_009BBC:					;-----------|
+CODE_FL_009BBC:					;-----------| Create child object in slot `arg3` with script `arg4`, offset by (`arg5`, `arg6`), with VAR0=`arg7`, VAR1=(`arg8` + tihs.VAR1), VAR2=this.slot, VAR3=`arg1`, VAR4=`arg2`
 	JSR AS_ReadWord				;$009BBC	|
 	STA ObjVar3_Temp			;$009BBF	|
 	JSR AS_ReadWord				;$009BC2	|
@@ -3928,12 +3928,12 @@ CODE_FL_009BD6:					;-----------|
 	TAX							;$009BE4	|
 	JMP DestroyObject_L			;$009BE5	|
 
-Preset_DestroyObject:			;-----------|
+Preset_DestroyObject:			;-----------| Destroy object in slot `arg`
 	JSR AS_ReadByte				;$009BE8	|
 	TAX							;$009BEB	|
 	JMP DestroyObject_L			;$009BEC	|
 
-CODE_FL_009BEF:					;-----------|
+CODE_FL_009BEF:					;-----------| Destroy all objects except "this"
 	LDX ObjLinkedListStart		;$009BEF	|
 CODE_FL_009BF2:					;			|
 	LDA.W Obj_NextInList,X		;$009BF2	|
@@ -4015,7 +4015,7 @@ Preset_009C5C:					;-----------|
 	PLA							;$009C68	|
 	JMP CODE_FL_008F64			;$009C69	|
 
-Preset_LoadVRAMData:					;-----------|
+Preset_LoadVRAMData:			;-----------| Load VRAM data from list of (transfermode, size, src, dst)
 	JSR AS_ReadWord				;$009C6C	|
 	TAY							;$009C6F	|
 	JSR AS_ReadByte				;$009C70	|
@@ -4023,7 +4023,7 @@ Preset_LoadVRAMData:					;-----------|
 	TYA							;$009C74	|
 	JMP LoadDMATable			;$009C75	|
 
-CODE_FL_009C78:					;-----------|
+CODE_FL_009C78:					;-----------| Queue VRAM transfer: mode=`arg1`, size=`arg2`, src=`arg3`, dst=`arg4`
 	JSR AS_ReadByte				;$009C78	|
 	STA $31						;$009C7B	|
 	JSR AS_ReadWord				;$009C7D	|
@@ -4033,14 +4033,14 @@ CODE_FL_009C78:					;-----------|
 	JSR AS_ReadByte				;$009C87	|
 	STA $36						;$009C8A	|
 	JSR AS_ReadWord				;$009C8C	|
-	STA.B Screen_TilePosX	;$009C8F	|
+	STA.B Screen_TilePosX		;$009C8F	|
 	JMP WriteToDMABuffer		;$009C91	|
 
-Preset_SetBGMode:					;-----------|
+Preset_SetBGMode:				;-----------|
 	JSR AS_ReadByte				;$009C94	|
 	JMP UpdateSNESMode			;$009C97	|
 
-Preset_ConfigLayer:					;-----------|
+Preset_ConfigLayer:				;-----------| Configure layer `arg1` (tilemap size=`arg2`, tilemap VRAM address=`arg3`, tileset VRAM address=`arg4`)
 	JSR AS_ReadByte				;$009C9A	|
 	ASL A						;$009C9D	|
 	TAX							;$009C9E	|
@@ -4061,7 +4061,7 @@ DATA_009CB5:
 	dw ConfigureLayer3
 
 
-Preset_SetSpriteParams:					;-----------|
+Preset_SetSpriteParams:			;-----------| Set sprite sizes and VRAM address
 	JSR AS_ReadByte				;$009CBB	|
 	TAY							;$009CBE	|
 	JSR AS_ReadWord				;$009CBF	|
@@ -4071,42 +4071,42 @@ Preset_SetSpriteParams:					;-----------|
 	JSR AS_ReadByte				;$009CC8	|
 	JMP UpdateVramSpritePageSize;$009CCB	|
 
-Preset_SetMainScreenLayers:					;-----------|
+Preset_SetMainScreenLayers:		;-----------| Set main screen layers to `arg` (hardware register TM)
 	JSR AS_ReadByte				;$009CCE	|
 	SEP #$20					;$009CD1	|
 	STA.W MainScreenDesignation	;$009CD3	|
 	REP #$20					;$009CD6	|
 	RTL							;$009CD8	|
 
-CODE_FL_009CD9:					;-----------|
+CODE_FL_009CD9:					;-----------| Enable layers `arg` on main screen (hardware register TM)
 	JSR AS_ReadByte				;$009CD9	|
 	SEP #$20					;$009CDC	|
 	TSB.W MainScreenDesignation	;$009CDE	|
 	REP #$20					;$009CE1	|
 	RTL							;$009CE3	|
 
-CODE_FL_009CE4:					;-----------|
+CODE_FL_009CE4:					;-----------| Disable layers `arg` on main screen (hardware register TM)
 	JSR AS_ReadByte				;$009CE4	|
 	SEP #$20					;$009CE7	|
 	TRB.W MainScreenDesignation	;$009CE9	|
 	REP #$20					;$009CEC	|
 	RTL							;$009CEE	|
 
-Preset_SetSubScreenLayers:					;-----------|
+Preset_SetSubScreenLayers:		;-----------| Set sub screen layers to `arg` (hardware register TS)
 	JSR AS_ReadByte				;$009CEF	|
 	SEP #$20					;$009CF2	|
 	STA $3073					;$009CF4	|
 	REP #$20					;$009CF7	|
 	RTL							;$009CF9	|
 
-CODE_FL_009CFA:					;-----------|
+CODE_FL_009CFA:					;-----------| Enable layers `arg` on sub screen (hardware register TS)
 	JSR AS_ReadByte				;$009CFA	|
 	SEP #$20					;$009CFD	|
 	TSB $3073					;$009CFF	|
 	REP #$20					;$009D02	|
 	RTL							;$009D04	|
 
-CODE_FL_009D05:					;-----------|
+CODE_FL_009D05:					;-----------| Disable layers `arg` on sub screen (hardware register TS)
 	JSR AS_ReadByte				;$009D05	|
 	SEP #$20					;$009D08	|
 	TRB $3073					;$009D0A	|
@@ -4120,9 +4120,9 @@ CODE_FL_009D13:					;			|
 	ASL A						;$009D16	|
 	TAX							;$009D17	|
 	LDA.w DATA_009D2C,X			;$009D18	|
-	STA.W Screen_TilePosX,Y	;$009D1B	|
+	STA.W Screen_TilePosX,Y		;$009D1B	|
 	LDA.w DATA_009D34,X			;$009D1E	|
-	STA.W Screen_TilePosY,Y	;$009D21	|
+	STA.W Screen_TilePosY,Y		;$009D21	|
 	INY							;$009D24	|
 	INY							;$009D25	|
 	CPY #$0008					;$009D26	|
@@ -4135,14 +4135,14 @@ DATA_009D34:
 	dw $0000,$0000,$0100,$0100
 
 
-CODE_FL_009D3C:					;-----------|
+CODE_FL_009D3C:					;-----------| Set M7X and M7Y
 	JSR AS_ReadWord				;$009D3C	|
 	STA $308B					;$009D3F	|
 	JSR AS_ReadWord				;$009D42	|
 	STA $308D					;$009D45	|
 	RTL							;$009D48	|
 
-CODE_FL_009D49:					;-----------|
+CODE_FL_009D49:					;-----------| Something to do with sine or cosine?
 	JSR AS_ReadWord				;$009D49	|
 	STA $307D					;$009D4C	|
 CODE_FL_009D4F:					;			|
@@ -4151,21 +4151,21 @@ CODE_FL_009D4F:					;			|
 	LDY $3081					;$009D55	|
 	JMP CODE_FL_00A668			;$009D58	|
 
-CODE_FL_009D5B:					;-----------|
+CODE_FL_009D5B:					;-----------| Something to do with sine or cosine?
 	JSR AS_ReadWord				;$009D5B	|
 	CLC							;$009D5E	|
 	ADC $307D					;$009D5F	|
 	STA $307D					;$009D62	|
 	JMP CODE_FL_009D4F			;$009D65	|
 
-CODE_FL_009D68:					;-----------|
+CODE_FL_009D68:					;-----------| Something to do with sine or cosine?
 	JSR AS_ReadWord				;$009D68	|
 	STA $307F					;$009D6B	|
 	JSR AS_ReadWord				;$009D6E	|
 	STA $3081					;$009D71	|
 	JMP CODE_FL_009D4F			;$009D74	|
 
-CODE_FL_009D77:					;-----------|
+CODE_FL_009D77:					;-----------| Something to do with sine or cosine?
 	JSR AS_ReadWord				;$009D77	|
 	CLC							;$009D7A	|
 	ADC $307F					;$009D7B	|
