@@ -84,7 +84,7 @@ AS_InitializeFileSelect:
         db $00
     %AS_ASMCall(Preset_PlaySFX, 1)       ; SFX to play when the files stop moving
         db $07
-    %AS_SpriteMap($CC96AF)
+    %AS_SetSpriteMap($CC96AF)
     %AS_OnTickCallback(CODE_879123)
     %AS_ASMCall(CODE_078E67, 1)
     %AS_SetPose_imm8(7, 0)
@@ -166,7 +166,7 @@ AS_07895F:
     %AS_ASMCall(CODE_FL_00D883, 0)
     %AS_SetTickLoop(CODE_FL_00A6F1)
     %AS_OnDraw(CODE_FL_00AB7E)
-    %AS_SpriteMap($CC96CD)
+    %AS_SetSpriteMap($CC96CD)
     %AS_SetPose_imm8(-1, 0)
     %AS_PresetCall(!Preset_SetBGMode, 0)            ; ASMCALL $009C94: Set background mode
         db $02 

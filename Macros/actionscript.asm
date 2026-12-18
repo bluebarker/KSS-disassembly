@@ -117,7 +117,7 @@ macro AS_BNE(abs)
     dw <abs>
 endmacro
 
-macro AS_SpriteMap(long)
+macro AS_SetSpriteMap(long)
     db $14
     dl <long>
 endmacro

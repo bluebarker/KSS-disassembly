@@ -2380,7 +2380,7 @@
           <Value exs:type="ns1:Label" Name="AS_Jne" Comment="" />
         </sys:Item>
         <sys:Item Key="38337">
-          <Value exs:type="ns1:Label" Name="AS_Spritemap" Comment="" />
+          <Value exs:type="ns1:Label" Name="AS_SetSpriteMap" Comment="" />
         </sys:Item>
         <sys:Item Key="38359">
           <Value exs:type="ns1:Label" Name="AS_OnDraw" Comment="" />
@@ -102535,9 +102535,10 @@ r 12 A
 .
 .
 +
-r 1408 A
+r 1408 G
 ;pos=017800
-r 2047 A
+r 640 G
+r 1407 X
 +
 ;pos=018000
 .
