@@ -30,7 +30,7 @@ incsrc "Src/bank_07.asm"
 ;  incsrc "Src/bank_C8.asm"
 ;  incsrc "Src/bank_C9.asm"
 incsrc "Src/bank_CA.asm"
-incsrc "Src/bank_CB.asm"
+incsrc "Src/bank_CB.asm"    ; VWF data
 ;  incsrc "Src/bank_CC.asm"
 ;  incsrc "Src/bank_CD.asm"
 ;  incsrc "Src/bank_CE.asm"

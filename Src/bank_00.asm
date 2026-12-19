@@ -4228,7 +4228,7 @@ CODE_FL_009DDB:					;			|
 	RTL							;$009DDD	|
 
 
-Preset_EnableHDMA:					;-----------|
+Preset_EnableHDMA:				;-----------| Enable HDMA channel `arg1` with transfer mode `arg2` to hardware register `arg3`, with source `arg4`
 	JSR AS_ReadByte				;$009DDE	|
 	PHA							;$009DE1	|
 	ASL A						;$009DE2	|
@@ -4296,22 +4296,22 @@ CODE_FL_009E1A:					;-----------|
 	JMP CODE_FL_009DF6			;$009E5B	|
 
 
-Preset_DisableHDMA:					;-----------|
+Preset_DisableHDMA:				;-----------| Disable HDMA channel `arg`
 	JSR AS_ReadByte				;$009E5E	|
 	TAX							;$009E61	|
-Preset_DisableHDMAChannel:				;			|
+DisableHDMAChannel:				;			|
 	LDA.w All_Bits8,X			;$009E62	|
 	AND #$00FF					;$009E65	|
 	TRB HDMA_Enable				;$009E68	|
 	RTL							;$009E6B	|
 
-Preset_SetHDMAMask:					;-----------|
+Preset_SetHDMAMask:				;-----------| Set HDMA_Mask Flags
 	JSR AS_ReadByte				;$009E6C	|
 	AND #$00FF					;$009E6F	|
 	TSB HDMA_Mask				;$009E72	|
 	RTL							;$009E75	|
 
-Preset_ClearHDMAMask:					;-----------|
+Preset_ClearHDMAMask:			;-----------| Clear HDMA_Mask flags
 	JSR AS_ReadByte				;$009E76	|
 	AND #$00FF					;$009E79	|
 	TRB HDMA_Mask				;$009E7C	|
@@ -4327,9 +4327,9 @@ CODE_FL_009E80:					;-----------|
 	RTL							;$009E8C	|
 
 CODE_FL_009E8D:					;-----------|
-	JSR AS_ReadByte			;$009E8D	|
+	JSR AS_ReadByte				;$009E8D	|
 	STA $28						;$009E90	|
-	JSR AS_ReadByte			;$009E92	|
+	JSR AS_ReadByte				;$009E92	|
 	XBA							;$009E95	|
 	LSR A						;$009E96	|
 	LSR A						;$009E97	|
@@ -4343,244 +4343,239 @@ CODE_FL_009E8D:					;-----------|
 	RTS							;$009EA8	|
 
 CODE_FL_009EA9:					;-----------|
-	JSR AS_ReadByte			;$009EA9	|
+	JSR AS_ReadByte				;$009EA9	|
 	SEP #$20					;$009EAC	|
 	TRB $3077					;$009EAE	|
 	REP #$20					;$009EB1	|
 	RTL							;$009EB3	|
 
-Preset_009EB4:					;-----------|
+Preset_009EB4:					;-----------| Set RGB fixed color for color math
 	SEP #$20					;$009EB4	|
 	LDY #$0001					;$009EB6	|
-	LDA.B [AS_PC],Y					;$009EB9	|
+	LDA.B [AS_PC],Y				;$009EB9	|
 	ORA #$20					;$009EBB	|
-	STA $3078					;$009EBD	|
+	STA.W Background_Color		;$009EBD	|
 	INY							;$009EC0	|
-	LDA.B [AS_PC],Y					;$009EC1	|
+	LDA.B [AS_PC],Y				;$009EC1	|
 	ORA #$40					;$009EC3	|
-	STA $3079					;$009EC5	|
+	STA.W Background_Color+1	;$009EC5	|
 	INY							;$009EC8	|
-	LDA.B [AS_PC],Y					;$009EC9	|
+	LDA.B [AS_PC],Y				;$009EC9	|
 	ORA #$80					;$009ECB	|
-	STA $307A					;$009ECD	|
+	STA.W Background_Color+2	;$009ECD	|
 	REP #$20					;$009ED0	|
 	TYA							;$009ED2	|
 	CLC							;$009ED3	|
-	ADC.B AS_PC						;$009ED4	|
-	STA.B AS_PC						;$009ED6	|
+	ADC.B AS_PC					;$009ED4	|
+	STA.B AS_PC					;$009ED6	|
 	RTL							;$009ED8	|
 
 
-Preset_009ED9:					;-----------|
+Preset_009ED9:					;-----------| Add RGB fixed color for color math
 	SEP #$20					;$009ED9	|
 	LDY #$0001					;$009EDB	|
 	CLC							;$009EDE	|
-	LDA $3078					;$009EDF	|
+	LDA.W Background_Color		;$009EDF	|
 	AND #$1F					;$009EE2	|
-	ADC.B [AS_PC],Y					;$009EE4	|
-	BPL CODE_FL_009EEC			;$009EE6	|
+	ADC.B [AS_PC],Y				;$009EE4	|
+	BPL .CODE_FL_009EEC			;$009EE6	|
 	LDA #$00					;$009EE8	|
-	BRA CODE_FL_009EF2			;$009EEA	|
-
-CODE_FL_009EEC:
+	BRA .CODE_FL_009EF2			;$009EEA	|
+ .CODE_FL_009EEC:
 	CMP #$20					;$009EEC	|
-	BCC CODE_FL_009EF2			;$009EEE	|
+	BCC .CODE_FL_009EF2			;$009EEE	|
 	LDA #$1F					;$009EF0	|
-CODE_FL_009EF2:					;			|
+ .CODE_FL_009EF2:				;			|
 	ORA #$20					;$009EF2	|
-	STA $3078					;$009EF4	|
+	STA.W Background_Color		;$009EF4	|
 	INY							;$009EF7	|
 	CLC							;$009EF8	|
-	LDA $3079					;$009EF9	|
+	LDA.W Background_Color+1	;$009EF9	|
 	AND #$1F					;$009EFC	|
-	ADC.B [AS_PC],Y					;$009EFE	|
-	BPL CODE_FL_009F06			;$009F00	|
+	ADC.B [AS_PC],Y				;$009EFE	|
+	BPL .CODE_FL_009F06			;$009F00	|
 	LDA #$00					;$009F02	|
-	BRA CODE_FL_009F0C			;$009F04	|
-
-CODE_FL_009F06:
+	BRA .CODE_FL_009F0C			;$009F04	|
+ .CODE_FL_009F06:
 	CMP #$20					;$009F06	|
-	BCC CODE_FL_009F0C			;$009F08	|
+	BCC .CODE_FL_009F0C			;$009F08	|
 	LDA #$1F					;$009F0A	|
-CODE_FL_009F0C:					;			|
+ .CODE_FL_009F0C:				;			|
 	ORA #$40					;$009F0C	|
-	STA $3079					;$009F0E	|
+	STA.W Background_Color+1	;$009F0E	|
 	INY							;$009F11	|
 	CLC							;$009F12	|
-	LDA $307A					;$009F13	|
+	LDA.W Background_Color+2	;$009F13	|
 	AND #$1F					;$009F16	|
-	ADC.B [AS_PC],Y					;$009F18	|
-	BPL CODE_FL_009F20			;$009F1A	|
+	ADC.B [AS_PC],Y				;$009F18	|
+	BPL .CODE_FL_009F20			;$009F1A	|
 	LDA #$00					;$009F1C	|
-	BRA CODE_FL_009F26			;$009F1E	|
-
-CODE_FL_009F20:
+	BRA .CODE_FL_009F26			;$009F1E	|
+ .CODE_FL_009F20:
 	CMP #$20					;$009F20	|
-	BCC CODE_FL_009F26			;$009F22	|
+	BCC .CODE_FL_009F26			;$009F22	|
 	LDA #$1F					;$009F24	|
-CODE_FL_009F26:					;			|
+ .CODE_FL_009F26:				;			|
 	ORA #$80					;$009F26	|
-	STA $307A					;$009F28	|
+	STA.W Background_Color+2	;$009F28	|
 	REP #$20					;$009F2B	|
 	TYA							;$009F2D	|
 	CLC							;$009F2E	|
-	ADC.B AS_PC						;$009F2F	|
-	STA.B AS_PC						;$009F31	|
+	ADC.B AS_PC					;$009F2F	|
+	STA.B AS_PC					;$009F31	|
 	RTL							;$009F33	|
 
 
 CODE_FL_009F34:					;-----------|
-	INC.B AS_PC						;$009F34	|
-	LDA.B [AS_PC]					;$009F36	|
+	INC.B AS_PC					;$009F34	|
+	LDA.B [AS_PC]				;$009F36	|
 	AND #$0001					;$009F38	|
 	ASL A						;$009F3B	|
 	TAX							;$009F3C	|
-	INC.B AS_PC						;$009F3D	|
-	LDA.B [AS_PC]					;$009F3F	|
-	STA $306C,X					;$009F41	|
-	INC.B AS_PC						;$009F44	|
+	INC.B AS_PC					;$009F3D	|
+	LDA.B [AS_PC]				;$009F3F	|
+	STA.W Window1_LeftPos,X		;$009F41	|
+	INC.B AS_PC					;$009F44	|
 	RTL							;$009F46	|
 
 CODE_FL_009F47:					;-----------|
 	LDY #$0001					;$009F47	|
-	LDA.B [AS_PC],Y					;$009F4A	|
+	LDA.B [AS_PC],Y				;$009F4A	|
 	AND #$0001					;$009F4C	|
 	ASL A						;$009F4F	|
 	TAX							;$009F50	|
 	SEP #$20					;$009F51	|
 	INY							;$009F53	|
-	LDA.B [AS_PC],Y					;$009F54	|
-	ADC $306C,X					;$009F56	|
-	STA $306C,X					;$009F59	|
+	LDA.B [AS_PC],Y				;$009F54	|
+	ADC.W Window1_LeftPos,X		;$009F56	|
+	STA.W Window1_LeftPos,X		;$009F59	|
 	INY							;$009F5C	|
-	LDA.B [AS_PC],Y					;$009F5D	|
+	LDA.B [AS_PC],Y				;$009F5D	|
 	CLC							;$009F5F	|
-	ADC $306D,X					;$009F60	|
-	STA $306D,X					;$009F63	|
+	ADC.W Window1_RightPos,X	;$009F60	|
+	STA.W Window1_RightPos,X	;$009F63	|
 	REP #$20					;$009F66	|
 	TYA							;$009F68	|
 	CLC							;$009F69	|
-	ADC.B AS_PC						;$009F6A	|
-	STA.B AS_PC						;$009F6C	|
+	ADC.B AS_PC					;$009F6A	|
+	STA.B AS_PC					;$009F6C	|
 	RTL							;$009F6E	|
 
 CODE_FL_009F6F:					;-----------|
-	LDY #$0001					;$009F6F	|
-	LDA.B [AS_PC],Y					;$009F72	|
+	LDY #$0001					;0009F6F	|
+	LDA.B [AS_PC],Y				;$009F72	|
 	STA $3069					;$009F74	|
 	INY							;$009F77	|
-	LDA.B [AS_PC],Y					;$009F78	|
+	LDA.B [AS_PC],Y				;$009F78	|
 	STA $306A					;$009F7A	|
 	INY							;$009F7D	|
 	TYA							;$009F7E	|
 	CLC							;$009F7F	|
-	ADC.B AS_PC						;$009F80	|
-	STA.B AS_PC						;$009F82	|
+	ADC.B AS_PC					;$009F80	|
+	STA.B AS_PC					;$009F82	|
 	RTL							;$009F84	|
 
-Preset_SetMainScreenMask:					;-----------|
-	JSR AS_ReadByte			;$009F85	|
+Preset_SetMainScreenMask:		;-----------| Set main screen window masking layers to `arg` (hardware register TMW)
+	JSR AS_ReadByte				;$009F85	|
 	SEP #$20					;$009F88	|
 	STA $3074					;$009F8A	|
 	REP #$20					;$009F8D	|
 	RTL							;$009F8F	|
 
-CODE_FL_009F90:					;-----------|
-	JSR AS_ReadByte			;$009F90	|
+CODE_FL_009F90:					;-----------| Enable window masking for layers `arg` on main screen (hardware register TMW)
+	JSR AS_ReadByte				;$009F90	|
 	SEP #$20					;$009F93	|
 	TSB $3074					;$009F95	|
 	REP #$20					;$009F98	|
 	RTL							;$009F9A	|
 
-CODE_FL_009F9B:					;-----------|
-	JSR AS_ReadByte			;$009F9B	|
+CODE_FL_009F9B:					;-----------| Disable window masking for layers `arg` on main screen (hardware register TMW)
+	JSR AS_ReadByte				;$009F9B	|
 	SEP #$20					;$009F9E	|
 	TRB $3074					;$009FA0	|
 	REP #$20					;$009FA3	|
 	RTL							;$009FA5	|
 
-Preset_SetSubScreenMask:					;-----------|
-	JSR AS_ReadByte			;$009FA6	|
+Preset_SetSubScreenMask:		;-----------| Set sub screen window masking layers to `arg` (hardware register TSW)
+	JSR AS_ReadByte				;$009FA6	|
 	SEP #$20					;$009FA9	|
 	STA $3075					;$009FAB	|
 	REP #$20					;$009FAE	|
 	RTL							;$009FB0	|
 
-CODE_FL_009FB1:					;-----------|
-	JSR AS_ReadByte			;$009FB1	|
+CODE_FL_009FB1:					;-----------| Enable window masking for layers `arg` on sub screen (hardware register TSW)
+	JSR AS_ReadByte				;$009FB1	|
 	SEP #$20					;$009FB4	|
 	TSB $3075					;$009FB6	|
 	REP #$20					;$009FB9	|
 	RTL							;$009FBB	|
 
-CODE_FL_009FBC:					;-----------|
-	JSR AS_ReadByte			;$009FBC	|
+CODE_FL_009FBC:					;-----------| Disable window masking for layers `arg` on sub screen (hardware register TSW)
+	JSR AS_ReadByte				;$009FBC	|
 	SEP #$20					;$009FBF	|
 	TRB $3075					;$009FC1	|
 	REP #$20					;$009FC4	|
 	RTL							;$009FC6	|
 
-CODE_FL_009FC7:					;-----------|
-	JSR AS_ReadByte			;$009FC7	|
+CODE_FL_009FC7:					;-----------| Set screen brightness
+	JSR AS_ReadByte				;$009FC7	|
 	JMP CODE_FL_0085C7			;$009FCA	|
 
 FadeIn_Step:					;-----------| Increment screen brightness by 1
-	LDA Screen_Brightness_Mirror_PrevFrame	;$009FCD	|
-	AND #$00FF					;$009FD0	|
+	LDA Screen_Brightness_Mirror_PrevFrame ;$009FCD	|
+	AND #$00FF					;$009FD0	| Check if brightness is already at maximum
 	CMP #$000F					;$009FD3	|
-	BCS CODE_FL_009FDC			;$009FD6	|
+	BCS .done					;$009FD6	|
 	INC A						;$009FD8	|
 	JMP CODE_FL_0085C7			;$009FD9	|
-CODE_FL_009FDC:					;			|
+ .done:							;			|
 	RTL							;$009FDC	|
 
 FadeOut_Step:					;-----------| Decrement screen brightness by 1
 	LDA Screen_Brightness_Mirror_PrevFrame	;$009FDD	|
-	AND #$00FF					;$009FE0	|
-	BEQ CODE_FL_009FE9			;$009FE3	|
+	AND #$00FF					;$009FE0	| Check if brightness is already at zero
+	BEQ .done					;$009FE3	|
 	DEC A						;$009FE5	|
 	JMP CODE_FL_0085C7			;$009FE6	|
-CODE_FL_009FE9:					;			|
+ .done:							;			|
 	RTL							;$009FE9	|
 
 
 Preset_009FEA:					;-----------|
-	JSR AS_ReadWord			;$009FEA	|
+	JSR AS_ReadWord				;$009FEA	|
 	STA $14						;$009FED	|
-	JSR AS_ReadByte			;$009FEF	|
+	JSR AS_ReadByte				;$009FEF	|
 	STA $16						;$009FF2	|
-	JSR AS_ReadByte			;$009FF4	|
+	JSR AS_ReadByte				;$009FF4	|
 	ASL A						;$009FF7	|
 	ADC #$0500					;$009FF8	|
-	BRA CODE_FL_00A00E			;$009FFB	|
-
-CODE_FL_009FFD:					;-----------|
-	JSR AS_ReadWord			;$009FFD	|
+	BRA .CODE_FL_00A00E			;$009FFB	|
+ .CODE_FL_009FFD:				;-----------|
+	JSR AS_ReadWord				;$009FFD	|
 	STA $14						;$00A000	|
-	JSR AS_ReadByte			;$00A002	|
+	JSR AS_ReadByte				;$00A002	|
 	STA $16						;$00A005	|
-	JSR AS_ReadByte			;$00A007	|
+	JSR AS_ReadByte				;$00A007	|
 	ASL A						;$00A00A	|
 	ADC #$0700					;$00A00B	|
-CODE_FL_00A00E:					;			|
+ .CODE_FL_00A00E:				;			|
 	STA $18						;$00A00E	|
-	JSR AS_ReadWord			;$00A010	|
+	JSR AS_ReadWord				;$00A010	|
 	DEC A						;$00A013	|
 	DEC A						;$00A014	|
-	STA.B Stash_A						;$00A015	|
-	BIT $0000					;$00A017	|
-	BPL CODE_FL_00A026			;$00A01A	|
-	%LoadLongToAX(CODE_FL_00A026)
-	JML SA1_ExecuteSNES			;$00A022	|/
-
-CODE_FL_00A026:					;-----------| On the SNES.
-	LDY.B Stash_A						;$00A026	|
-CODE_FL_00A028:					;			|
+	STA.B Stash_A				;$00A015	|
+	BIT $0000					;$00A017	| Check if already on SNES
+	BPL .onSNES					;$00A01A	|
+	%LoadLongToAX(.onSNES)
+	JML SA1_ExecuteSNES			;$00A022	|
+ .onSNES:						;-----------| On the SNES.
+	LDY.B Stash_A				;$00A026	|
+ .loop:							;			|
 	LDA [$14],Y					;$00A028	|
 	STA ($18),Y					;$00A02A	|
 	DEY							;$00A02C	|
 	DEY							;$00A02D	|
-	BPL CODE_FL_00A028			;$00A02E	|
+	BPL .loop					;$00A02E	|
 	RTL							;$00A030	|
 
 
@@ -4600,7 +4595,7 @@ CODE_FL_00A031:					;-----------|
 	DEY							;$00A04B	|
 	STY.B Stash_Y				;$00A04C	|
 	%LoadLongToAX(CODE_FL_00A058)
-	JML SA1_ExecuteSNES			;$00A054	|/
+	JML SA1_ExecuteSNES			;$00A054	|
 
 CODE_FL_00A058:					;-----------|
 	LDY.B Stash_Y				;$00A058	|
@@ -9328,20 +9323,20 @@ Warp_DynaMap:					;-----------| Normal level, submode 1
 	LDA Current_Room			;$00C53D	|
 	STA $73B4					;$00C540	|
 	SEP #$20					;$00C543	|
-	LDA $3078					;$00C545	|
+	LDA.W Background_Color					;$00C545	|
 	STA $73B6					;$00C548	|
-	LDA $3079					;$00C54B	|
+	LDA.W Background_Color+1					;$00C54B	|
 	STA $73B7					;$00C54E	|
-	LDA $307A					;$00C551	|
+	LDA.W Background_Color+2					;$00C551	|
 	STA $73B8					;$00C554	|
 	LDA #$E0					;$00C557	|
 	STA $002132					;$00C559	|
 	LDA #$20					;$00C55D	|
-	STA $3078					;$00C55F	|
+	STA.W Background_Color					;$00C55F	|
 	ASL A						;$00C562	|
-	STA $3079					;$00C563	|
+	STA.W Background_Color+1					;$00C563	|
 	ASL A						;$00C566	|
-	STA $307A					;$00C567	|
+	STA.W Background_Color+2					;$00C567	|
 	REP #$20					;$00C56A	|
 	STZ ReloadRoom				;$00C56C	|
 CODE_FL_00C56F:					;			|
@@ -9380,13 +9375,13 @@ CODE_FL_00C59C:
 	JSL SA1_ExecuteSNES			;$00C5B5	|/
 	SEP #$20					;$00C5B9	|
 	LDA $73B6					;$00C5BB	|
-	STA $3078					;$00C5BE	|
+	STA.W Background_Color					;$00C5BE	|
 	LDA $73B7					;$00C5C1	|
-	STA $3079					;$00C5C4	|
+	STA.W Background_Color+1					;$00C5C4	|
 	LDA $73B8					;$00C5C7	|
-	STA $307A					;$00C5CA	|
-	ORA $3079					;$00C5CD	|
-	ORA $3078					;$00C5D0	|
+	STA.W Background_Color+2					;$00C5CA	|
+	ORA.W Background_Color+1					;$00C5CD	|
+	ORA.W Background_Color					;$00C5D0	|
 	STA $002132					;$00C5D3	|
 	REP #$20					;$00C5D7	|
 	LDA #$0000					;$00C5D9	|
@@ -10148,11 +10143,11 @@ CheckStartErrs:					;-----------| Routine to check for controller/system errors 
 	LDA #$82					;$00CD4F	||
 	STA $3077					;$00CD51	||
 	LDA #$30					;$00CD54	|| Enable color math on BG2, subtracting #101010 from it.
-	STA $3078					;$00CD56	||
+	STA.W Background_Color					;$00CD56	||
 	LDA #$50					;$00CD59	||
-	STA $3079					;$00CD5B	||
+	STA.W Background_Color+1					;$00CD5B	||
 	LDA #$90					;$00CD5E	||
-	STA $307A					;$00CD60	|/
+	STA.W Background_Color+2					;$00CD60	|/
 	REP #$20					;$00CD63	|
   .loop:						;			|
 	JSL UpdtLyrsCtrl			;$00CD65	| Update controller inputs and layer positions.
@@ -11858,7 +11853,7 @@ CODE_FL_00DB8B:
 
 CODE_FL_00DB92:
 	LDX #$0007					;$00DB92	|
-	JSL Preset_DisableHDMAChannel		;$00DB95	|
+	JSL DisableHDMAChannel		;$00DB95	|
 	SEP #$20					;$00DB99	|
 	LDA #$DF					;$00DB9B	|
 	AND $306B					;$00DB9D	|
